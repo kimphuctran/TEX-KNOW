@@ -50,4 +50,4 @@ Open index.html alongside model.js and discovery.svg. No build, packages, accoun
 - K. D. Tran, T. T. H. Ho and K. P. Tran. “Human-Centered Reliable AI and Decision Support: From Model Evidence to Accountable Action.” Chapter 8 in K. P. Tran (ed.), [Reliable AI Systems: Federated, Explainable, and Physics-informed Intelligence](https://link.springer.com/book/9783032484055), Springer. Chapter published, online version forthcoming. The TEX-KNOW perspective motivates this independent simulation.
 - K. P. Tran. *Human-Centered Learning Mechanics: Control, Calibration and Governed Action for Industrial AI Decision Systems*. Springer Nature, in press.
 
-TEX-KNOW research concept · Kim Phuc Tran and Xianyi Zeng. This repository contains original demonstration code and illustrative parameters only.
+TEX-KNOW research concept · Kim Phuc Tran. This repository contains original demonstration code and illustrative parameters only.
