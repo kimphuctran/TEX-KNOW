@@ -66,4 +66,456 @@ el('reset').onclick=()=>{events=[];historyLog=[];stage='review';render()}
 el('budget').onchange=el('penalty').onchange=render
 el('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({synthetic:true,version:1,prior,trials,hypotheses,...config(),events,history:historyLog,result:replay(historyLog)},null,2)],{type:'application/json'}));a.download='tex-know.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 render()
-</script></html>
+</script>
+<script>
+/* Embedded language pack. Keep experiment state, references and exported data intact. */
+(() => {
+  'use strict';
+  const entries = {
+  "TEX-KNOW · Scientific Discovery with XAI and HCLM": [
+    "TEX-KNOW · Découverte scientifique avec XAI et HCLM",
+    "TEX-KNOW · Khám phá khoa học với XAI và HCLM",
+    "TEX-KNOW · Wetenschappelijke ontdekkingen met XAI en HCLM"
+  ],
+  "TEX-KNOW / KIM PHUC TRAN / SYNTHETIC LAB": [
+    "TEX-KNOW / KIM PHUC TRAN / LABORATOIRE SIMULÉ",
+    "TEX-KNOW / KIM PHUC TRAN / PHÒNG THÍ NGHIỆM MÔ PHỎNG",
+    "TEX-KNOW / KIM PHUC TRAN / SIMULATIELAB"
+  ],
+  "Scientific Discovery with XAI and HCLM": [
+    "Découverte scientifique avec XAI et HCLM",
+    "Khám phá khoa học với XAI và HCLM",
+    "Wetenschappelijke ontdekkingen met XAI en HCLM"
+  ],
+  "Why has a woven composite lost strength? Compare competing explanations and decide which observation would most change your conclusion.": [
+    "Pourquoi ce composite tissé a-t-il perdu de sa résistance ? Comparez les explications et identifiez l’observation qui changerait le plus votre conclusion.",
+    "Vì sao vật liệu composite dệt bị giảm độ bền? Hãy so sánh các giả thuyết và xác định quan sát nào sẽ làm thay đổi kết luận của bạn nhiều nhất.",
+    "Waarom is dit geweven composiet minder sterk geworden? Vergelijk verklaringen en bepaal welke waarneming uw conclusie het meest zou veranderen."
+  ],
+  "Source & methods": [
+    "Code et méthodes",
+    "Mã nguồn và phương pháp",
+    "Broncode en methoden"
+  ],
+  "Research perspectives": [
+    "Perspectives de recherche",
+    "Hướng nghiên cứu",
+    "Onderzoeksperspectieven"
+  ],
+  "Springer volume": [
+    "Ouvrage Springer",
+    "Sách Springer",
+    "Springer-uitgave"
+  ],
+  "Evidence informs hypotheses. XAI compares experiments. A human can defer or approve under HCLM. Observations update beliefs. Independent replication precedes transfer.": [
+    "Les observations orientent les hypothèses. XAI compare les essais. Avec HCLM, une personne peut reporter ou approuver. Les observations actualisent les probabilités. Une réplication indépendante précède le transfert.",
+    "Bằng chứng định hướng giả thuyết. XAI so sánh thí nghiệm. Trong HCLM, con người có thể hoãn hoặc phê duyệt. Quan sát cập nhật xác suất. Cần lặp lại độc lập trước khi chuyển giao.",
+    "Bewijs stuurt de hypothesen. XAI vergelijkt proeven. Met HCLM kan een mens uitstellen of goedkeuren. Waarnemingen actualiseren de kansen. Onafhankelijke replicatie gaat vooraf aan overdracht."
+  ],
+  "01 / RESEARCH QUESTION": [
+    "01 / QUESTION DE RECHERCHE",
+    "01 / CÂU HỎI NGHIÊN CỨU",
+    "01 / ONDERZOEKSVRAAG"
+  ],
+  "Which mechanism merits a follow-up?": [
+    "Quel mécanisme approfondir ?",
+    "Cơ chế nào cần nghiên cứu thêm?",
+    "Welk mechanisme vraagt om vervolgonderzoek?"
+  ],
+  "Consider a synthetic automotive textile panel. The model assumes a single dominant mechanism. A positive signal means that a test flags an anomaly. You choose hypothetical outcomes to explore what would change the ranking.": [
+    "Étudiez un panneau textile automobile simulé. Le modèle suppose un seul mécanisme dominant. Un signal positif indique une anomalie détectée. Choisissez des résultats fictifs pour voir ce qui modifierait le classement.",
+    "Xét một tấm vật liệu dệt ô tô mô phỏng. Mô hình giả định chỉ một cơ chế chi phối. Tín hiệu dương cho biết phép thử phát hiện bất thường. Chọn kết quả giả định để xem khi nào thứ hạng thay đổi.",
+    "Onderzoek een gesimuleerd textielpaneel voor auto’s. Het model veronderstelt één dominant mechanisme. Een positief signaal wijst op een gedetecteerde afwijking. Kies hypothetische uitkomsten om te zien wat de rangorde verandert."
+  ],
+  "Initial budget": [
+    "Budget initial",
+    "Ngân sách ban đầu",
+    "Startbudget"
+  ],
+  "Cost penalty per credit": [
+    "Pénalité par crédit",
+    "Mức phạt mỗi đơn vị chi phí",
+    "Straf per krediet"
+  ],
+  "Inspect the model assumptions": [
+    "Examiner les hypothèses du modèle",
+    "Xem giả định của mô hình",
+    "Bekijk de modelaannames"
+  ],
+  "Each cell gives the probability of a positive signal if that mechanism dominates. Tests are conditionally independent given the mechanism. All values are illustrative.": [
+    "Chaque case donne la probabilité d’un signal positif si ce mécanisme domine. Les essais sont indépendants conditionnellement au mécanisme. Les valeurs sont illustratives.",
+    "Mỗi ô cho biết xác suất có tín hiệu dương nếu cơ chế đó chi phối. Các phép thử độc lập có điều kiện khi biết cơ chế. Mọi giá trị chỉ để minh họa.",
+    "Elke cel geeft de kans op een positief signaal als dat mechanisme overheerst. Gegeven het mechanisme zijn de proeven onafhankelijk. Alle waarden zijn illustratief."
+  ],
+  "02 / EVIDENCE": [
+    "02 / OBSERVATIONS",
+    "02 / BẰNG CHỨNG",
+    "02 / BEWIJS"
+  ],
+  "Competing hypotheses": [
+    "Hypothèses concurrentes",
+    "Các giả thuyết cạnh tranh",
+    "Concurrerende hypothesen"
+  ],
+  "03 / EXPLAINABLE AI": [
+    "03 / IA EXPLICABLE",
+    "03 / AI CÓ THỂ GIẢI THÍCH",
+    "03 / UITLEGBARE AI"
+  ],
+  "Which test comes next?": [
+    "Quel essai effectuer ensuite ?",
+    "Tiếp theo nên thử gì?",
+    "Welke proef volgt?"
+  ],
+  "Expected value of each experiment": [
+    "Valeur attendue de chaque essai",
+    "Giá trị kỳ vọng của từng phép thử",
+    "Verwachte waarde per proef"
+  ],
+  "Gain is the expected drop in the probability of choosing the wrong mechanism. Net gain subtracts the cost penalty. A frequent positive signal can reveal very little when all hypotheses predict it.": [
+    "Le gain mesure la baisse attendue de la probabilité de choisir le mauvais mécanisme. Le gain net déduit la pénalité de coût. Un signal positif fréquent est peu informatif si toutes les hypothèses le prédisent.",
+    "Lợi ích là mức giảm kỳ vọng của xác suất chọn sai cơ chế. Lợi ích ròng trừ đi phần phạt do chi phí. Tín hiệu dương thường gặp ít mang lại thông tin nếu mọi giả thuyết đều dự đoán nó.",
+    "De winst is de verwachte daling van de kans op een verkeerde keuze. De nettowinst trekt de kostenstraf af. Een veelvoorkomend positief signaal zegt weinig als alle hypothesen het voorspellen."
+  ],
+  "04 / HUMAN-CENTERED LEARNING MECHANICS": [
+    "04 / MÉCANIQUE DE L’APPRENTISSAGE CENTRÉE SUR L’HUMAIN",
+    "04 / CƠ CHẾ HỌC LẤY CON NGƯỜI LÀM TRUNG TÂM",
+    "04 / MENSGERICHTE LEERMECHANISMEN"
+  ],
+  "Review the proposal": [
+    "Examiner la proposition",
+    "Xem xét đề xuất",
+    "Beoordeel het voorstel"
+  ],
+  "Approve simulated test": [
+    "Approuver l’essai simulé",
+    "Phê duyệt phép thử mô phỏng",
+    "Simulatieproef goedkeuren"
+  ],
+  "Defer": [
+    "Reporter",
+    "Hoãn",
+    "Uitstellen"
+  ],
+  "Positive signal": [
+    "Signal positif",
+    "Tín hiệu dương",
+    "Positief signaal"
+  ],
+  "Negative signal": [
+    "Signal négatif",
+    "Tín hiệu âm",
+    "Negatief signaal"
+  ],
+  "Reset": [
+    "Réinitialiser",
+    "Đặt lại",
+    "Opnieuw beginnen"
+  ],
+  "Evidence record": [
+    "Journal des observations",
+    "Nhật ký quan sát",
+    "Waarnemingen"
+  ],
+  "Export JSON": [
+    "Exporter en JSON",
+    "Xuất JSON",
+    "JSON exporteren"
+  ],
+  "05 / RESEARCH PERSPECTIVES": [
+    "05 / PERSPECTIVES DE RECHERCHE",
+    "05 / HƯỚNG NGHIÊN CỨU",
+    "05 / ONDERZOEKSPERSPECTIEVEN"
+  ],
+  "From textile evidence to scientific discovery": [
+    "Des observations textiles à la découverte scientifique",
+    "Từ quan sát vật liệu dệt đến khám phá khoa học",
+    "Van textielonderzoek naar wetenschappelijke ontdekking"
+  ],
+  "Try a negative yarn test. Does the next test separate weave distortion from a weak interface? Before accepting the leading explanation, repeat the comparison on an independent batch and check whether two mechanisms can coexist.": [
+    "Essayez un résultat négatif sur le fil. L’essai suivant distingue-t-il une déformation du tissage d’une interface fragile ? Avant de retenir l’explication principale, répétez la comparaison sur un lot indépendant et vérifiez si deux mécanismes peuvent coexister.",
+    "Thử chọn kết quả âm cho phép thử sợi. Phép thử tiếp theo có phân biệt biến dạng cấu trúc dệt với liên kết bề mặt yếu không? Trước khi chấp nhận giả thuyết đứng đầu, hãy lặp lại so sánh trên lô độc lập và kiểm tra xem hai cơ chế có thể cùng tồn tại hay không.",
+    "Kies een negatieve garentest. Onderscheidt de volgende proef weefselvervorming van een zwakke hechting? Herhaal de vergelijking op een onafhankelijke partij en controleer of twee mechanismen naast elkaar kunnen bestaan voordat u de eerste verklaring aanvaardt."
+  ],
+  "Future work would link each observation to a specimen, processing history and measurement protocol, calibrate likelihoods across laboratories and compare the proposed policy with random and fixed test sequences at equal cost.": [
+    "Les travaux futurs relieront chaque observation à un échantillon, à son historique de traitement et au protocole de mesure, étalonneront les vraisemblances entre laboratoires et compareront la stratégie à des séquences aléatoires et fixes à coût égal.",
+    "Nghiên cứu tiếp theo có thể gắn từng quan sát với mẫu, lịch sử gia công và quy trình đo, hiệu chuẩn hàm hợp lý giữa các phòng thí nghiệm và so sánh chiến lược đề xuất với các chuỗi kiểm tra ngẫu nhiên và cố định ở cùng mức chi phí.",
+    "Vervolgonderzoek kan waarnemingen koppelen aan proefstuk, bewerkingsgeschiedenis en meetprotocol, aannemelijkheden tussen laboratoria kalibreren en de strategie bij gelijke kosten vergelijken met willekeurige en vaste proefreeksen."
+  ],
+  "The same questions can guide other fields. In energy storage, use competing ageing mechanisms and cycling tests. In manufacturing, separate tool wear from sensor drift with an independent gauge. In each field, rebuild the evidence model, loss function and approval rules and validate them locally.": [
+    "Ces questions s’appliquent ailleurs. Pour le stockage d’énergie, comparez les mécanismes de vieillissement par cyclage. En production, distinguez l’usure d’un outil de la dérive d’un capteur par une mesure indépendante. Adaptez et validez localement le modèle, la fonction de perte et les règles d’approbation.",
+    "Có thể áp dụng các câu hỏi này cho lĩnh vực khác. Với lưu trữ năng lượng, hãy so sánh cơ chế lão hóa bằng thử nghiệm chu kỳ. Trong sản xuất, dùng thiết bị đo độc lập để phân biệt mòn dụng cụ với trôi cảm biến. Xây dựng lại mô hình bằng chứng, hàm mất mát và quy tắc phê duyệt rồi kiểm định tại chỗ.",
+    "Deze vragen gelden ook elders. Vergelijk bij energieopslag verouderingsmechanismen met cyclustests. Onderscheid in de productie gereedschapsslijtage van sensordrift met een onafhankelijke meter. Ontwerp het bewijsmodel, de verliesfunctie en de goedkeuringsregels per vakgebied opnieuw en valideer ze lokaal."
+  ],
+  "Kim Phuc Tran · Academic profile": [
+    "Kim Phuc Tran · Profil universitaire",
+    "Kim Phuc Tran · Hồ sơ học thuật",
+    "Kim Phuc Tran · Academisch profiel"
+  ],
+  "Fibre damage": [
+    "Fibres endommagées",
+    "Hư hại xơ",
+    "Vezelschade"
+  ],
+  "Weave distortion": [
+    "Déformation du tissage",
+    "Biến dạng cấu trúc dệt",
+    "Weefselvervorming"
+  ],
+  "Weak interface": [
+    "Interface fragile",
+    "Liên kết bề mặt yếu",
+    "Zwakke hechting"
+  ],
+  "Yarn strength": [
+    "Résistance du fil",
+    "Độ bền sợi",
+    "Garensterkte"
+  ],
+  "Weave imaging": [
+    "Imagerie du tissage",
+    "Chụp cấu trúc dệt",
+    "Weefselbeeldvorming"
+  ],
+  "Conditioned coupon": [
+    "Éprouvette conditionnée",
+    "Mẫu đã điều hòa",
+    "Geconditioneerd proefstuk"
+  ],
+  "Dry coupon": [
+    "Éprouvette sèche",
+    "Mẫu khô",
+    "Droog proefstuk"
+  ],
+  "Already used": [
+    "Déjà réalisé",
+    "Đã dùng",
+    "Al gebruikt"
+  ],
+  "Over budget": [
+    "Hors budget",
+    "Vượt ngân sách",
+    "Boven budget"
+  ],
+  "No net gain": [
+    "Aucun gain net",
+    "Không có lợi ích ròng",
+    "Geen nettowinst"
+  ],
+  "Eligible": [
+    "Admissible",
+    "Đủ điều kiện",
+    "Toelaatbaar"
+  ],
+  "Test": [
+    "Essai",
+    "Phép thử",
+    "Proef"
+  ],
+  "Credits": [
+    "Crédits",
+    "Đơn vị chi phí",
+    "Kredieten"
+  ],
+  "Gain": [
+    "Gain",
+    "Lợi ích",
+    "Winst"
+  ],
+  "Net gain": [
+    "Gain net",
+    "Lợi ích ròng",
+    "Nettowinst"
+  ],
+  "Review": [
+    "Examen",
+    "Đánh giá",
+    "Beoordeling"
+  ],
+  "Error risk {0} · {1} credits left": [
+    "Risque d’erreur {0} · crédits restants {1}",
+    "Rủi ro sai {0} · còn {1} đơn vị",
+    "Foutkans {0} · nog {1} kredieten"
+  ],
+  "{0} reduces expected risk from {1} to {2}. Net gain = {3}.": [
+    "{0} réduit le risque attendu de {1} à {2}. Gain net = {3}.",
+    "{0} giảm rủi ro kỳ vọng từ {1} xuống {2}. Lợi ích ròng = {3}.",
+    "{0} verlaagt de verwachte foutkans van {1} naar {2}. Nettowinst = {3}."
+  ],
+  "Defer. No unused test within budget offers positive net gain.": [
+    "Reporter. Aucun nouvel essai abordable n’offre de gain net positif.",
+    "Hoãn. Không còn phép thử nào trong ngân sách có lợi ích ròng dương.",
+    "Uitstellen. Geen ongebruikte proef binnen het budget levert nettowinst op."
+  ],
+  "Review assumptions and seek independent evidence.": [
+    "Revoir les hypothèses et chercher des données indépendantes.",
+    "Xem lại giả định và tìm bằng chứng độc lập.",
+    "Herzie de aannames en zoek onafhankelijk bewijs."
+  ],
+  "Positive → {0} ({1}). Negative → {2} ({3})": [
+    "Positif → {0} ({1}). Négatif → {2} ({3})",
+    "Dương → {0} ({1}). Âm → {2} ({3})",
+    "Positief → {0} ({1}). Negatief → {2} ({3})"
+  ],
+  "Deferred by reviewer. Evidence unchanged. Reset for a new run.": [
+    "Report décidé. Données inchangées. Réinitialisez pour recommencer.",
+    "Người đánh giá đã hoãn. Bằng chứng giữ nguyên. Đặt lại để chạy mới.",
+    "Uitgesteld door beoordelaar. Bewijs ongewijzigd. Begin opnieuw."
+  ],
+  "Choose a synthetic outcome for {0}.": [
+    "Choisissez un résultat simulé pour {0}.",
+    "Chọn kết quả mô phỏng cho {0}.",
+    "Kies een gesimuleerde uitkomst voor {0}."
+  ],
+  "Only an approved test can update the evidence.": [
+    "Seul un essai approuvé peut actualiser les données.",
+    "Chỉ phép thử đã phê duyệt mới có thể cập nhật bằng chứng.",
+    "Alleen een goedgekeurde proef kan het bewijs bijwerken."
+  ],
+  "Review required. No test authorised.": [
+    "Examen requis. Aucun essai autorisé.",
+    "Cần đánh giá. Chưa cho phép phép thử nào.",
+    "Beoordeling nodig. Geen proef toegestaan."
+  ],
+  "No observations yet.": [
+    "Aucune observation.",
+    "Chưa có quan sát.",
+    "Nog geen waarnemingen."
+  ],
+  "Mean pre-update Brier score {0} across {1} simulated outcome(s). This short, user-selected sequence cannot establish calibration.": [
+    "Score de Brier moyen avant mise à jour {0} sur {1} résultat(s) simulé(s). Cette courte séquence choisie par l’utilisateur ne permet pas de vérifier la calibration.",
+    "Điểm Brier trung bình trước cập nhật là {0} trên {1} kết quả mô phỏng. Chuỗi ngắn do người dùng chọn không đủ để xác nhận hiệu chuẩn.",
+    "Gemiddelde Brier-score vóór bijwerking {0} over {1} simulatie-uitkomst(en). Deze korte, zelfgekozen reeks volstaat niet om de kalibratie vast te stellen."
+  ],
+  "Approved": [
+    "Approuvé",
+    "Đã duyệt",
+    "Goedgekeurd"
+  ],
+  "Deferred": [
+    "Reporté",
+    "Đã hoãn",
+    "Uitgesteld"
+  ],
+  "Positive": [
+    "Positif",
+    "Dương",
+    "Positief"
+  ],
+  "Negative": [
+    "Négatif",
+    "Âm",
+    "Negatief"
+  ],
+  "{0} ·": [
+    "{0} ·",
+    "{0} ·",
+    "{0} ·"
+  ],
+  "{0} · {1}": [
+    "{0} · {1}",
+    "{0} · {1}",
+    "{0} · {1}"
+  ]
+};
+  const languages = ['en','fr','vi','nl'];
+  const storageKey = 'kpt-lab-language';
+  const requested = new URLSearchParams(location.search).get('lang');
+  let saved;
+  try { saved = localStorage.getItem(storageKey); } catch {}
+  let language = [requested, saved, 'en'].find(key => languages.includes(key));
+  const style = document.createElement('style');
+  style.textContent = `
+  #lab-languages {display:flex;align-items:center;justify-content:flex-end;gap:8px;
+    color:#14354a;background:#edf5f5;padding:6px clamp(12px,4vw,70px);border-bottom:1px solid #d5e6e6;
+    font:600 14px/1.45 system-ui,sans-serif;letter-spacing:normal;text-transform:none}
+  #lab-languages select {box-sizing:border-box;appearance:auto;width:auto;height:auto;min-width:0;
+    max-width:57vw;min-height:34px;font:inherit;color:#12344a;background:white;
+    margin:0;padding:4px 10px;border:1px solid #88abab;border-radius:6px;cursor:pointer}
+  #lab-languages select:focus-visible {outline:3px solid #008579;outline-offset:1px}
+  html:where(:not(:lang(en))) :is(h1,h2,h3,p,label,button,summary,th,td,a,span) {overflow-wrap:anywhere}
+  html:where(:not(:lang(en))) select {max-width:100%}
+  `;
+  document.head.append(style);
+  const bar = document.createElement('div');
+  bar.id = 'lab-languages';
+  bar.innerHTML = '<label for="lab-lang"></label><select id="lab-lang"><option lang="en" value="en">English</option><option lang="fr" value="fr">Français</option><option lang="vi" value="vi">Tiếng Việt</option><option lang="nl" value="nl">Nederlands</option></select>';
+  const picker = bar.lastElementChild;
+  document.body.prepend(bar);
+
+  // Numbered slots hold changing measurements and nested labels in live output.
+  const patterns = Object.keys(entries).filter(k=>k.includes('{0}')).map(k=>{
+    const re = k.split(/\{\d+\}/).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('(.+?)');
+    return [new RegExp('^'+re+'$'), entries[k]];
+  });
+  function translate(s) {
+    if (language === 'en' || !/[a-zA-Z]/.test(s)) return s;
+    const i = languages.indexOf(language)-1;
+    if (Object.hasOwn(entries,s)) return entries[s][i];
+    for (const [pattern, values] of patterns) {
+      const match = pattern.exec(s);
+      if (match) return values[i].replace(/\{(\d+)\}/g, (_,n)=>translate(match[1+Number(n)]));
+    }
+    return s;
+  }
+  const sources = new WeakMap();
+  function update(node,attr) {
+    const value = attr ? node.getAttribute(attr) : node.data;
+    if (!value || !/[a-zA-Z]/.test(value)) return;
+    if (!sources.has(node)) sources.set(node,{});
+    const memory = sources.get(node);
+    const original = memory[attr]?.last === value ? memory[attr].source : value;
+    const s = original.trim().replace(/\s+/g,' ');
+    const t = translate(s);
+    const last = t===s ? original : original.replace(/\S[\s\S]*\S|\S/,()=>t);
+    memory[attr] = {last,source:original};
+    if (value !== last) {
+      if (attr) node.setAttribute(attr,last);
+      else {
+        const owner = node.parentElement;
+        if (owner?.tagName==='OPTION' && !owner.hasAttribute('value')) owner.value=owner.value;
+        node.data=last;
+      }
+    }
+  }
+  const attrs = ['title','alt','placeholder','aria-label','aria-valuetext','content'];
+  function localize(node) {
+    if (node===bar || /^(SCRIPT|STYLE|NOSCRIPT|CODE|PRE)$/.test(node.tagName)) return;
+    if (node.nodeType===3) update(node,'');
+    if (node.nodeType!==1) return;
+    for (const attr of attrs) if (node.hasAttribute(attr)) update(node,attr);
+    for (const child of node.childNodes) localize(child);
+  }
+  const observer = new MutationObserver(records=>{
+    observer.disconnect();
+    for (const change of records) {
+      if (change.type==='childList') for (const child of change.addedNodes) localize(child);
+      else localize(change.target);
+    }
+    observe();
+  });
+  function observe() {
+    observer.observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributeFilter:attrs});
+  }
+  function apply() {
+    observer.disconnect();
+    document.documentElement.lang = picker.value = language;
+    bar.firstChild.textContent = ['Language','Langue','Ngôn ngữ','Taal'][languages.indexOf(language)];
+    localize(document.documentElement);
+    observe();
+    window.dispatchEvent(new Event('resize'));
+  }
+  picker.addEventListener('change',()=>{
+    language = picker.value;
+    try { localStorage.setItem(storageKey,language); } catch {}
+    try {
+      const url = new URL(location.href);
+      url.searchParams.set('lang',language);
+      history.replaceState(history.state,'',url);
+    } catch {}
+    apply();
+  });
+  apply();
+})();
+</script>
+</html>
