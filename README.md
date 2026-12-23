@@ -1,53 +1,63 @@
-# TEX-KNOW · Scientific Discovery with XAI and HCLM
+# TEX-KNOW · Sequential experimental design with XAI and HCLM
 
-[Open the interactive lab](https://kimphuctran.github.io/TEX-KNOW/) · [Academic profile](https://sites.google.com/view/kim-phuc-tran) · [Springer volume](https://link.springer.com/book/9783032484055)
+[Open the lab](https://kimphuctran.github.io/TEX-KNOW/) · [Français](https://kimphuctran.github.io/TEX-KNOW/?lang=fr) · [Nederlands](https://kimphuctran.github.io/TEX-KNOW/?lang=nl) · [Tiếng Việt](https://kimphuctran.github.io/TEX-KNOW/?lang=vi) · [21 December settings](https://kimphuctran.github.io/TEX-KNOW/?scenario=readme)
 
-**Why did a woven composite lose strength, and which experiment could change our explanation?** TEX-KNOW explores scientific discovery as a sequence of questions, competing hypotheses, informative measurements and human decisions. This teaching implementation uses synthetic data. It makes no claim of experimental validation or material qualification.
+Which observation can change a decision, and what follow-up will the budget still allow? Compare a one-step ranking with a complete contingent plan. **Every likelihood, cost and example is synthetic.** The app teaches decision analysis. Its scores measure performance inside an assumed probability model. They establish no material properties, diagnoses, educational outcomes or qualification claims.
 
-![Scientific discovery from problem definition to evidence, review and independent replication](discovery.svg)
+![From a problem through evidence and human review to independent replication](discovery.svg)
 
-## Try a counterexample
+## Reproduce the counterexample
 
-1. Keep six credits and a penalty of 0.03. Yarn strength ranks first. A dry coupon often gives a positive signal, yet its result cannot change the leading hypothesis at the initial prior.
-2. Approve the yarn test and select a negative signal. Inspect the new ranking and decide whether to test again.
-3. Reset and change only the signal. Compare the follow-up decision. Then set the budget to one credit and inspect why the system defers.
-4. Export the JSON record to inspect the model assumptions, decisions and observations. Reset clears the record and retains the selected budget and penalty.
+Select **Counterexample**. The textile weights are 25, 30 and 45, with four credits and a price of 0.01 per credit. The four test rows follow the order of the [21 December 2026 model](https://github.com/kimphuctran/TEX-KNOW/blob/64c443c611a6a34ca2055828483e9ad3e3e16cf2/model.js).
 
-## How the experiment is chosen
+| Policy | First test | Expected terminal error | Expected credits | Objective J |
+|---|---|---:|---:|---:|
+| Stop now | None | 0.55000 | 0 | 0.55000 |
+| Greedy | Conditioned coupon | 0.32650 | 3 | 0.35650 |
+| Precommit to imaging and yarn | Either order | 0.15478 | 4 | 0.19478 |
+| Dynamic programming | Weave imaging | 0.15478 | 3.318 | 0.18796 |
 
-The model assumes one dominant mechanism among fibre damage, weave distortion and a weak interface. The prior is (0.40, 0.35, 0.25). The table in the lab exposes the complete likelihood model. Each binary test may be used once. Given the mechanism, test outcomes are assumed independent.
+The one-step net benefit is 0.19350 for the conditioned coupon and 0.19300 for imaging. Imaging preserves two credits. Its positive branch stops (probability 0.341), while its negative branch takes yarn strength. Select a policy, approve the proposed test and choose a simulated result. Reset and compare opposite branches. Try a price of 0.011 and then 0.11. The plot samples prices, so use the numeric input near ties.
 
-For belief vector p the loss is one for an incorrect mechanism and zero otherwise. The minimum expected loss is R(p) = 1 − max(p). For experiment e, multiply each prior weight by the likelihood of the observed outcome and normalise to get the posterior. Before observing the result, compute
+**README · 21/12** restores weights 40, 35, 25 with six credits and price 0.03. Both policies start with yarn strength and achieve 0.23382. The initial yarn signal probability is 0.42, its one-step net gain is 0.234, and the dry coupon gives zero immediate error reduction despite a positive probability of 0.5885. The [historical README](https://github.com/kimphuctran/TEX-KNOW/blob/64c443c611a6a34ca2055828483e9ad3e3e16cf2/README.md) defines the original exercise.
 
-    gain(e) = R(p) − Σ_z P(z | p,e) R(posterior after z)
-    net(e)  = gain(e) − penalty × cost(e)
+## Decision model
 
-**Explainable AI (XAI)** exposes both possible outcomes, their probability, expected loss reduction and cost. At the initial settings the yarn signal has probability 0.42. Expected error falls from 0.600 to 0.306, giving a net gain of 0.234. The dry coupon has zero expected reduction in classification error despite a positive-signal probability of 0.5885. Other objectives, such as entropy reduction, can rank these tests differently.
+Each scenario assumes one of three mutually exclusive states, known binary likelihoods and conditionally independent signals given the state. Each test is available once. Use **Likelihoods & transfer** to inspect the full table. Initial weights are normalised. Each observed signal multiplies the current state probabilities by its likelihoods, followed by normalisation.
 
-**Human-Centered Learning Mechanics (HCLM)** informs this simplified control loop. Only affordable unused tests with positive net gain qualify. The reviewer can defer, approve or cancel before observing a signal. Only an observed outcome changes the belief state. The mean Brier score tracks squared forecast errors before updates. User-selected outcomes cannot establish calibration. The policy is one-step and may overlook useful sequences. A leading hypothesis still needs independent replication and tests against alternative explanations.
+- A wrong terminal label costs one. The best current error is R(p) = 1 − max(p). Stopping assigns a most probable label in the mathematical model.
+- J is expected terminal error plus λ times expected credits. Every possible path must fit the budget.
+- Greedy chooses the largest immediate reduction in expected error less λ times the test cost. It stops if no affordable unused test exceeds 1e-10 in net benefit.
+- Dynamic programming compares stopping with every feasible test, including those with zero or negative immediate net benefit. Q is the cost penalty plus the probability-weighted optimal values after the two outcomes. Smaller values are better. The green row marks the optimal first test. The browser treats score differences below about 1e-13 as ties, favouring stopping then listed order.
+- The tree gives conditional probabilities. All displayed objectives exclude sunk costs. A reviewer can switch policy between observations. Each forecast assumes that the selected policy will be followed thereafter.
 
-## Future research and transfer to other disciplines
+**Human review.** Approval alone, cancellation and deferral leave beliefs and credits unchanged. Deferral suspends the exercise without assigning a real-world label. Only observed outcomes update the model. The JSON file records the scenario, actions, forecasts, observed history, policy trees and mean pre-update Brier score. Chosen outcomes cannot validate calibration. Reset clears the record and retains current inputs.
 
-| Field | Competing explanations | Discriminating evidence | Independent check |
-|---|---|---|---|
-| Textile composites | Fibre damage, weave distortion, weak bonding | Yarn testing, imaging, conditioned coupons | New batch and laboratory |
-| Energy storage | Calendar ageing or cycling effects | Matched storage and cycling histories | Separate cell lots |
-| Manufacturing | Tool wear or sensor drift | Independent gauge and reference part | Second production line |
-| Education | Conceptual gap or dependence on a tool | Matched unaided and assisted exercises | Unseen tasks in a later cohort |
+## Other fields
 
-The reusable element is the question of which observation would change a decision. A new field needs its own mechanisms, uncertainty model, costs, validation criteria and human authority. The textile probabilities have no validity outside this simulation.
+Each link loads its own illustrative parameters. A deployment needs domain-specific loss, costs, representative data, review authority, checks for multiple mechanisms and independent validation.
 
-- **Evidence quality.** Link specimens to process history, conditioning, measurement units and lab protocols. Estimate likelihoods from held-out batches and study how results change when mechanisms coexist.
-- **Sequential design.** Compare one-step selection, multi-step policies, fixed sequences and random selection under equal budgets. Report error, calibration, cost and deferral frequency across independent runs.
-- **Scientific validation.** Pre-register hypotheses and falsification criteria. Test a new batch in a second laboratory before transferring an explanation. Track disagreements and revisions in an evidence graph.
+| Lab | Rival explanations | Independent check |
+|---|---|---|
+| [Textiles](https://kimphuctran.github.io/TEX-KNOW/?scenario=textile) | Fibre damage, distorted weave, weak interface | New batches and a second laboratory |
+| [Batteries](https://kimphuctran.github.io/TEX-KNOW/?scenario=battery) | Calendar ageing, cycle wear, contact loss | Separate lots with matched histories |
+| [Manufacturing](https://kimphuctran.github.io/TEX-KNOW/?scenario=factory) | Tool wear, gauge drift, feed variation | Independent gauge and production line |
+| [Education](https://kimphuctran.github.io/TEX-KNOW/?scenario=education) | Concept gap, tool reliance, language barrier | Unseen tasks, later cohort and fairness review |
+| [Water networks](https://kimphuctran.github.io/TEX-KNOW/?scenario=water) | Leak, meter bias, demand shift | Held-out districts and seasons |
 
-## Run locally
+## Run and replay
 
-Open index.html alongside model.js and discovery.svg. No build, packages, accounts or network connection are required for the simulation. Run `node test.js` to check Bayesian updates, feasibility, deferral, scoring and 633 possible ordered histories including the empty history. To replay an exported file locally, run `node -e "console.log(require('./model').replay(require('./tex-know.json').history))"`.
+Open index.html alongside model.js and lab.js. No server, accounts or packages are needed. Run `node test.js` for 633 ordered histories, 225 scenario comparisons and objective checks. Replay a version 2 export with the following command.
+
+```sh
+node -e "const r=require('./tex-know.json'),t=require('./model'); console.log(t.engine(r.model,r.prior).replay(r.history,r.budget))"
+```
 
 ## Research context
 
-- K. D. Tran, T. T. H. Ho and K. P. Tran. “Human-Centered Reliable AI and Decision Support: From Model Evidence to Accountable Action.” Chapter 8 in K. P. Tran (ed.), [Reliable AI Systems: Federated, Explainable, and Physics-informed Intelligence](https://link.springer.com/book/9783032484055), Springer. Chapter published, online version forthcoming. The TEX-KNOW perspective motivates this independent simulation.
+The [Bayesian design review](https://doi.org/10.1214/ss/1177009939), [sequential design by dynamic programming](https://arxiv.org/abs/1604.08320) and [cost-sensitive feature acquisition](https://doi.org/10.1016/j.patcog.2006.11.008) provide the decision-theoretic background.
+
+- K. D. Tran, T. T. H. Ho and K. P. Tran. “Human-Centered Reliable AI and Decision Support: From Model Evidence to Accountable Action.” Chapter 8 in K. P. Tran (ed.), [Reliable AI Systems: Federated, Explainable, and Physics-informed Intelligence](https://link.springer.com/book/9783032484055), Springer.
 - K. P. Tran. *Human-Centered Learning Mechanics: Control, Calibration and Governed Action for Industrial AI Decision Systems*. Springer Nature, in press.
 
-TEX-KNOW research concept · Kim Phuc Tran. This repository contains original demonstration code and illustrative parameters only.
+TEX-KNOW research concept · [Kim Phuc Tran](https://sites.google.com/view/kim-phuc-tran).
