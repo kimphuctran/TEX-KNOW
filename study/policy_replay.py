@@ -70,12 +70,15 @@ class Design:
         assert self.mass[self.root] == self.den
         self.fixed_error = [sum(self.stop[s] for s in states) for states in self.states]
 
-    def plan(self, cap, price):
+    def plan(self, cap, price, graph=None):
         """Solve all reachable partial states for a single price and hard cap."""
         mult = int(round(1000 * price))
         assert abs(mult / 1000 - price) < 1e-12
         limit = int(cap*self.total)
-        feasible = [m for m, cost in enumerate(self.spend) if cost <= limit]
+        if graph is not None and graph.cost != self.c:
+            raise ValueError('Planning costs do not match the graph')
+        feasible = [m for m, cost in enumerate(self.spend) if cost <= limit
+                    and (graph is None or graph.closed(m))]
         fixed = min(feasible, key=lambda m: (self.fixed_error[m] +
                     mult * self.spend[m] * self.den, self.spend[m], m))
         policies = {name: {} for name in ['greedy', 'ratio', 'fixed', 'dp']}
@@ -87,10 +90,13 @@ class Design:
                 value[s] = self.stop[s]
                 policies['dp'][s] = None
                 policies['fixed'][s] = next((i for i in self.next[s]
-                                              if fixed & (1 << i)), None)
+                                              if fixed & (1 << i) and
+                                              (graph is None or graph.ready(mask,i))), None)
                 gi = ri = None
                 best_g, best_r, divisor = 0, 0, 1
                 for i, children in self.next[s].items():
+                    if graph is not None and not graph.ready(mask,i):
+                        continue
                     if self.spend[mask] + self.c[i] > limit:
                         continue
                     fee = self.mass[s] * mult * self.c[i]
@@ -119,6 +125,7 @@ class Design:
                     key = tuple(slice(None) if v == self.k else v for v in s)
                     predictions[key], purchases[key] = self.label[s], mask
                     return self.stop[s] + self.mass[s] * mult * self.spend[mask], 1
+                assert graph is None or (graph.closed(mask) and graph.ready(mask,i))
                 branches = [visit(t, mask | (1 << i)) for t in self.next[s][i]]
                 return sum(a for a, _ in branches), sum(b for _, b in branches)
 
@@ -146,9 +153,11 @@ def replay(tag, D):
     for train, val, holdouts in exp.splits(tag, D):
         assert not (train & val).any()
         x, k = singleton_outputs(D, train)
+        from ontology import catalog
+        graph = catalog() if tag=='knit' else None
         planner = Design(x[val], y[val], k, D['cost'])
         for cap, price in product(exp.CAPS, exp.PRICES):
-            plans = planner.plan(cap, price)
+            plans = planner.plan(cap, price, graph)
             for env, test in holdouts.items():
                 assert not (test & (train | val)).any()
                 idx = tuple(x[test].T)

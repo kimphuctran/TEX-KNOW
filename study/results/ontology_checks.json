@@ -1,0 +1,18 @@
+{
+  "base": {
+    "histories": 256,
+    "purchases": 256
+  },
+  "ordered": {
+    "histories": 208,
+    "purchases": 168
+  },
+  "comparison": {
+    "tuples": 81,
+    "label_changes": 0,
+    "extra_panel": 1570,
+    "same_count": 2730,
+    "delta_J": 0.009127906976744187,
+    "fitted_DP_change": 0.008631937263012757
+  }
+}

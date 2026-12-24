@@ -33,9 +33,13 @@ if a.workbook or a.full:
     call('team','../input',*extra)
     call('power_team',*extra)
     call('check_team',*extra)
+    call('ontology_study')
+    call('ontology_edges')
+    call('plot_ontology')
     if a.full:
         call('finite_batch')
         call('plot_revision')
         call('plot_team')
+call('check_ontology')
 call('check_results',base='.')
 call('check_team')

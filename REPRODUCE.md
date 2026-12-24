@@ -6,6 +6,7 @@ The two browser labs work from an extracted copy of the repository. Open index.h
 python -m pip install -r requirements.txt
 node test.js
 node test-team.js
+node test-ontology.js
 python reproduce.py
 ```
 
@@ -20,9 +21,30 @@ python reproduce.py --workbook /path/to/production.xlsx
 python reproduce.py --full --workbook /path/to/production.xlsx
 ```
 
-The first command refits the knitting models, produces textile-specific results with a knit suffix and regenerates team-data.js. The second additionally downloads and checks the raw archives from [UCI hydraulic systems](https://doi.org/10.24432/C5CW21) and [UCI gas drift](https://doi.org/10.24432/C5RP6W), then regenerates the combined results. The gas archive describes research use only. No raw sensor archive is tracked.
+The first command refits the knitting models, produces textile-specific results with a knit suffix and regenerates team-data.js and ontology-data.js. The second additionally downloads and checks the raw archives from [UCI hydraulic systems](https://doi.org/10.24432/C5CW21) and [UCI gas drift](https://doi.org/10.24432/C5RP6W), then regenerates the combined results. The gas archive describes research use only. No raw sensor archive is tracked.
 
 The knitting task uses June for classifiers, July for a joint model of panel messages and labels, and August for evaluation. Cooler settings are rotated as train, planning and evaluation groups. Gas batches 1–6 train the classifiers, 7 determines the policy, and 8–10 are held out. The 1,168 new-lot rows are nested inside August. The 70 comparisons exclude that subset and reuse observations across caps and prices.
+
+## How the graph enters planning
+
+The JSON-LD file in `study/ontology.jsonld` includes the vocabulary, source fields, process descriptions, four panels, two agents and two workflows. A workflow links to a review plan and a human reviewer. The baseline has no prerequisites. The alternative requires an observed construction message before yarn. This is a restriction on record access. It says nothing about the causal influence of construction on yarn. Hydraulic and gas experiments retain their original panel definitions.
+
+- Run `python study/check_ontology.py` from the root to read the graph with RDFLib, execute the material query below, reject 11 corrupted graphs, count valid histories and check all published comparisons. No workbook is required.
+- The closed-world checks in `ontology.py` require a unique owner and positive cost for each panel. They keep the target outside the allowed fields, validate the source mappings and reject cycles. The transitive closure of predecessors is applied before greedy selection, Bellman optimisation, proposal training, coordinated improvement and explanation. Class zero is an observed symbol. A missing panel has a separate code.
+- `ontology_study.py` fits the same six-field representation for both workflows. It computes the paired comparisons and generates `ontology-data.js` for the alternative workflow. The base trees remain in `team-data.js`. For each scenario preselect the comparator, audit size and risk limit. Each numerical decision concerns a separate fixed plan.
+- `ontology_edges.py` changes the graph one ordered pair at a time. At each cap it solves both exact planning problems on the same July law. In `ontology_edges.csv`, `affected_mass` is the probability that the unrestricted optimum buys the successor but skips its predecessor. `overflow` is the probability that adding the predecessor exceeds the cap. Here the bound equals overflow plus 0.025 times the difference between affected mass and overflow. The exact numerators and common integer denominator are provided. Bounds concern the fitted law. The error counts use held-out August records.
+
+The query returns the two columns yarn and composition, owner B and prerequisite Construction.
+
+```sparql
+PREFIX tk: <https://kimphuctran.github.io/TEX-KNOW/ontology#>
+SELECT ?owner ?column ?prior WHERE {
+  tk:Knitting tk:usesMaterial ?subject .
+  ?p tk:about ?subject ; tk:ownedBy ?owner ; tk:usesField/tk:column ?column .
+  tk:Ordered tk:hasRule ?r .
+  ?r tk:afterPanel ?p ; tk:beforePanel ?prior .
+}
+```
 
 ## Reading the results
 

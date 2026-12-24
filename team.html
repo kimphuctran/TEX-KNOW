@@ -7,6 +7,7 @@
   <title>Cooperative testing · TEX-KNOW</title>
   <link rel="stylesheet" href="team.css">
   <script defer src="team-data.js"></script>
+  <script defer src="ontology-data.js"></script>
   <script defer src="team.js"></script>
 </head>
 <body>
@@ -28,12 +29,21 @@
     <noscript>Enable JavaScript to explore the trained policy.</noscript>
     <p id="issue" role="alert" hidden></p>
     <div id="app" hidden>
-      <section id="policy" aria-label="Policy selection">
-        <div class="actions">
-          <button type="button" id="learned" aria-pressed="true">Trained team</button>
-          <button type="button" id="repair" aria-pressed="false">One-step repair</button>
+      <section id="policy" aria-label="Policy and access rule">
+        <div>
+          <div class="actions">
+            <button type="button" id="learned" aria-pressed="true">Trained team</button>
+            <button type="button" id="repair" aria-pressed="false">One-step repair</button>
+          </div>
+          <p id="provenance" class="small"></p>
         </div>
-        <p id="provenance" class="small"></p>
+        <div class="rule">
+          <div class="spread">
+            <label for="ordered"><input type="checkbox" id="ordered" role="switch" aria-describedby="scenario">Require construction before yarn</label>
+            <a href="#ontology">View ontology ↓</a>
+          </div>
+          <p id="scenario" class="small" role="status"></p>
+        </div>
       </section>
       <div class="workspace">
         <section class="pane path" aria-labelledby="path-title">
@@ -59,12 +69,13 @@
             <h2 id="explain-title">What would another choice cost?</h2>
             <span class="tag">XAI</span>
           </div>
-          <p class="small">Try each feasible action, then follow the selected policy. Lower expected loss is better.</p>
+          <p class="small">Compare each allowed action, then follow the selected policy. Lower expected loss is better.</p>
           <div id="scores"></div>
           <p id="margin" class="note"></p>
+          <p id="excluded" class="small" hidden></p>
           <details>
             <summary>How the scores work</summary>
-            <p>At the current state, the score includes the expected probability of a classification error plus 0.10 times expected additional spend. Each new panel costs 0.25 budget units, adding 0.025 to the score. Previous spending is excluded.</p>
+            <p id="cost-rule"></p>
             <p>The team resolves proposals in priority order. A negative margin means a feasible alternative has lower expected loss. These are July model comparisons, separate from the observed August results.</p>
           </details>
         </section>
@@ -74,6 +85,21 @@
           <p class="small" id="support"></p>
         </section>
       </div>
+      <section class="pane" id="ontology" aria-labelledby="knowledge-title">
+        <div class="spread">
+          <div>
+            <div class="tag">Ontology <span id="version"></span> &nbsp; / &nbsp; Knitting</div>
+            <h2 id="knowledge-title">What can each agent observe?</h2>
+          </div>
+          <a href="https://github.com/kimphuctran/TEX-KNOW/blob/master/study/ontology.jsonld">JSON-LD source ↗︎</a>
+        </div>
+        <p>A classifier reads each panel’s fields and reveals one predicted GSM band. The recorded GSM stays hidden until evaluation.</p>
+        <table aria-label="Panel ownership, textile concepts, inputs and predicted values">
+          <thead><tr><th scope="col">Owner</th><th scope="col">Panel</th><th scope="col">Textile concept</th><th scope="col">Input fields</th><th scope="col">Access or prediction</th></tr></thead>
+          <tbody id="knowledge"></tbody>
+        </table>
+        <p class="small" id="dependency"></p>
+      </section>
       <section id="review" class="pane" aria-labelledby="review-title">
         <div class="spread">
           <div>
@@ -82,7 +108,7 @@
           </div>
           <span class="demo">Retrospective demo</span>
         </div>
-        <p>A separate audit compares the selected policy with greedy acquisition on <b id="cases"></b> August records. Your choices above explore a single path and leave this audit unchanged.</p>
+        <p>The audit compares the selected policy with greedy acquisition on <b id="cases"></b> August records. <span id="review-rule"></span> Exploring a single path leaves this audit unchanged.</p>
         <div class="audit-grid">
           <div>
             <h3>Recorded August performance</h3>
@@ -99,7 +125,7 @@
             <details>
               <summary>Sampling and uncertainty</summary>
               <p>Each plan samples conflicting predictions without replacement. A harm occurs when only the selected policy is wrong. A benefit occurs when only greedy is wrong. If both are wrong the difference in error is zero.</p>
-              <p>Exact hypergeometric bounds allocate 0.025 to each tail. Joint coverage is at least 95% for each fixed design separately, conditional on this batch. The upper loss gap combines both bounds and the observed spending difference.</p>
+              <p id="limits"></p>
               <p>Choose the audit size before reviewing labels. These examples do not permit extending a sample until it passes or selecting the most favourable result.</p>
             </details>
           </div>

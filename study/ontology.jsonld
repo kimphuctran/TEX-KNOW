@@ -1,0 +1,738 @@
+{
+  "@context": {
+    "tk": "https://kimphuctran.github.io/TEX-KNOW/ontology#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "@vocab": "https://kimphuctran.github.io/TEX-KNOW/ontology#",
+    "label": "rdfs:label",
+    "note": "rdfs:comment"
+  },
+  "@graph": [
+    {
+      "@id": "tk:TEX_KNOW",
+      "@type": "owl:Ontology",
+      "label": "TEX-KNOW knitting and information access",
+      "owl:versionInfo": "1.0",
+      "note": "The public workbook documents fields. The panel design, access rules, review limits and participants are scenarios."
+    },
+    {
+      "@id": "tk:TextileConcept",
+      "@type": "rdfs:Class"
+    },
+    {
+      "@id": "tk:RecordField",
+      "@type": "rdfs:Class"
+    },
+    {
+      "@id": "tk:InputField",
+      "@type": "rdfs:Class",
+      "rdfs:subClassOf": {
+        "@id": "tk:RecordField"
+      }
+    },
+    {
+      "@id": "tk:RecordedTarget",
+      "@type": "rdfs:Class",
+      "rdfs:subClassOf": {
+        "@id": "tk:RecordField"
+      }
+    },
+    {
+      "@id": "tk:Panel",
+      "@type": "rdfs:Class"
+    },
+    {
+      "@id": "tk:Agent",
+      "@type": "rdfs:Class"
+    },
+    {
+      "@id": "tk:MessageType",
+      "@type": "rdfs:Class"
+    },
+    {
+      "@id": "tk:Band",
+      "@type": "rdfs:Class"
+    },
+    {
+      "@id": "tk:Workflow",
+      "@type": "rdfs:Class"
+    },
+    {
+      "@id": "tk:Prerequisite",
+      "@type": "rdfs:Class"
+    },
+    {
+      "@id": "tk:ReviewPlan",
+      "@type": "rdfs:Class"
+    },
+    {
+      "@id": "tk:Reviewer",
+      "@type": "rdfs:Class"
+    },
+    {
+      "@id": "tk:DataSource",
+      "@type": "rdfs:Class"
+    },
+    {
+      "@id": "tk:ownedBy",
+      "@type": "rdf:Property",
+      "rdfs:domain": {
+        "@id": "tk:Panel"
+      },
+      "rdfs:range": {
+        "@id": "tk:Agent"
+      }
+    },
+    {
+      "@id": "tk:usesField",
+      "@type": "rdf:Property",
+      "rdfs:domain": {
+        "@id": "tk:Panel"
+      },
+      "rdfs:range": {
+        "@id": "tk:InputField"
+      }
+    },
+    {
+      "@id": "tk:about",
+      "@type": "rdf:Property",
+      "rdfs:domain": {
+        "@id": "tk:Panel"
+      },
+      "rdfs:range": {
+        "@id": "tk:TextileConcept"
+      }
+    },
+    {
+      "@id": "tk:describes",
+      "@type": "rdf:Property",
+      "rdfs:domain": {
+        "@id": "tk:RecordField"
+      },
+      "rdfs:range": {
+        "@id": "tk:TextileConcept"
+      }
+    },
+    {
+      "@id": "tk:emits",
+      "@type": "rdf:Property",
+      "rdfs:domain": {
+        "@id": "tk:Panel"
+      },
+      "rdfs:range": {
+        "@id": "tk:MessageType"
+      }
+    },
+    {
+      "@id": "tk:estimates",
+      "@type": "rdf:Property",
+      "rdfs:domain": {
+        "@id": "tk:MessageType"
+      },
+      "rdfs:range": {
+        "@id": "tk:RecordedTarget"
+      }
+    },
+    {
+      "@id": "tk:hasBand",
+      "@type": "rdf:Property",
+      "rdfs:domain": {
+        "@id": "tk:MessageType"
+      },
+      "rdfs:range": {
+        "@id": "tk:Band"
+      }
+    },
+    {
+      "@id": "tk:source",
+      "@type": "rdf:Property",
+      "rdfs:domain": {
+        "@id": "tk:RecordField"
+      },
+      "rdfs:range": {
+        "@id": "tk:DataSource"
+      }
+    },
+    {
+      "@id": "tk:hasRule",
+      "@type": "rdf:Property",
+      "rdfs:domain": {
+        "@id": "tk:Workflow"
+      },
+      "rdfs:range": {
+        "@id": "tk:Prerequisite"
+      }
+    },
+    {
+      "@id": "tk:beforePanel",
+      "@type": "rdf:Property",
+      "rdfs:domain": {
+        "@id": "tk:Prerequisite"
+      },
+      "rdfs:range": {
+        "@id": "tk:Panel"
+      }
+    },
+    {
+      "@id": "tk:afterPanel",
+      "@type": "rdf:Property",
+      "rdfs:domain": {
+        "@id": "tk:Prerequisite"
+      },
+      "rdfs:range": {
+        "@id": "tk:Panel"
+      }
+    },
+    {
+      "@id": "tk:review",
+      "@type": "rdf:Property",
+      "rdfs:domain": {
+        "@id": "tk:Workflow"
+      },
+      "rdfs:range": {
+        "@id": "tk:ReviewPlan"
+      }
+    },
+    {
+      "@id": "tk:authority",
+      "@type": "rdf:Property",
+      "rdfs:domain": {
+        "@id": "tk:ReviewPlan"
+      },
+      "rdfs:range": {
+        "@id": "tk:Reviewer"
+      }
+    },
+    {
+      "@id": "tk:column",
+      "@type": "rdf:Property",
+      "rdfs:domain": {
+        "@id": "tk:RecordField"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      }
+    },
+    {
+      "@id": "tk:header",
+      "@type": "rdf:Property",
+      "rdfs:domain": {
+        "@id": "tk:RecordField"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      }
+    },
+    {
+      "@id": "tk:index",
+      "@type": "rdf:Property",
+      "rdfs:domain": {
+        "@id": "tk:Panel"
+      },
+      "rdfs:range": {
+        "@id": "xsd:integer"
+      }
+    },
+    {
+      "@id": "tk:cost",
+      "@type": "rdf:Property",
+      "rdfs:domain": {
+        "@id": "tk:Panel"
+      },
+      "rdfs:range": {
+        "@id": "xsd:integer"
+      }
+    },
+    {
+      "@id": "tk:unit",
+      "@type": "rdf:Property",
+      "rdfs:domain": {
+        "@id": "tk:RecordedTarget"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      }
+    },
+    {
+      "@id": "tk:minExclusive",
+      "@type": "rdf:Property",
+      "rdfs:domain": {
+        "@id": "tk:Band"
+      },
+      "rdfs:range": {
+        "@id": "xsd:integer"
+      }
+    },
+    {
+      "@id": "tk:maxInclusive",
+      "@type": "rdf:Property",
+      "rdfs:domain": {
+        "@id": "tk:Band"
+      },
+      "rdfs:range": {
+        "@id": "xsd:integer"
+      }
+    },
+    {
+      "@id": "tk:order",
+      "@type": "rdf:Property",
+      "rdfs:domain": {
+        "@id": "tk:Band"
+      },
+      "rdfs:range": {
+        "@id": "xsd:integer"
+      }
+    },
+    {
+      "@id": "tk:cap",
+      "@type": "rdf:Property",
+      "rdfs:domain": {
+        "@id": "tk:ReviewPlan"
+      },
+      "rdfs:range": {
+        "@id": "xsd:integer"
+      }
+    },
+    {
+      "@id": "tk:price",
+      "@type": "rdf:Property",
+      "rdfs:domain": {
+        "@id": "tk:ReviewPlan"
+      },
+      "rdfs:range": {
+        "@id": "xsd:double"
+      }
+    },
+    {
+      "@id": "tk:tolerance",
+      "@type": "rdf:Property",
+      "rdfs:domain": {
+        "@id": "tk:ReviewPlan"
+      },
+      "rdfs:range": {
+        "@id": "xsd:double"
+      }
+    },
+    {
+      "@id": "tk:alpha",
+      "@type": "rdf:Property",
+      "rdfs:domain": {
+        "@id": "tk:ReviewPlan"
+      },
+      "rdfs:range": {
+        "@id": "xsd:double"
+      }
+    },
+    {
+      "@id": "tk:incumbent",
+      "@type": "rdf:Property",
+      "rdfs:domain": {
+        "@id": "tk:ReviewPlan"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      }
+    },
+    {
+      "@id": "tk:AhmedV1",
+      "@type": "DataSource",
+      "label": "Ahmed, Knitting-dataset v1, raw production workbook",
+      "rdfs:seeAlso": {
+        "@id": "https://doi.org/10.17632/vs2vjzkw5h.1"
+      }
+    },
+    {
+      "@id": "tk:A",
+      "@type": "Agent",
+      "label": "Production records"
+    },
+    {
+      "@id": "tk:B",
+      "@type": "Agent",
+      "label": "Yarn and stitch records"
+    },
+    {
+      "@id": "tk:HumanReviewer",
+      "@type": "Reviewer",
+      "label": "Responsible human reviewer"
+    },
+    {
+      "@id": "tk:ArealWeight",
+      "@type": "TextileConcept",
+      "label": "Fabric mass per unit area"
+    },
+    {
+      "@id": "tk:GSM",
+      "@type": "RecordedTarget",
+      "column": "GSM",
+      "header": "GSM",
+      "source": {
+        "@id": "tk:AhmedV1"
+      },
+      "describes": {
+        "@id": "tk:ArealWeight"
+      },
+      "unit": "g/m²"
+    },
+    {
+      "@id": "tk:Low",
+      "@type": "Band",
+      "order": 0,
+      "maxInclusive": 140
+    },
+    {
+      "@id": "tk:Middle",
+      "@type": "Band",
+      "order": 1,
+      "minExclusive": 140,
+      "maxInclusive": 200
+    },
+    {
+      "@id": "tk:High",
+      "@type": "Band",
+      "order": 2,
+      "minExclusive": 200
+    },
+    {
+      "@id": "tk:GSMEstimate",
+      "@type": "MessageType",
+      "estimates": {
+        "@id": "tk:GSM"
+      },
+      "hasBand": [
+        {
+          "@id": "tk:Low"
+        },
+        {
+          "@id": "tk:Middle"
+        },
+        {
+          "@id": "tk:High"
+        }
+      ],
+      "note": "Classifier output after disclosure. Recorded GSM is withheld."
+    },
+    {
+      "@id": "tk:Equipment",
+      "@type": "TextileConcept",
+      "label": "Knitting machine configuration"
+    },
+    {
+      "@id": "tk:field_brand",
+      "@type": "InputField",
+      "column": "brand",
+      "header": "M/C Brand",
+      "source": {
+        "@id": "tk:AhmedV1"
+      },
+      "describes": {
+        "@id": "tk:Equipment"
+      }
+    },
+    {
+      "@id": "tk:field_machine",
+      "@type": "InputField",
+      "column": "machine",
+      "header": "M/C Dia & Gauge",
+      "source": {
+        "@id": "tk:AhmedV1"
+      },
+      "describes": {
+        "@id": "tk:Equipment"
+      }
+    },
+    {
+      "@id": "tk:Machine",
+      "@type": "Panel",
+      "label": "Machine",
+      "index": 0,
+      "cost": 1,
+      "ownedBy": {
+        "@id": "tk:A"
+      },
+      "about": {
+        "@id": "tk:Equipment"
+      },
+      "usesField": [
+        {
+          "@id": "tk:field_brand"
+        },
+        {
+          "@id": "tk:field_machine"
+        }
+      ],
+      "emits": {
+        "@id": "tk:GSMEstimate"
+      }
+    },
+    {
+      "@id": "tk:Structure",
+      "@type": "TextileConcept",
+      "label": "Fabric structure"
+    },
+    {
+      "@id": "tk:field_construction",
+      "@type": "InputField",
+      "column": "construction",
+      "header": "Construction",
+      "source": {
+        "@id": "tk:AhmedV1"
+      },
+      "describes": {
+        "@id": "tk:Structure"
+      }
+    },
+    {
+      "@id": "tk:Construction",
+      "@type": "Panel",
+      "label": "Construction",
+      "index": 1,
+      "cost": 1,
+      "ownedBy": {
+        "@id": "tk:A"
+      },
+      "about": {
+        "@id": "tk:Structure"
+      },
+      "usesField": [
+        {
+          "@id": "tk:field_construction"
+        }
+      ],
+      "emits": {
+        "@id": "tk:GSMEstimate"
+      }
+    },
+    {
+      "@id": "tk:Material",
+      "@type": "TextileConcept",
+      "label": "Yarn specification"
+    },
+    {
+      "@id": "tk:field_yarn",
+      "@type": "InputField",
+      "column": "yarn",
+      "header": "Yarn Count",
+      "source": {
+        "@id": "tk:AhmedV1"
+      },
+      "describes": {
+        "@id": "tk:Material"
+      }
+    },
+    {
+      "@id": "tk:field_composition",
+      "@type": "InputField",
+      "column": "composition",
+      "header": "Composition",
+      "source": {
+        "@id": "tk:AhmedV1"
+      },
+      "describes": {
+        "@id": "tk:Material"
+      }
+    },
+    {
+      "@id": "tk:Yarn",
+      "@type": "Panel",
+      "label": "Yarn & composition",
+      "index": 2,
+      "cost": 1,
+      "ownedBy": {
+        "@id": "tk:B"
+      },
+      "about": {
+        "@id": "tk:Material"
+      },
+      "usesField": [
+        {
+          "@id": "tk:field_yarn"
+        },
+        {
+          "@id": "tk:field_composition"
+        }
+      ],
+      "emits": {
+        "@id": "tk:GSMEstimate"
+      }
+    },
+    {
+      "@id": "tk:Loop",
+      "@type": "TextileConcept",
+      "label": "Stitch settings"
+    },
+    {
+      "@id": "tk:field_stitch",
+      "@type": "InputField",
+      "column": "stitch",
+      "header": "Stich",
+      "source": {
+        "@id": "tk:AhmedV1"
+      },
+      "describes": {
+        "@id": "tk:Loop"
+      }
+    },
+    {
+      "@id": "tk:Stitch",
+      "@type": "Panel",
+      "label": "Stitch",
+      "index": 3,
+      "cost": 1,
+      "ownedBy": {
+        "@id": "tk:B"
+      },
+      "about": {
+        "@id": "tk:Loop"
+      },
+      "usesField": [
+        {
+          "@id": "tk:field_stitch"
+        }
+      ],
+      "emits": {
+        "@id": "tk:GSMEstimate"
+      }
+    },
+    {
+      "@id": "tk:AugustReview",
+      "@type": "ReviewPlan",
+      "cap": 1,
+      "price": 0.1,
+      "alpha": 0.05,
+      "tolerance": 0.02,
+      "incumbent": "greedy",
+      "authority": {
+        "@id": "tk:HumanReviewer"
+      },
+      "note": "One fixed review plan per policy pair and sample fraction. Numerical eligibility only."
+    },
+    {
+      "@id": "tk:Base",
+      "@type": "Workflow",
+      "label": "No ordering requirement",
+      "review": {
+        "@id": "tk:AugustReview"
+      }
+    },
+    {
+      "@id": "tk:Ordered",
+      "@type": "Workflow",
+      "label": "Construction before yarn",
+      "review": {
+        "@id": "tk:AugustReview"
+      },
+      "hasRule": {
+        "@id": "tk:C_before_Y"
+      }
+    },
+    {
+      "@id": "tk:C_before_Y",
+      "@type": "Prerequisite",
+      "beforePanel": {
+        "@id": "tk:Construction"
+      },
+      "afterPanel": {
+        "@id": "tk:Yarn"
+      },
+      "note": "Hypothetical permission to open yarn only after observing the construction message. No causal or manufacturing precedence is asserted."
+    },
+    {
+      "@id": "tk:KnittingProcess",
+      "@type": "rdfs:Class"
+    },
+    {
+      "@id": "tk:KnittedFabric",
+      "@type": "rdfs:Class"
+    },
+    {
+      "@id": "tk:usesMaterial",
+      "@type": "rdf:Property",
+      "rdfs:domain": {
+        "@id": "tk:KnittingProcess"
+      },
+      "rdfs:range": {
+        "@id": "tk:TextileConcept"
+      }
+    },
+    {
+      "@id": "tk:usesEquipment",
+      "@type": "rdf:Property",
+      "rdfs:domain": {
+        "@id": "tk:KnittingProcess"
+      },
+      "rdfs:range": {
+        "@id": "tk:TextileConcept"
+      }
+    },
+    {
+      "@id": "tk:usesSetting",
+      "@type": "rdf:Property",
+      "rdfs:domain": {
+        "@id": "tk:KnittingProcess"
+      },
+      "rdfs:range": {
+        "@id": "tk:TextileConcept"
+      }
+    },
+    {
+      "@id": "tk:produces",
+      "@type": "rdf:Property",
+      "rdfs:domain": {
+        "@id": "tk:KnittingProcess"
+      },
+      "rdfs:range": {
+        "@id": "tk:KnittedFabric"
+      }
+    },
+    {
+      "@id": "tk:hasStructure",
+      "@type": "rdf:Property",
+      "rdfs:domain": {
+        "@id": "tk:KnittedFabric"
+      },
+      "rdfs:range": {
+        "@id": "tk:TextileConcept"
+      }
+    },
+    {
+      "@id": "tk:hasSpecification",
+      "@type": "rdf:Property",
+      "rdfs:domain": {
+        "@id": "tk:KnittedFabric"
+      },
+      "rdfs:range": {
+        "@id": "tk:TextileConcept"
+      }
+    },
+    {
+      "@id": "tk:Knitting",
+      "@type": "KnittingProcess",
+      "usesMaterial": {
+        "@id": "tk:Material"
+      },
+      "usesEquipment": {
+        "@id": "tk:Equipment"
+      },
+      "usesSetting": {
+        "@id": "tk:Loop"
+      },
+      "produces": {
+        "@id": "tk:Fabric"
+      },
+      "note": "Process description at the level of a generic knitted fabric. No instance identifiers or causal coefficients."
+    },
+    {
+      "@id": "tk:Fabric",
+      "@type": "KnittedFabric",
+      "hasStructure": {
+        "@id": "tk:Structure"
+      },
+      "hasSpecification": {
+        "@id": "tk:ArealWeight"
+      }
+    }
+  ]
+}

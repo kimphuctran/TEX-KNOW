@@ -6,9 +6,29 @@ Which observation can change a decision, and what follow-up will the budget stil
 
 ![From a problem through evidence and human review to independent replication](discovery.svg)
 
+## Textile ontology and access rules
+
+[Explore the ontology](https://kimphuctran.github.io/TEX-KNOW/team.html#ontology) · [RDF graph in JSON-LD](study/ontology.jsonld) · [Full and half budgets](study/results/ontology_edges.csv) · [Paired August results](study/results/ontology_comparison.csv)
+
+The knitting process connects equipment, yarn, stitch settings and fabric construction to a fabric specification. Four panels read six input fields. A panel releases one predicted band. The recorded mass per unit area (GSM) stays hidden. Ownership, access rules, review limits and panel costs describe the experimental workflows. The workbook supplies the recorded fields.
+
+Select **One-step repair** and the **25%** review plan. Turn on **Require construction before yarn**. This hypothetical rule gives the production team the first opportunity to reveal a construction prediction. Any construction result unlocks the yarn panel for agent B. Both the candidate and the greedy reference have been recomputed under this rule.
+
+| Full cap, price 0.10 | Base workflow | Construction first relative to yarn |
+|---|---:|---:|
+| Admissible partial histories | 256 | 208 |
+| First improved purchase | Yarn | Construction |
+| Improved errors | 403 | 403 |
+| Improved mean spend | 0.44959 | 0.54087 |
+| Greedy errors | 532 | 1,029 |
+| Upper bound on new errors | 50 | 256 |
+| Eligible for review at a 2% limit | Yes | No |
+
+Across all 81 possible output tuples the two improved rules agree on the label. The prerequisite costs an additional panel for 1,570 of 4,300 August records. The review outcome changes because the revised greedy comparator is correct on a different set of cases. Human approval remains separate. These are stored-data experiments. A mill would need to validate its own rules.
+
 ## Cooperative testing on knitting records
 
-[Open the MARL, XAI and HCLM replay](https://kimphuctran.github.io/TEX-KNOW/team.html) · [Study code](study/) · [Computed results](study/results/) · [Reproduction guide](REPRODUCE.md)
+[Open the ontology, MARL, XAI and HCLM replay](https://kimphuctran.github.io/TEX-KNOW/team.html) · [Study code](study/) · [Computed results](study/results/) · [Reproduction guide](REPRODUCE.md)
 
 The two agents request information from disjoint groups of panels. Agent A controls the machine and construction panels. Agent B controls the yarn and stitch panels. Both see only the history of purchases and responses. Under a shared hard cap, they learn to request a panel or pass. When both request, priority alternates by depth.
 
@@ -24,7 +44,7 @@ In the replay, select a prediction at each branch to follow the learned team or 
 
 The objective adds 0.10 times normalised information use to the error rate. The held-out task recovers an existing areal-weight category. Panels and prices are experimental choices. The team improved on the single actor in 6 of 70 settings, tied in 51 and lost in 13. On the last gas batch the improved rule introduced 243 errors on previously correct cases, exceeding the illustrative 2% protection limit even though the total objective improved against greedy.
 
-To check both browser paths, run `node test.js` and `node test-team.js`. For data provenance, training, audit design and Python commands, see [REPRODUCE.md](REPRODUCE.md).
+Check the browser paths with `node test.js`, `node test-team.js` and `node test-ontology.js`. For data provenance, training, audit design and Python commands, see [REPRODUCE.md](REPRODUCE.md).
 
 ## Reproduce the counterexample
 

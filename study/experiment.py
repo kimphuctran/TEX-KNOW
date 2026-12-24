@@ -37,12 +37,14 @@ def panels(X,y,group,cost,train,val,test,seed=SEED,leaf=2):
     return ids,c,probs
 
 def textile(root):
+    from ontology import catalog
+    graph = catalog()
     a=pd.read_csv(Path(__file__).parent/'data/knit.csv.gz',keep_default_na=False)
     dates=pd.to_datetime(a.date)
     month=dates.dt.month.to_numpy()
     novel=a.novel.to_numpy()==1
     reject=a.rejection.to_numpy()
-    gsm=np.digitize(a.GSM.to_numpy(),[140,200],right=True)
+    gsm=np.digitize(a[graph.target].to_numpy(),graph.cuts,right=True)
     stats=[]
     for key,sel in [('all',month>0),('June',month==6),('July',month==7),('August',month==8),('August_new',novel)]:
         stats.append(dict(split=key,rows=sum(sel),days=dates[sel].nunique(),numeric=sum(reject[sel]!=-1),
@@ -50,7 +52,7 @@ def textile(root):
           min_date=str(dates[sel].min().date()),max_date=str(dates[sel].max().date())))
     pd.DataFrame(stats).to_csv(OUT/'textile_counts.csv',index=False)
     assert novel.sum()==1168
-    bags=[['brand','machine'],['construction'],['yarn','composition'],['stitch']]
+    bags=graph.fields
     xx=[]; groups=[]
     for j,cats in enumerate(bags):
         enc=OneHotEncoder(handle_unknown='ignore',sparse_output=False,dtype=np.float32).fit(a.loc[month==6,cats])
@@ -58,7 +60,7 @@ def textile(root):
         groups.extend([j]*z.shape[1]); xx.append(z)
     X=np.column_stack(xx)
     assert np.isfinite(X).all()
-    return dict(x=X,group=np.array(groups),block=month,cost=np.array([1,1,1,1]),y=gsm,
+    return dict(x=X,group=np.array(groups),block=month,cost=np.array(graph.cost),y=gsm,
                 novel=novel,reject=reject,days=dates.dt.day.to_numpy())
 
 def splits(tag,D):

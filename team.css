@@ -81,7 +81,7 @@ button.primary:enabled:hover {background:#0b4e43;color:white}
 .score .track {background:#ecf0ed;display:block;height:8px;flex:1;border-radius:4px;overflow:hidden}
 .score .fill {display:block;height:100%;background:#789398;border-radius:4px}
 .score.selected .fill {background:#00806b}
-.score.veto {color:#667c81;font-size:13px}
+.score.veto {color:#4f686e;font-size:13px}
 .badge {margin-left:7px}
 .note,#issue {font-size:14px;border-radius:8px;padding:11px 13px;margin:10px 0;background:var(--light);color:#145c50}
 .note.warn,#issue {background:var(--warm);color:var(--rust)}
@@ -166,17 +166,60 @@ footer.wrap {padding:18px 0 35px}
   table {font-size:13px}
   th,td {padding:8px 3px}
 }
-#policy {display:flex;align-items:center;gap:17px;margin-bottom:16px;border-top:1px solid var(--line);padding-top:16px}
+#policy {display:grid;grid-template-columns:1.07fr 1fr;gap:16px;margin-bottom:16px;border-top:1px solid var(--line);padding-top:16px}
 #policy .actions {flex-shrink:0}
 #policy button {font-size:14px}
 #policy button[aria-pressed=true] {background:var(--ink);border-color:var(--ink);color:white}
-#policy p {margin:0;max-width:680px}
+#policy p {margin:7px 0 0;max-width:540px}
+.rule {padding:8px 15px 11px;background:#e4efe9;border:1px solid #d5e5dd;border-radius:12px}
+.rule .spread,#ontology .spread {flex-wrap:wrap;gap:4px 12px}
+.rule label {display:flex;align-items:center;gap:9px;min-height:28px;font-size:14px;font-weight:650;cursor:pointer}
+#ordered {appearance:none;display:inline-grid;flex:none;place-items:center;justify-content:start;padding:2px;width:36px;height:20px;margin:0;border:1px solid #4d6966;border-radius:20px;background:#536e69;cursor:pointer}
+#ordered::before {content:"";display:block;width:14px;height:14px;border-radius:50%;background:white}
+#ordered:checked {background:var(--teal);border-color:var(--teal);justify-content:end}
+#ontology {margin-top:16px;scroll-margin-top:12px}
+#ontology h2 {margin-top:5px}
+#ontology .spread a,.rule a {font-size:13px;font-weight:620;white-space:nowrap}
+#ontology p {color:var(--muted)}
+#ontology table {text-align:left}
+#ontology code {display:inline-block;padding:1px 5px;background:#edf2f0;color:#315653;font-size:12px;border-radius:4px}
+#ontology tbody tr:last-child>* {border-bottom:0}
+#dependency {border-top:1px solid var(--line);margin-top:0;padding-top:10px}
+#excluded {color:var(--rust)}
+@media (forced-colors:active) {
+  #ordered {appearance:auto}
+  #ordered::before {display:none}
+}
+@media (max-width:800px) {
+  #ontology {margin-top:12px}
+  #ontology table,#ontology tbody,#ontology tr {display:block}
+  #ontology thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #ontology tbody {display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+  #ontology tbody tr {border:1px solid var(--line);border-radius:9px;padding:8px}
+  #ontology th,#ontology td {display:block;border:0;padding:3px;font-size:13px}
+  #ontology td::before {content:attr(data-heading);color:var(--muted);font-size:12px;display:block}
+  #ontology td:nth-child(2) {font-weight:650}
+  #ontology td:nth-child(2)::before {display:none}
+}
+@media (max-width:520px) {
+  #ontology tbody {grid-template-columns:1fr}
+  #ontology td {display:grid;grid-template-columns:38% auto;gap:4px}
+  #ontology td:nth-child(2),#ontology th {display:inline-block}
+  #ontology th::after {content:" →";font-weight:400}
+  #ontology td {grid-template-columns:30% auto}
+  #ontology th,#ontology td {padding:2px 3px}
+  #ontology td:last-child::before {content:"Status"}
+  #ontology .spread a {font-size:12px}
+
+}
+
 tr.current {background:var(--light);color:var(--teal)}
 tr.current th::before {content:'› ';font-weight:bold}
 #margin strong {white-space:nowrap}
 #policy button {padding:9px 13px}
-@media (max-width:760px) {
+@media (max-width:800px) {
   #policy {display:block}
+  .rule {margin-top:12px;padding:10px 12px}
   #policy .actions {display:grid;grid-template-columns:1fr 1fr}
   #policy button {padding:9px 4px;font-size:13px}
   #policy p {margin-top:7px}

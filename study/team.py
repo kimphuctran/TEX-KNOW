@@ -17,7 +17,7 @@ ETA=4.
 SEED=241226
 
 class Team:
-    def __init__(self,x,y,k,cost,cap=1.,price=.1):
+    def __init__(self,x,y,k,cost,cap=1.,price=.1,graph=None):
         self.k,self.n,self.cap,self.price=k,len(cost),cap,price
         self.d=d=Design(x,y,k,cost)
         self.states=ss=sorted([s for states in d.states for s in states],key=lambda s:sum(z!=k for z in s))
@@ -40,10 +40,21 @@ class Team:
             for j,children in d.next[s].items():
                 self.ch[i,j]=[ix[t] for t in children]
                 self.prob[i,j]=[d.mass[t]/d.mass[s] for t in children]
-        # pass=0, purchase j is coded by j+1. The first owner gets floor(n/2).
+        # Public histories include only purchased messages. A predicted
+        # class of zero is observed and must unlock the same panels as any other.
+        self.owner=(np.arange(n)>=n//2).astype(int)
+        if graph is not None:
+            if list(cost)!=graph.cost: raise ValueError('Cost mismatch')
+            self.owner=np.array(['AB'.index(a) for a in graph.owners])
+            for i,s in enumerate(ss):
+                mask=sum(1<<j for j,z in enumerate(s) if z!=k)
+                self.active[i]&=graph.closed(mask)
+                for j in range(n):
+                    feas[i,j+1]&=self.active[i] and graph.ready(mask,j)
+        # Pass is always available, including in unused array slots.
         self.mask=[feas.copy(),feas.copy()]
-        self.mask[0][:,1+n//2:]=False
-        self.mask[1][:,1:1+n//2]=False
+        for g in range(2):
+            self.mask[g][:,1:]&=self.owner==g
         self.x,self.y=x,y
 
     def evaluate(self,policy):
@@ -121,7 +132,7 @@ class Team:
             actions[i]=min(q,key=lambda a:(q[a],a))
         assert abs(value[d.root]/d.scale-t['nominal_J'])<1e-10
         bids=np.zeros((len(actions),2),int)
-        own=(actions>self.n//2).astype(int)
+        own=np.where(actions>0,self.owner[actions-1],0)
         bids[np.arange(len(actions)),own]=actions
         q,v=self.evaluate(np.eye(self.n+1)[actions])
         assert (v[self.active]<=t['v'][self.active]+1e-10).all()
@@ -182,13 +193,15 @@ def main(root,offline):
     for tag in (['knit'] if offline else ['knit','hyd','gas']):
         data=exp.textile(root) if tag=='knit' else dict(np.load(root/(tag+'.npz')))
         y=data['y']
+        from ontology import catalog
+        graph=catalog() if tag=='knit' else None
         for train,val,hold in exp.splits(tag,data):
             x,k=singleton_outputs(data,train)
             assert not (train&val).any()
             for cap in exp.CAPS:
                 for price in exp.PRICES:
-                    env=Team(x[val],y[val],k,data['cost'],cap,price)
-                    plans=env.d.plan(cap,price)
+                    env=Team(x[val],y[val],k,data['cost'],cap,price,graph)
+                    plans=env.d.plan(cap,price,graph)
                     focal=(cap==1 and price==.1)
                     for name in (['team','repair','solo','reverse'] if focal else ['team','repair','solo']):
                         t=env.repair(raw) if name=='repair' else env.train(solo=name=='solo',reverse=name=='reverse')
