@@ -1,10 +1,36 @@
 # TEX-KNOW — Testable Experiments & Knowledge
 
+**English** · [Tiếng Việt](README.vi.md) · [Français](README.fr.md) · [简体中文](README.zh.md)
+
 [Knitting lab](https://kimphuctran.github.io/TEX-KNOW/) · [Trace a decision](https://kimphuctran.github.io/TEX-KNOW/team.html#policy) · [Compare July policies on August records](https://kimphuctran.github.io/TEX-KNOW/#transfer) · [Source and results](https://github.com/kimphuctran/TEX-KNOW)
 
 Which record should an inspection team consult to predict a knitted fabric’s weight? Testable experiments let us replay alternative inspection plans on the same production records. Knowledge connects each input field to a textile concept, a panel owner and an access rule.
 
 In the August replay, requiring a construction lookup before yarn leaves the improved team’s **403 errors** unchanged. The greedy procedure used for comparison changes its predictions on **1,146 records**. The number of previously correct greedy decisions lost by the team rises from **40 to 209**. Identical predictions can therefore lead to different review decisions.
+
+## Scientific Knowledge Discovery with HCLM
+
+My aim is to help scientists decide which observation could overturn a working hypothesis and when the evidence warrants a change in practice. Human-Centered Learning Mechanics (HCLM) gives people a way to specify what progress means, what must be protected and when to stop.
+
+**What a prediction leaves open**
+
+A black-box predictor can rank likely outcomes. A feature attribution may explain that ranking. Neither the score nor the attribution alone tells us whether another measurement is worth its cost, which earlier decisions a change would overturn or who can approve it.
+
+**How I test a proposed change**
+
+Before examining outcomes, state the competing explanations, the feasible tests and the risk limit. Compare the next test with stopping. Record the evidence that would reverse the decision, then let a reviewer accept, defer or reject the change. A predictive component can remain opaque while the decision rule is open to inspection.
+
+**What this lab establishes**
+
+In the knitting records, the same 403 prediction errors lead to opposite audit decisions. The difference comes from how the earlier workflow is implemented after access to yarn records changes. The lab tests the review rule on a fixed log. It does not establish a physical cause of defects.
+
+**Where I would test it next**
+
+Textile recycling could benefit when fibre identification consumes scarce samples. For mixed yarns, compare a composition assay with a construction check before cutting another specimen. In a dyehouse, test whether bath conditions or fibre composition better explain a shade deviation, then repeat the test on independent lots.
+
+[HCLM paper](https://arxiv.org/abs/2605.22940) · [Interpretable models and black boxes](https://arxiv.org/abs/1811.10154) · [Research programme](https://sites.google.com/view/kim-phuc-tran)
+
+[Team sensitivity](study/results/sensitivity.csv) covers 176 two-actor fits and 44 single-actor fits. With ordered access and the full budget, a coordinated update increased August priced loss in 15 of 44 team fits. An improvement on the fitted model can fail on later records. Run `python study/sensitivity.py --verify` to check the published aggregates.
 
 ## Try the lab
 

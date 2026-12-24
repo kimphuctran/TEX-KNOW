@@ -1,6 +1,7 @@
 'use strict';
 
 (() => {
+  const {t} = window.TexI18n;
   const el = id => document.getElementById(id);
   const graph = window.TEX_ONTOLOGY;
   const panels = graph?.panels || [];
@@ -8,12 +9,12 @@
   const [lo,hi] = graph?.cuts || [140,200];
   const limit = graph?.tau ?? .02;
   const alpha = graph?.alpha ?? .05;
-  const labels = ['≤ '+lo, '> '+lo+' to '+hi, '> '+hi];
+  const labels = ['≤ '+lo, '('+lo+', '+hi+']', '> '+hi];
   const actors = ['A', 'B'];
-  const name = i => i < 0 ? 'Stop' : escape(panels[i].label);
+  const name = i => i < 0 ? t('Stop') : escape(t(panels[i].label));
   const pct = (x, places = 1) => (100*x).toFixed(places)+'%';
   const signed = x => (x < 0 ? '−' : x > 0 ? '+' : '') + Math.abs(x).toFixed(6);
-  const count = v => v.toLocaleString('en-US');
+  const count = v => v.toLocaleString(window.TexI18n.language);
   const base = [window.TEX_TEAM, window.TEX_REPAIRED];
   const ordered = [graph?.scenarios?.ordered?.team, graph?.scenarios?.ordered?.repair];
   let policies = base;
@@ -25,10 +26,10 @@
 
   const spent = n => panels.reduce((sum,p,j) => sum + (n.s[j] < 0 ? 0 : p.cost), 0);
   function veto(n,j,restricted) {
-    if (n.s[j] >= 0) return 'already open';
+    if (n.s[j] >= 0) return t('already open');
     const pending = restricted ? panels[j].requires.filter(i => n.s[i] < 0) : [];
-    if (pending.length) return 'requires '+pending.map(name).join(' and ');
-    return spent(n) + panels[j].cost > graph.cap + 1e-12 ? 'over budget' : '';
+    if (pending.length) return t('requires {0}',pending.map(name).join(' '+t('and')+' '));
+    return spent(n) + panels[j].cost > graph.cap + 1e-12 ? t('over budget') : '';
   }
 
   function validate(data,restricted) {
@@ -66,19 +67,18 @@
     el('knowledge').innerHTML = panels.map((p,j) => {
       const observed = n.s[j] >= 0;
       const blocked = !observed && veto(n,j,restricted);
-      const status = observed ? labels[n.s[j]]+' g/m²' : blocked ? 'Blocked · '+blocked :
-        n.action === j ? 'Requested' : 'Available';
+      const status = observed ? labels[n.s[j]]+' g/m²' : blocked ? t('Blocked')+' · '+blocked :
+        n.action === j ? t('Requested') : t('Available');
       const cell = (heading,content) => '<td data-heading="'+heading+'">'+content+'</td>';
       return '<tr class="'+(n.action === j ? 'current' : '')+'">'+
-        '<th scope="row">Agent '+escape(p.owner)+'</th>'+
-        cell('Panel',name(j))+cell('Concept',escape(p.concept))+
-        cell('Inputs','<span>'+p.fields.map(f => '<code>'+escape(f)+'</code>').join(' ')+'</span>')+
-        cell('Access or prediction','<span class="'+(blocked ? 'warn' : '')+'">'+status+'</span>')+'</tr>';
+        '<th scope="row">'+t('Agent {0}',escape(p.owner))+'</th>'+
+        cell(t('Panel'),name(j))+cell(t('Concept'),escape(t(p.concept)))+
+        cell(t('Inputs'),'<span>'+p.fields.map(f => '<code>'+escape(t(f))+'</code>').join(' ')+'</span>')+
+        cell(t('Access or prediction'),'<span class="'+(blocked ? 'warn' : '')+'">'+status+'</span>')+'</tr>';
     }).join('');
     el('dependency').textContent = restricted ?
-      'Any construction prediction unlocks yarn. This hypothetical rule reduces feasible histories from '+
-      graph.checks.base.histories+' to '+graph.checks.ordered.histories+'. It implies no causal link between panels.' :
-      'The base model has no prerequisites. A panel must be unopened, affordable and requested by its owner. Stopping is always allowed.';
+      t('prerequisite',graph.checks.base.histories,graph.checks.ordered.histories) :
+      t('The base model has no prerequisites. A panel must be unopened, affordable and requested by its owner. Stopping is always allowed.');
   }
 
   function showActors(n) {
@@ -90,10 +90,10 @@
         const reason = veto(n,j,policies === ordered);
         return reason ? [name(j)+' · '+reason] : [];
       });
-      const note = reasons.length ? reasons.join('<br>') : 'Controls '+owned.map(name).join(' and ');
-      return '<div class="actor '+(first ? 'first' : '')+'"><h3>Agent '+a+
-        '<span>'+(first ? 'Priority' : 'Second')+'</span></h3><p>'+
-        (bid < 0 ? '<b>Pass</b>' : 'Proposes <b>'+name(bid)+'</b>')+
+      const note = reasons.length ? reasons.join('<br>') : t('Controls {0}',owned.map(name).join(' '+t('and')+' '));
+      return '<div class="actor '+(first ? 'first' : '')+'"><h3>'+t('Agent {0}',a)+
+        '<span>'+(first ? t('Priority') : t('Second'))+'</span></h3><p>'+
+        (bid < 0 ? '<b>'+t('Pass turn')+'</b>' : t('Proposes')+' <b>'+name(bid)+'</b>')+
         '</p><div class="small">'+note+'</div></div>';
     }).join('');
   }
@@ -108,9 +108,9 @@
       const action = i-1;
       const chosen = action === n.action;
       if (value === null) return '<div class="score veto"><span>'+name(action)+
-        '</span><span>Veto · '+veto(n,action,policies === ordered)+'</span></div>';
+        '</span><span>'+t('Veto')+' · '+veto(n,action,policies === ordered)+'</span></div>';
       return '<div class="score '+(chosen ? 'selected' : '')+'"><span class="name">'+name(action)+
-        (chosen ? '<span class="badge">Chosen</span>' : '')+
+        (chosen ? '<span class="badge">'+t('Chosen')+'</span>' : '')+
         '</span><span class="track" aria-hidden="true"><i class="fill" style="width:'+
         (100*value/max)+'%"></i></span><span class="amount">'+value.toFixed(6)+'</span></div>';
     }).join('');
@@ -119,26 +119,25 @@
     if (!excluded.hidden) {
       const unconstrained = base[selected].nodes[0];
       excluded.innerHTML = panels.flatMap((p,j) => p.requires.length ?
-        [name(j)+' would cost '+unconstrained.scores[j+1].toFixed(6)+
-          ' in expected loss under the base policy. The prerequisite rules it out here.'] : []).join(' ');
+        [t('excluded',name(j),unconstrained.scores[j+1].toFixed(6))] : []).join(' ');
     }
     const margin = el('margin');
     margin.className = 'note';
     if (!alternatives.length) {
-      margin.textContent = 'Only stopping is feasible. All four panels are open.';
+      margin.textContent = t('Only stopping is feasible. All four panels are open.');
       return;
     }
     const best = alternatives[0], gap = best.value-chosen;
-    const indicator = gap < 0 ? 'The alternative has lower expected loss.' :
-      gap > 0 ? 'The chosen action has lower expected loss.' : 'The two choices tie.';
+    const indicator = gap < 0 ? t('The alternative has lower expected loss.') :
+      gap > 0 ? t('The chosen action has lower expected loss.') : t('The two choices tie.');
     if (gap < 0) margin.classList.add('warn');
-    margin.innerHTML = 'Best alternative − chosen <strong>'+signed(gap)+'</strong><br>'+
-      name(best.action)+' versus '+name(n.action)+'. '+indicator;
+    margin.innerHTML = t('Best alternative − chosen')+' <strong>'+signed(gap)+'</strong><br>'+
+      name(best.action)+' '+t('versus')+' '+name(n.action)+' · '+indicator;
   }
 
   function showPath() {
     const n = current(), used = n.s.filter(z => z >= 0).length;
-    el('budget').textContent = (graph.cap-spent(n)).toFixed(2)+' of '+graph.cap.toFixed(2)+' left';
+    el('budget').textContent = t('{0} of {1} left',(graph.cap-spent(n)).toFixed(2),graph.cap.toFixed(2));
     el('meter').innerHTML = panels.map((_,i) => '<i class="'+(i < used ? 'used' : '')+'"></i>').join('');
     el('back').disabled = el('reset').disabled = path.length === 1;
     el('trail').innerHTML = path.slice(0,-1).map(index => {
@@ -148,74 +147,70 @@
     showActors(n);
     const stopped = n.action < 0;
     const first = n.priority;
-    const reason = stopped ? 'Both agents pass. The most probable band becomes the prediction.' :
-      n.proposals[first] < 0 ? 'Agent '+actors[first]+' passes. Agent '+actors[1-first]+' nominates the panel.' :
-      n.proposals[1-first] < 0 ? 'Agent '+actors[first]+' nominates the panel. The other agent passes.' :
-      'Both agents nominate a panel. Agent '+actors[first]+' has priority.';
-    const title = stopped ? 'Predict '+labels[n.label]+' g/m²' : 'Open '+name(n.action);
-    el('decision').innerHTML = '<div class="tag">'+(stopped ? 'Stop' : 'Panel '+(used+1)+' · cost '+panels[n.action].cost.toFixed(2))+
+    const reason = stopped ? t('Both agents pass. The most probable band becomes the prediction.') :
+      n.proposals[first] < 0 ? t('Agent {0} passes. Agent {1} nominates the panel.', actors[first], actors[1-first]) :
+      n.proposals[1-first] < 0 ? t('Agent {0} nominates the panel. The other agent passes.',actors[first]) :
+      t('Both agents nominate a panel. Agent {0} has priority.',actors[first]);
+    const title = stopped ? t('Predict {0} g/m²',labels[n.label]) : t('Open {0}',name(n.action));
+    el('decision').innerHTML = '<div class="tag">'+(stopped ? t('Stop') : t('Panel {0} · cost {1}',used+1,panels[n.action].cost.toFixed(2)))+
       '</div><h3>'+title+'</h3><p>'+reason+'</p>';
-    el('outcomes').innerHTML = stopped ? '' : '<h3>Choose the panel’s prediction</h3>'+
+    el('outcomes').innerHTML = stopped ? '' : '<h3>'+t('Choose the panel’s prediction')+'</h3>'+
       labels.map((label,j) => '<button type="button" data-outcome="'+j+'">'+label+'<span>g/m²</span></button>').join('');
-    el('tip').textContent = stopped ? 'Use Back to try another prediction or Reset to return to the start.' :
-      'Each symbol is a model prediction. Select one to reveal the next decision.';
+    el('tip').textContent = stopped ? t('Use Back to try another prediction or Reset to return to the start.') :
+      t('Each symbol is a model prediction. Select one to reveal the next decision.');
     showScores(n);
     showKnowledge(n);
     el('posterior').innerHTML = n.posterior.map((p,i) =>
       '<div class="prob '+(p === Math.max(...n.posterior) ? 'lead' : '')+
       '"><span>'+labels[i]+' g/m²</span><b>'+pct(p)+'</b></div>').join('');
     el('support').textContent = n.support ?
-      count(n.support)+' matching July records. Probabilities include 1% uniform smoothing in the joint model.' :
-      'No July records match this path. These probabilities come entirely from the uniform smoothing model.';
+      t('support',count(n.support)) :
+      t('No July records match this path. These probabilities come entirely from the uniform smoothing model.');
   }
 
   function showPlan() {
     const a = audit();
     const rate = a.upper_harm / a.n;
     const row = (label,rule,value,ok) => '<div class="criterion"><span>'+label+'<small>'+rule+
-      '</small></span><strong class="'+(ok ? 'success' : 'warn')+'">'+value+'<small>'+(ok ? 'Pass' : 'Fail')+
+      '</small></span><strong class="'+(ok ? 'success' : 'warn')+'">'+value+'<small>'+(ok ? t('Pass') : t('Fail'))+
       '</small></strong></div>';
-    el('sample').textContent = 'Reviewed '+count(a.q)+' of '+count(a.m)+' disagreements. Observed '+
-      a.sample_harm+' harms and '+a.sample_benefit+' benefits. The batch bounds allow at most '+
-      a.upper_harm+' harms and at least '+a.lower_benefit+' benefits.';
-    el('checks').innerHTML = '<h3>'+policyNames[selected]+' · '+pct(a.frac,0)+' plan</h3>'+
-      row('Upper loss gap vs greedy','Must be below zero',signed(a.upper_gap),a.upper_gap < 0)+
-      row('Upper harm rate','At most '+pct(limit,0)+' of all August cases',pct(rate,3),rate <= limit)+
+    el('sample').textContent = t('sample', count(a.q), count(a.m), a.sample_harm, a.sample_benefit,
+      a.upper_harm, a.lower_benefit);
+    el('checks').innerHTML = '<h3>'+t(policyNames[selected])+' · '+t('{0} plan', pct(a.frac,0))+'</h3>'+
+      row(t('Upper loss gap vs greedy'),t('Must be below zero'),signed(a.upper_gap),a.upper_gap < 0)+
+      row(t('Upper harm rate'),t('At most {0} of all August cases', pct(limit,0)),pct(rate,3),rate <= limit)+
       '<p class="'+(a.eligible ? 'success' : 'warn')+'"><b>'+
-      (a.eligible ? 'Eligible for human review' : 'Blocked · keep the greedy policy')+'</b></p>';
+      (a.eligible ? t('Eligible for human review') : t('Blocked · keep the greedy policy'))+'</b></p>';
     el('approve').disabled = !a.eligible || !!review;
     el('hold').disabled = !!review;
     el('clear').hidden = !review;
-    el('receipt').textContent = review || (a.eligible ? 'A human reviewer must still decide.' :
-      'Approval is unavailable because at least one check failed.');
+    el('receipt').textContent = t(review) || (a.eligible ? t('A human reviewer must still decide.') :
+      t('Approval is unavailable because at least one check failed.'));
   }
 
-  function showPolicy() {
-    path = [0];
-    review = '';
+  function showPolicy(reset = true) {
+    if (reset) { path = [0]; review = ''; }
     el('learned').setAttribute('aria-pressed',String(!selected));
     el('repair').setAttribute('aria-pressed',String(!!selected));
     el('provenance').textContent = selected ?
-      'One coordinated update uses July loss estimates to revise the team’s proposals. Scores use the revised policy.' :
-      'Each agent learns which panel to request or when to pass. Try the one-step repair to compare their joint decision.';
+      t('One coordinated update uses July loss estimates to revise the team’s proposals. Scores use the revised policy.') :
+      t('Each agent learns which panel to request or when to pass. Try the one-step repair to compare their joint decision.');
     el('scenario').textContent = policies === ordered ?
-      'Hypothetical rule on. We recomputed all three policies on the same records. Changing the rule resets the path and review.' :
-      'Base case. Any unopened panel is available. Try the hypothetical rule to compare policies.';
+      t('Hypothetical rule on. We recomputed all three policies on the same records. Changing the rule resets the path and review.') :
+      t('Base case. Any unopened panel is available. Try the hypothetical rule to compare policies.');
     const comparison = graph.checks.comparison;
     el('review-rule').textContent = policies === ordered ?
-      'With construction required before yarn, greedy errors rise from '+count(base[0].summary.ref_errors)+' to '+
-      count(ordered[0].summary.ref_errors)+'. The repaired policy keeps the same predictions but opens one extra panel on '+
-      count(comparison.extra_panel)+' records.' : 'All three policies use the base access rules.';
+      t('reviewRule', count(base[0].summary.ref_errors), count(ordered[0].summary.ref_errors),
+        count(comparison.extra_panel)) : t('All three policies use the base access rules.');
     showPath();
     const summary = active().summary;
     const row = (label,errors,spend,J,chosen) => '<tr class="'+(chosen ? 'current' : '')+
       '"><th scope="row">'+label+'</th><td>'+count(errors)+'</td><td>'+spend.toFixed(4)+'</td><td>'+
       J.toFixed(6)+'</td></tr>';
     el('cases').textContent = count(summary.n);
-    el('results').innerHTML = row('Greedy',summary.ref_errors,summary.ref_spend,summary.ref_J,false)+
-      policies.map((data,i) => row(policyNames[i],data.summary.errors,data.summary.spend,data.summary.J,selected===i)).join('');
-    el('delta').textContent = policyNames[selected]+' minus greedy · '+signed(summary.J-summary.ref_J)+
-      '. Loss J is the error rate plus '+graph.price.toFixed(2)+' times mean spend.';
+    el('results').innerHTML = row(t('Greedy'),summary.ref_errors,summary.ref_spend,summary.ref_J,false)+
+      policies.map((data,i) => row(t(policyNames[i]),data.summary.errors,data.summary.spend,data.summary.J,selected===i)).join('');
+    el('delta').textContent = t('delta', t(policyNames[selected]), signed(summary.J-summary.ref_J), graph.price.toFixed(2));
     el('plans').innerHTML = active().audit.map((a,i) => '<label><input type="radio" name="plan" value="'+i+'"'+
       (i===plan ? ' checked' : '')+'><span>'+pct(a.frac,0)+'</span></label>').join('');
     showPlan();
@@ -228,9 +223,9 @@
     const before = pair('A0','G0'), after = pair('A1','G1');
     const historical = pair('A1','G0');
     const references = [
-      ['G1','Recomputed greedy'],
-      ['L0','Cached replay'],
-      ['P0','Full posterior replay']
+      ['G1',t('Recomputed greedy')],
+      ['L0',t('Cached replay')],
+      ['P0',t('Full posterior replay')]
     ];
     const n = summary.records;
     const maximum = Math.floor(limit*n);
@@ -244,32 +239,23 @@
     const fullChange = after.harm-before.harm;
     const increase = after.upper_harm-before.upper_harm;
     const distance = increase-fullChange;
-    el('references-title').textContent = 'Why did the harm bound rise from '+before.upper_harm+' to '+after.upper_harm+'?';
-    el('reference-intro').textContent = 'The repaired policies made identical predictions on all '+count(n)+
-      ' August records. Requiring construction before yarn changed greedy’s prediction on '+count(summary.greedy_change)+
-      ' records. A harm occurs when the repair is wrong and its reference is right.';
+    el('references-title').textContent = t('Why did the harm bound rise from {0} to {1}?', before.upper_harm, after.upper_harm);
+    el('reference-intro').textContent = t('references', count(n), count(summary.greedy_change));
     const high = Math.ceil(Math.max(maximum,before.upper_harm,after.upper_harm)/50)*50;
     const scale = v => pct(v/high,4);
-    el('reference-bars').innerHTML = [[before,'Original greedy'],[after,'Recomputed greedy']].map(([r,title]) =>
+    el('reference-bars').innerHTML = [[before,t('Original greedy')],[after,t('Recomputed greedy')]].map(([r,title]) =>
       '<div class="reference-bar"><div class="spread"><span>'+title+'</span><b>'+
-      count(r.harm)+' actual · '+count(r.upper_harm)+' bound</b></div>'+
+      t('{0} actual · {1} bound', count(r.harm), count(r.upper_harm))+'</b></div>'+
       '<div class="reference-track" aria-hidden="true"><i style="width:'+scale(r.harm)+'"></i>'+
       '<i style="width:'+scale(r.upper_harm-r.harm)+'"></i><b style="left:'+scale(maximum)+'"></b></div></div>'
     ).join('');
-    el('reference-limit').textContent = 'Limit · '+count(maximum)+' cases';
-    el('reference-difference').textContent = 'The '+count(increase)+'-case increase = '+count(fullChange)+' + '+count(distance);
-    el('reference-explanation').textContent = 'Of the '+count(after.errors_A)+' repair errors, the new greedy alone got '+
-      count(summary.G1_only)+' right and the old greedy alone got '+count(summary.G0_only)+
-      ' right. That adds '+count(fullChange)+' harms. The gap between the bound and the actual count grew from '+
-      count(before.upper_harm-before.harm)+' to '+count(after.upper_harm-after.harm)+
-      ', accounting for the other '+count(distance)+'. The actual count alone crosses the '+maximum+'-case limit.';
-    el('reference-cross').textContent = 'Keeping the old reference and the same reviewed records fixes the harm bound at '+
-      count(historical.upper_harm)+'. The repair opens an extra panel on '+count(summary.extra_candidate)+
-      ' records, raising the upper loss gap from '+signed(before.upper_gap)+' to '+signed(historical.upper_gap)+
-      '. This isolates cost. The original greedy tree opens yarn first, so it cannot run unchanged under the new rule.';
-    el('reference-setup').textContent = 'Hold the repair fixed, require construction before yarn and cap spending at '+
-      graph.cap.toFixed(2)+'. Review 25% of disagreements. A pair needs a negative upper loss gap and at most '+
-      maximum+' harms at the upper bound.';
+    el('reference-limit').textContent = t('Limit · {0} cases',count(maximum));
+    el('reference-difference').textContent = t('The {0}-case increase = {1} + {2}', count(increase),count(fullChange),count(distance));
+    el('reference-explanation').textContent = t('explain', count(after.errors_A), count(summary.G1_only), count(summary.G0_only),
+      count(fullChange), count(before.upper_harm-before.harm), count(after.upper_harm-after.harm), count(distance), maximum);
+    el('reference-cross').textContent = t('cross', count(historical.upper_harm), count(summary.extra_candidate),
+      signed(before.upper_gap), signed(historical.upper_gap));
+    el('reference-setup').textContent = t('setup', graph.cap.toFixed(2), maximum);
     const rows = references.map(([code,label]) => {
       const single = pair('A1',code);
       const shared = simultaneous.find(r => r.reference===code);
@@ -285,22 +271,19 @@
       const cell = (heading,content) => '<td data-heading="'+heading+'">'+content+'</td>';
       el('reference-rows').innerHTML = rows.map(row => {
         const r = row[mode];
-        const result = r.eligible ? 'Meets both' : r.upper_harm>maximum ? 'Harm too high' : 'Gap ≥ 0';
-        return '<tr><th scope="row">'+row.label+'</th>'+cell('Reviewed',count(r.q)+' of '+count(r.m))+
-          cell('Actual harms',count(r.harm))+cell('Harm bound',count(r.upper_harm))+
-          cell('Upper loss gap',signed(r.upper_gap))+cell('Result',
+        const result = r.eligible ? t('Meets both') : r.upper_harm>maximum ? t('Harm too high') : t('Gap ≥ 0');
+        return '<tr><th scope="row">'+row.label+'</th>'+cell(t('Reviewed'),t('{0} of {1}',count(r.q),count(r.m)))+
+          cell(t('Actual harms'),count(r.harm))+cell(t('Harm bound'),count(r.upper_harm))+
+          cell(t('Upper loss gap'),signed(r.upper_gap))+cell(t('Result'),
             '<b class="'+(r.eligible?'success':'warn')+'">'+result+'</b>')+'</tr>';
       }).join('');
       const last = rows[2];
       el('reference-result').textContent = mode==='single'
-        ? 'With a separate 5% allowance for each pair, the full posterior replay narrowly clears the loss test at '+
-          signed(last.single.upper_gap)+'. Recomputed greedy exceeds the '+maximum+'-case harm limit.'
-        : 'Sharing 5% across the three pairs raises the full posterior upper gap to '+signed(last.shared.upper_gap)+
-          '. Only the cached replay clears both checks. The repair fails if all three references must be protected.';
+        ? t('separate', signed(last.single.upper_gap), maximum)
+        : t('shared', signed(last.shared.upper_gap));
     };
-    el('reference-plans').querySelector('[value="single"]').checked = true;
     el('reference-plans').onchange = e => draw(e.target.value);
-    draw('single');
+    draw(el('reference-plans').querySelector(':checked').value);
     el('reference-content').hidden = false;
   }
 
@@ -314,16 +297,19 @@
       throw new Error('Inconsistent feasibility data.');
     }
     const cap = el('frontier-cap'), band = el('frontier-band');
-    caps.forEach((v,i)=>cap.add(new Option(v.toFixed(2)+' · '+(i+1)+(i?' panels':' panel'),i)));
-    widths.forEach((v,i)=>band.add(new Option(v?'±'+Math.round(100*v)+' percentage '+(v===.01?'point':'points'):'Exact',i)));
-    cap.selectedIndex = caps.length-1;
-    band.selectedIndex = 0;
+    const capIndex = cap.selectedIndex, bandIndex = band.selectedIndex;
+    cap.replaceChildren();
+    band.replaceChildren();
+    caps.forEach((v,i)=>cap.add(new Option(v.toFixed(2)+' · '+(i+1)+' '+t(i?'panels':'panel'),i)));
+    widths.forEach((v,i)=>band.add(new Option(v?'±'+Math.round(100*v)+' '+t(v===.01?'percentage point':'percentage points'):t('Exact'),i)));
+    cap.selectedIndex = capIndex < 0 ? caps.length-1 : capIndex;
+    band.selectedIndex = Math.max(0, bandIndex);
     cap.onchange = () => {
       const i = cap.selectedIndex;
       laws.forEach(k=>{ el('floor-'+k).textContent = pct(floors[k][i],3); });
       el('frontier-readout').textContent = i===caps.length-1
-        ? 'Full information includes all four predictions. The recorded GSM stays hidden. A deterministic policy has a July floor of '+pct(pure.plan,3)+'.'
-        : 'Only the candidate faces the lower cap. Each prediction costs '+panels[0].cost.toFixed(2)+'. All three reference policies keep their original budgets.';
+        ? t('full',pct(pure.plan,3))
+        : t('reduced',panels[0].cost.toFixed(2));
     };
     el('floor-joint').textContent = pct(floors.plan.at(-1),3);
     band.onchange = () => { el('floor-marginals').textContent = pct(robust[band.selectedIndex],3); };
@@ -341,13 +327,12 @@
       }
     }
     el('version').textContent = graph.version;
-    el('limits').textContent = 'The exact hypergeometric bounds allocate '+(alpha/2).toFixed(3)+
-      ' to each tail. Joint coverage is at least '+pct(1-alpha,0)+
-      ' for each fixed design separately, conditional on this batch. The upper loss gap combines both bounds and the observed spending difference.';
-    el('cost-rule').textContent = 'The score adds the expected classification error to '+
-      graph.price.toFixed(2)+' times expected additional spend. Each new panel costs '+
-      panels[0].cost.toFixed(2)+' budget units, adding '+(panels[0].cost*graph.price).toFixed(3)+
-      ' to the score. Previous spending is excluded.';
+    const descriptions = () => {
+      el('limits').textContent = t('limits',(alpha/2).toFixed(3),pct(1-alpha,0));
+      el('cost-rule').textContent = t('cost',graph.price.toFixed(2),panels[0].cost.toFixed(2),
+        (panels[0].cost*graph.price).toFixed(3));
+    };
+    descriptions();
     const params = new URLSearchParams(location.search);
     el('ordered').checked = params.get('access') === 'ordered';
     policies = el('ordered').checked ? ordered : base;
@@ -372,22 +357,30 @@
     el('clear').onclick = () => { review = ''; showPlan(); };
     showPolicy();
     el('app').hidden = false;
-    try {
-      showReferences(window.TEX_REFERENCE);
-    } catch (error) {
-      el('reference-issue').hidden = false;
-      el('reference-issue').textContent = 'Reference comparison unavailable. Check that the matching reference-data.js is present.';
-      console.warn(error);
+    function sections() {
+      try {
+        showReferences(window.TEX_REFERENCE);
+      } catch (error) {
+        el('reference-issue').hidden = false;
+        el('reference-issue').textContent = t('Reference comparison unavailable. Check that the matching reference-data.js is present.');
+        console.warn(error);
+      }
+      try {
+        showFrontier(window.TEX_FRONTIER);
+      } catch (error) {
+        el('frontier-issue').hidden = false;
+        el('frontier-issue').textContent = t('Feasibility results unavailable. Check that the matching frontier-data.js is present.');
+        console.warn(error);
+      }
     }
-    try {
-      showFrontier(window.TEX_FRONTIER);
-    } catch (error) {
-      el('frontier-issue').hidden = false;
-      el('frontier-issue').textContent = 'Feasibility results unavailable. Check that the matching frontier-data.js is present.';
-      console.warn(error);
-    }
+    sections();
+    window.addEventListener('tex:language', () => {
+      descriptions();
+      showPolicy(false);
+      sections();
+    });
   } catch (error) {
-    el('issue').textContent = 'The replay could not load. Check that the matching team-data.js and ontology-data.js are present. '+error.message;
+    el('issue').textContent = t('The replay could not load. Check that the matching team-data.js and ontology-data.js are present.');
     el('issue').hidden = false;
     console.error(error);
   }

@@ -208,7 +208,7 @@ footer.wrap {padding:18px 0 35px}
   #ontology th::after {content:" →";font-weight:400}
   #ontology td {grid-template-columns:30% auto}
   #ontology th,#ontology td {padding:2px 3px}
-  #ontology td:last-child::before {content:"Status"}
+  #ontology td:last-child::before {content:attr(data-heading)}
   #ontology .spread a {font-size:12px}
 
 }
@@ -290,4 +290,32 @@ tr.current th::before {content:'› ';font-weight:bold}
   .floors {display:block}
   .floors div {display:flex;align-items:baseline;justify-content:space-between}
   .floors dd {font-size:19px}
+}
+
+nav {flex-wrap:wrap;padding:10px 0}
+#language {font:inherit;font-size:14px;color:#fff;border:1px solid #6f918e;background:#17474a;cursor:pointer;padding:7px 10px;border-radius:7px;margin-left:auto}
+#language option {color:var(--ink);background:#fff}
+#review table {table-layout:fixed}
+#review th,#review td,.criterion span,.spread h2,.score.veto span {overflow-wrap:anywhere}
+#review table tr>*:first-child {width:31%}
+#review table tr>*:nth-child(2) {width:17%}
+#review table tr>*:last-child {width:28%}
+#references td:last-child {white-space:normal}
+#reference-rows td b {text-align:right}
+#frontier select {max-width:100%}
+.path .spread {flex-wrap:wrap}
+html[lang=zh-Hans] .tag {letter-spacing:.045em}
+@media (max-width:610px) {
+  nav .return {order:3;flex:0 0 100%;font-size:13px}
+  nav {gap:5px 10px}
+  #language {font-size:13px;padding:5px 8px}
+  #review table {table-layout:auto;font-size:12px}
+  #review table tr>*:first-child {width:28%}
+  #review table tr>*:nth-child(2),#review table tr>*:last-child {width:auto}
+  #review table td {white-space:nowrap;letter-spacing:-.03em}
+  #review thead th {font-size:11px}
+  .criterion {flex-wrap:wrap;gap:4px}
+  #references td {gap:6px}
+  #references td::before {white-space:normal}
+  #policy button {overflow-wrap:anywhere}
 }
