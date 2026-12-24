@@ -224,3 +224,70 @@ tr.current th::before {content:'› ';font-weight:bold}
   #policy button {padding:9px 4px;font-size:13px}
   #policy p {margin-top:7px}
 }
+#references {margin-bottom:16px;scroll-margin-top:12px}
+#references h2 {margin-top:5px;font-size:clamp(20px,3vw,24px)}
+#reference-intro {max-width:870px;color:var(--muted)}
+.reference-top {display:grid;grid-template-columns:1.04fr 1fr;gap:22px;align-items:center;margin:15px 0;padding-bottom:19px;border-bottom:1px solid var(--line)}
+.reference-why {background:#f2f7f4;padding:16px;border-radius:10px;font-size:14px}
+.reference-why h3 {color:var(--teal);font-size:16px}
+.reference-bar {margin:10px 0;font-size:13px}
+.reference-bar .spread {flex-wrap:wrap;gap:2px 6px}
+.reference-track {height:11px;border-radius:4px;background:#edf2f0;display:flex;position:relative;margin:5px 0 0}
+.reference-track i:first-child,.reference-key span:first-child::before {background:var(--teal);border-radius:3px 0 0 3px}
+.reference-track i:nth-child(2),.reference-key span:nth-child(2)::before {background:repeating-linear-gradient(120deg,#9ac5b9 0 3px,#daede5 3px 6px)}
+.reference-track b {position:absolute;height:19px;top:-4px;border-left:2px solid #a95018}
+.reference-key {display:flex;flex-wrap:wrap;gap:3px 14px;font-size:12px;margin-top:12px}
+.reference-key span {display:flex;align-items:center;gap:6px}
+.reference-key span::before {content:'';display:block;width:14px;height:9px}
+.reference-key span:last-child::before {width:2px;height:13px;background:#a95018}
+#reference-content>.spread {flex-wrap:wrap;gap:10px}
+#reference-plans {margin:0}
+#reference-plans legend {font-size:12px;color:var(--muted);margin-bottom:4px}
+#reference-plans div {display:flex;flex-wrap:wrap;gap:5px}
+#reference-plans label {cursor:pointer;position:relative}
+#reference-plans input {position:absolute;width:1px;height:1px;opacity:0}
+#reference-plans input:focus-visible+span {outline:3px solid #c96521;outline-offset:3px}
+#reference-plans span {display:block;border:1px solid var(--line);border-radius:7px;padding:7px 10px;font-size:13px;font-weight:620}
+#reference-plans input:checked+span {background:var(--teal);color:white;border-color:var(--teal)}
+#reference-result {color:var(--ink);background:#eff4f1}
+#reference-rows td {white-space:nowrap}
+#references details {margin:12px 0}
+@media (max-width:800px) {
+  #references {margin-bottom:12px}
+  .reference-top {grid-template-columns:1fr;gap:13px}
+  #references table,#references tbody,#references tr {display:block}
+  #references thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #references tbody {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+  #references tbody tr {border:1px solid var(--line);border-radius:9px;padding:10px}
+  #references th,#references td {display:block;border:0;text-align:left;padding:3px;font-size:13px}
+  #references td::before {content:attr(data-heading);color:var(--muted);font-size:12px;display:block}
+}
+@media (max-width:590px) {
+  #references tbody {grid-template-columns:1fr}
+  #references td {display:flex;align-items:baseline;justify-content:space-between}
+  #references th {border-bottom:1px solid var(--line);margin-bottom:4px;padding-bottom:6px}
+  #reference-plans span {font-size:12px;padding:9px 7px}
+}
+#frontier {margin-bottom:16px;scroll-margin-top:12px}
+#frontier h2 {margin-top:5px;font-size:clamp(20px,3vw,24px)}
+#frontier-content>p {max-width:970px;color:var(--muted)}
+.frontier-grid {display:grid;grid-template-columns:1.04fr 1fr;gap:22px;margin:17px 0}
+.frontier-grid>div:first-child {padding:16px 0}
+.frontier-grid h3 {font-size:16px}
+.frontier-grid label {display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;color:var(--muted);font-size:13px;font-weight:600;margin:10px 0}
+.frontier-grid select {font:inherit;border:1px solid #bccfca;border-radius:7px;background:white;color:var(--ink);padding:7px;cursor:pointer}
+.floors {display:flex;gap:15px;margin:14px 0 10px}
+.floors div {flex:1}
+.floors dt {font-size:13px;color:var(--muted)}
+.floors dd {margin:0;font-size:clamp(21px,2.4vw,27px);font-weight:650;letter-spacing:-.03em}
+#floor-marginals {color:var(--rust)}
+@media (max-width:800px) {
+  #frontier {margin-bottom:12px}
+  .frontier-grid {grid-template-columns:1fr;gap:13px}
+  .frontier-grid>div:first-child {padding:0}
+}
+@media (max-width:450px) {
+  .floors {display:block}
+  .floors div {display:flex;align-items:baseline;justify-content:space-between}
+  .floors dd {font-size:19px}
+}

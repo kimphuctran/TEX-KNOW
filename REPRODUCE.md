@@ -12,6 +12,29 @@ python reproduce.py
 
 The Python command checks the published tables, protected-risk thresholds and both complete policy traces. The separate `python reproduce.py --controls` command regenerates the synthetic menus, rational partition and LP checks. The historical 21 December model is frozen in original/origin. The comparison engine is in original/site.
 
+## Several reference procedures
+
+Run the following commands at the root.
+
+    python study/check_frontier.py
+    python study/robust_family.py
+    node test-reference.js
+
+The first command uses only the Python standard library. It checks the full-budget mixed optima by exact rational primal and dual substitution, traverses five frozen policies on every one of 81 message tuples and checks 20 transfers. The second runs the robust linear programme, compares it with 48 direct finite games and tests two families of analytical examples. The browser test checks the comparison and budget controls.
+
+For the knitting analysis the order is machine, construction, yarn, stitch. Each message takes values 0, 1 or 2. In frontier_inputs.json, aggregates are indexed in lexicographic tuple order, stitch varying fastest. Counts within each tuple follow the three GSM classes. Names G1, L0 and P0 index the recomputed greedy, replay and posterior procedures. No individual row is needed. The planning table adds 1% uniform mass to the July empirical distribution by mixing at weights 0.99 and 0.01. In frontier_rules.json states use -1 for hidden messages. Action i >= 0 buys panel i. A negative action a emits class -a-1. The input labels are reference decisions at each tuple. All prices are 0.10 and each panel costs a quarter credit. In paired_audit.csv A0 and A1 denote improved candidates under free and ordered access respectively.
+
+After preparing the knitting extract, the following commands rebuild the new results in isolation.
+
+    cd study
+    python counterfactual.py
+    python frontier.py
+    python robust_family.py --knit
+    python plot_frontier.py
+    python check_frontier.py
+
+The full command with --workbook runs these steps automatically. Solver tolerances affect the floating-point outputs. Full-cap deterministic rates are checked with a separate Pareto recursion on integer counts during refitting. Priced optima use numerical LP or MILP. Numerical tolerances and alternative optimal policies may affect replays on a new law. The shipped rules fix the solution used here. The audits describe fixed retrospective scenarios. A prospective global verdict would require a prespecified family, candidate and plan. A conjunction with every comparison required to pass has level 0.05 when each comparison has level 0.05. Simultaneous interval reporting in three_refs.csv instead uses 0.05/3.
+
 ## Refit the team
 
 Download the original production workbook from [Ahmed, knitting-dataset v1, Mendeley Data](https://doi.org/10.17632/vs2vjzkw5h.1) (CC BY 4.0). Use the 21-column Excel file. The 38-column processed CSV is a different file. The conversion script checks the original SHA-256 digest and creates a local analysis extract. The workbook dates give June to August 2022 and the description says 2023. Only the month and day sequence is used. Raw records and row-level traces are excluded from this repository.

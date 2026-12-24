@@ -221,6 +221,117 @@
     showPlan();
   }
 
+  // This is a fixed retrospective analysis with its own single control.
+  // It must never change the policy trace, sampled plan or approval above.
+  function showReferences({paired, simultaneous, summary}) {
+    const pair = (candidate,reference) => paired.find(r => r.candidate===candidate && r.reference===reference);
+    const before = pair('A0','G0'), after = pair('A1','G1');
+    const historical = pair('A1','G0');
+    const references = [
+      ['G1','Recomputed greedy'],
+      ['L0','Cached replay'],
+      ['P0','Full posterior replay']
+    ];
+    const n = summary.records;
+    const maximum = Math.floor(limit*n);
+    for (const [r,trace] of [[before,base[1]],[after,ordered[1]]]) {
+      const quarter = trace.audit.find(a => a.frac === .25);
+      if (r.errors_A !== trace.summary.errors || summary.candidate_change !== 0 ||
+          ['n','m','q','harm','upper_harm'].some(k => r[k] !== quarter[k])) {
+        throw new Error('The saved comparison differs from the policy replay.');
+      }
+    }
+    const fullChange = after.harm-before.harm;
+    const increase = after.upper_harm-before.upper_harm;
+    const distance = increase-fullChange;
+    el('references-title').textContent = 'Why did the harm bound rise from '+before.upper_harm+' to '+after.upper_harm+'?';
+    el('reference-intro').textContent = 'The repaired policies made identical predictions on all '+count(n)+
+      ' August records. Requiring construction before yarn changed greedy’s prediction on '+count(summary.greedy_change)+
+      ' records. A harm occurs when the repair is wrong and its reference is right.';
+    const high = Math.ceil(Math.max(maximum,before.upper_harm,after.upper_harm)/50)*50;
+    const scale = v => pct(v/high,4);
+    el('reference-bars').innerHTML = [[before,'Original greedy'],[after,'Recomputed greedy']].map(([r,title]) =>
+      '<div class="reference-bar"><div class="spread"><span>'+title+'</span><b>'+
+      count(r.harm)+' actual · '+count(r.upper_harm)+' bound</b></div>'+
+      '<div class="reference-track" aria-hidden="true"><i style="width:'+scale(r.harm)+'"></i>'+
+      '<i style="width:'+scale(r.upper_harm-r.harm)+'"></i><b style="left:'+scale(maximum)+'"></b></div></div>'
+    ).join('');
+    el('reference-limit').textContent = 'Limit · '+count(maximum)+' cases';
+    el('reference-difference').textContent = 'The '+count(increase)+'-case increase = '+count(fullChange)+' + '+count(distance);
+    el('reference-explanation').textContent = 'Of the '+count(after.errors_A)+' repair errors, the new greedy alone got '+
+      count(summary.G1_only)+' right and the old greedy alone got '+count(summary.G0_only)+
+      ' right. That adds '+count(fullChange)+' harms. The gap between the bound and the actual count grew from '+
+      count(before.upper_harm-before.harm)+' to '+count(after.upper_harm-after.harm)+
+      ', accounting for the other '+count(distance)+'. The actual count alone crosses the '+maximum+'-case limit.';
+    el('reference-cross').textContent = 'Keeping the old reference and the same reviewed records fixes the harm bound at '+
+      count(historical.upper_harm)+'. The repair opens an extra panel on '+count(summary.extra_candidate)+
+      ' records, raising the upper loss gap from '+signed(before.upper_gap)+' to '+signed(historical.upper_gap)+
+      '. This isolates cost. The original greedy tree opens yarn first, so it cannot run unchanged under the new rule.';
+    el('reference-setup').textContent = 'Hold the repair fixed, require construction before yarn and cap spending at '+
+      graph.cap.toFixed(2)+'. Review 25% of disagreements. A pair needs a negative upper loss gap and at most '+
+      maximum+' harms at the upper bound.';
+    const rows = references.map(([code,label]) => {
+      const single = pair('A1',code);
+      const shared = simultaneous.find(r => r.reference===code);
+      for (const r of [single,shared]) {
+        if (r.n!==n || r.q!==Math.ceil(.25*r.m) || r.harm!==single.harm ||
+            r.eligible!==(r.upper_harm<=maximum && r.upper_gap<0)) {
+          throw new Error('The comparison failed a consistency check.');
+        }
+      }
+      return {label,single,shared};
+    });
+    const draw = mode => {
+      const cell = (heading,content) => '<td data-heading="'+heading+'">'+content+'</td>';
+      el('reference-rows').innerHTML = rows.map(row => {
+        const r = row[mode];
+        const result = r.eligible ? 'Meets both' : r.upper_harm>maximum ? 'Harm too high' : 'Gap ≥ 0';
+        return '<tr><th scope="row">'+row.label+'</th>'+cell('Reviewed',count(r.q)+' of '+count(r.m))+
+          cell('Actual harms',count(r.harm))+cell('Harm bound',count(r.upper_harm))+
+          cell('Upper loss gap',signed(r.upper_gap))+cell('Result',
+            '<b class="'+(r.eligible?'success':'warn')+'">'+result+'</b>')+'</tr>';
+      }).join('');
+      const last = rows[2];
+      el('reference-result').textContent = mode==='single'
+        ? 'With a separate 5% allowance for each pair, the full posterior replay narrowly clears the loss test at '+
+          signed(last.single.upper_gap)+'. Recomputed greedy exceeds the '+maximum+'-case harm limit.'
+        : 'Sharing 5% across the three pairs raises the full posterior upper gap to '+signed(last.shared.upper_gap)+
+          '. Only the cached replay clears both checks. The repair fails if all three references must be protected.';
+    };
+    el('reference-plans').querySelector('[value="single"]').checked = true;
+    el('reference-plans').onchange = e => draw(e.target.value);
+    draw('single');
+    el('reference-content').hidden = false;
+  }
+
+  function showFrontier({caps,floors,pure,widths,robust}) {
+    const laws = ['plan','August','new_lots'];
+    const rate = x => Number.isFinite(x) && x>=0 && x<=1;
+    if (caps.length!==panels.length || caps.some((x,i)=>x!==(i+1)*panels[0].cost) ||
+        caps.at(-1)!==graph.cap || widths[0]!==0 || widths.length!==robust.length ||
+        !robust.every(rate) || !widths.every(rate) || robust[0]<floors.plan.at(-1) ||
+        laws.some(k=>floors[k].length!==caps.length || !floors[k].every(rate) || !rate(pure[k]))) {
+      throw new Error('Inconsistent feasibility data.');
+    }
+    const cap = el('frontier-cap'), band = el('frontier-band');
+    caps.forEach((v,i)=>cap.add(new Option(v.toFixed(2)+' · '+(i+1)+(i?' panels':' panel'),i)));
+    widths.forEach((v,i)=>band.add(new Option(v?'±'+Math.round(100*v)+' percentage '+(v===.01?'point':'points'):'Exact',i)));
+    cap.selectedIndex = caps.length-1;
+    band.selectedIndex = 0;
+    cap.onchange = () => {
+      const i = cap.selectedIndex;
+      laws.forEach(k=>{ el('floor-'+k).textContent = pct(floors[k][i],3); });
+      el('frontier-readout').textContent = i===caps.length-1
+        ? 'Full information includes all four predictions. The recorded GSM stays hidden. A deterministic policy has a July floor of '+pct(pure.plan,3)+'.'
+        : 'Only the candidate faces the lower cap. Each prediction costs '+panels[0].cost.toFixed(2)+'. All three reference policies keep their original budgets.';
+    };
+    el('floor-joint').textContent = pct(floors.plan.at(-1),3);
+    band.onchange = () => { el('floor-marginals').textContent = pct(robust[band.selectedIndex],3); };
+    cap.onchange();
+    band.onchange();
+    el('frontier-content').hidden = false;
+  }
+
   try {
     if (panels.length !== 4 || !(graph.cap > 0) || graph.target !== 'GSM' || graph.reviewer !== 'HumanReviewer' || graph.checks.comparison.label_changes !== 0) throw new Error('The knitting ontology is unavailable.');
     for (const pair of [base,ordered]) {
@@ -258,6 +369,20 @@
     el('clear').onclick = () => { review = ''; showPlan(); };
     showPolicy();
     el('app').hidden = false;
+    try {
+      showReferences(window.TEX_REFERENCE);
+    } catch (error) {
+      el('reference-issue').hidden = false;
+      el('reference-issue').textContent = 'Reference comparison unavailable. Check that the matching reference-data.js is present.';
+      console.warn(error);
+    }
+    try {
+      showFrontier(window.TEX_FRONTIER);
+    } catch (error) {
+      el('frontier-issue').hidden = false;
+      el('frontier-issue').textContent = 'Feasibility results unavailable. Check that the matching frontier-data.js is present.';
+      console.warn(error);
+    }
   } catch (error) {
     el('issue').textContent = 'The replay could not load. Check that the matching team-data.js and ontology-data.js are present. '+error.message;
     el('issue').hidden = false;

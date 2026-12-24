@@ -6,6 +6,23 @@ Which observation can change a decision, and what follow-up will the budget stil
 
 ![From a problem through evidence and human review to independent replication](discovery.svg)
 
+## Can a single policy preserve correct decisions across three procedures?
+
+[Compare the references](https://kimphuctran.github.io/TEX-KNOW/team.html#references) · [Change the budget and information](https://kimphuctran.github.io/TEX-KNOW/team.html#frontier) · [Check the certificates](study/check_frontier.py)
+
+Suppose a construction lookup is required before yarn. Three procedures can respect that order. G1 recomputes greedy actions. L0 pays for the prerequisite and preserves the earlier labels. P0 uses L0's purchases and includes every purchased result at the final decision. When a candidate is wrong and a given reference was right, count a new error against that reference. The rate uses all records as denominator. The design minimises the largest of the three rates with a per-path cap. The references stay fixed when the candidate's cap changes.
+
+| Full budget and four three-valued messages | Minimum worst rate |
+|---|---:|
+| Smoothed July planning law, private randomisation | 2.3865% |
+| Same law, deterministic candidate | 2.5020% |
+| July conditional marginals known, dependence unrestricted | 6.0620% |
+| August empirical law, optimised with hindsight | 1.7486% |
+
+Under the July fit a 2% limit is infeasible even with all messages. The least-cost rule at 2.5% reaches 3.5879% on August replay. The August optimum uses evaluation labels and is a diagnostic only. The limits and the disclosure rule are illustrative.
+
+The [frontier outputs](study/results/frontier_floors.csv) include [frozen rule transfer](study/results/frontier_transport.csv), [priced optimisation](study/results/frontier_priced.csv) and [marginal sensitivity](study/results/robust_family_knit.csv). Run python study/check_frontier.py on the aggregate tables without downloading records. See [REPRODUCE.md](REPRODUCE.md) for all checks.
+
 ## Textile ontology and access rules
 
 [Explore the ontology](https://kimphuctran.github.io/TEX-KNOW/team.html#ontology) · [RDF graph in JSON-LD](study/ontology.jsonld) · [Full and half budgets](study/results/ontology_edges.csv) · [Paired August results](study/results/ontology_comparison.csv)

@@ -1,0 +1,14 @@
+{
+  "records": 4300,
+  "tuples": 81,
+  "candidate_change": 0,
+  "greedy_change": 1146,
+  "in_both": 28,
+  "G0_only": 12,
+  "G1_only": 181,
+  "in_neither": 182,
+  "reference_union": 221,
+  "extra_candidate": 1570,
+  "extra_reference": 4045,
+  "lift_max_cost": 0.75
+}

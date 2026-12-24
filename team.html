@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="team.css">
   <script defer src="team-data.js"></script>
   <script defer src="ontology-data.js"></script>
+  <script defer src="reference-data.js"></script>
+  <script defer src="frontier-data.js"></script>
   <script defer src="team.js"></script>
 </head>
 <body>
@@ -22,7 +24,7 @@
       <div>
         <div class="tag">Cooperative MARL &nbsp; / &nbsp; Knitting production</div>
         <h1>Which panel should the team open?</h1>
-        <p>Two agents share a budget to infer the fabric’s weight in grams per square metre (GSM). Choose a panel prediction to trace their trained policy. Then <a href="#review">review the August results</a>.</p>
+        <p>Two agents share a budget to infer the fabric’s weight in grams per square metre (GSM). Trace their policy, <a href="#review">review the August results</a> or <a href="#references">compare reference policies</a>.</p>
       </div>
       <div class="swatch" aria-hidden="true"></div>
     </div>
@@ -139,6 +141,87 @@
             <p class="small" id="receipt" role="status"></p>
             <p class="small">Decisions stay on this page. No approval is sent or recorded in a factory system.</p>
           </div>
+        </div>
+      </section>
+      <section id="references" class="pane" aria-labelledby="references-title">
+        <div class="tag">Reference sensitivity &nbsp; / &nbsp; Retrospective analysis</div>
+        <h2 id="references-title">Why does the bound change when predictions stay the same?</h2>
+        <p id="reference-issue" class="small" role="status" hidden></p>
+        <div id="reference-content" hidden>
+          <p id="reference-intro"></p>
+          <div class="reference-top">
+            <div>
+              <h3>Previously correct predictions lost</h3>
+              <p class="small">Each audit uses 25% of disagreements and a 5% error allowance.</p>
+              <div id="reference-bars"></div>
+              <div class="reference-key small">
+                <span>Full count</span><span>Distance to upper bound</span><span id="reference-limit"></span>
+              </div>
+            </div>
+            <div class="reference-why">
+              <h3 id="reference-difference"></h3>
+              <p id="reference-explanation"></p>
+            </div>
+          </div>
+          <div class="spread">
+            <h3>Same access rule, three possible reference policies</h3>
+            <fieldset id="reference-plans">
+              <legend>Statistical error allowance</legend>
+              <div>
+                <label><input name="allocation" type="radio" value="single" checked><span>5% per pair</span></label>
+                <label><input name="allocation" type="radio" value="shared"><span>5% across all three</span></label>
+              </div>
+            </fieldset>
+          </div>
+          <p id="reference-setup" class="small"></p>
+          <table aria-label="Fixed repaired candidate compared with three reference policies requiring construction before yarn">
+            <thead>
+              <tr><th scope="col">Reference policy</th><th scope="col">Reviewed</th><th scope="col">Actual harms</th><th scope="col">Harm bound</th><th scope="col">Upper loss gap</th><th scope="col">Result</th></tr>
+            </thead>
+            <tbody id="reference-rows"></tbody>
+          </table>
+          <p class="note" id="reference-result" role="status"></p>
+          <details>
+            <summary>What changes in each comparison?</summary>
+            <p>Under the hypothetical rule the team must open construction before yarn. Recomputed greedy follows the new action menu and opens stitch first. The cached replay opens construction before yarn and supplies its result only when the old greedy tree asks for it. It requires permission to defer use of the stored result. The full posterior replay buys exactly the same panels as the cached replay and uses every observed message to classify.</p>
+            <p id="reference-cross"></p>
+            <p>For each comparison the audit samples one quarter of disagreements without replacement, rounded up. The full counts use all August labels for a retrospective check. Only sampled labels enter the bounds. A pair meets the checks when the upper loss gap is negative and the harm bound is within the limit. The shared plan divides 5% equally across three comparisons and then equally between each pair’s two tails.</p>
+          </details>
+          <p class="small">Before a prospective audit, specify the policy being replaced, the sample size and the error allowance. Choosing a favourable comparison after seeing the labels invalidates that decision procedure. This analysis leaves the review above unchanged.</p>
+        </div>
+      </section>
+      <section id="frontier" class="pane" aria-labelledby="frontier-title">
+        <div class="tag">Knitting data &nbsp; / &nbsp; Feasibility</div>
+        <h2 id="frontier-title">Can any policy keep harm at or below 2% for all three references?</h2>
+        <p id="frontier-issue" class="small" role="status" hidden></p>
+        <div id="frontier-content" hidden>
+          <p>Each value is the smallest possible maximum expected harm rate across the <a href="#references">three fixed references</a>. A harm occurs when a reference gets the GSM band right and the candidate gets it wrong. We optimise a new randomised policy for each scenario, requiring construction before yarn.</p>
+          <div class="frontier-grid">
+            <div>
+              <h3>Known joint distribution</h3>
+              <label>Candidate cap
+                <select id="frontier-cap"></select>
+              </label>
+              <dl class="floors" aria-live="polite">
+                <div><dt>July fit</dt><dd id="floor-plan"></dd></div>
+                <div><dt>August</dt><dd id="floor-August"></dd></div>
+                <div><dt>August · new lots</dt><dd id="floor-new_lots"></dd></div>
+              </dl>
+              <p class="small" id="frontier-readout"></p>
+            </div>
+            <div class="reference-why">
+              <h3>Unknown dependence · full budget</h3>
+              <label>Marginal probabilities
+                <select id="frontier-band"></select>
+              </label>
+              <dl class="floors" aria-live="polite">
+                <div><dt>July joint fit</dt><dd id="floor-joint"></dd></div>
+                <div><dt>Marginals only</dt><dd id="floor-marginals"></dd></div>
+              </dl>
+              <p class="small">Keep July’s GSM band frequencies fixed. Each panel’s predictions within each band follow the fitted probabilities or vary within the selected range. The panels can depend on one another in any way.</p>
+            </div>
+          </div>
+          <p class="small">August values use the recorded labels to optimise separately on the whole batch and on new lots. These retrospective limits cannot establish future safety. Even at or below 2%, a candidate still needs a loss comparison and an independent review.</p>
         </div>
       </section>
       <details class="pane methods">

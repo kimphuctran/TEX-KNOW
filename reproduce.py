@@ -14,6 +14,7 @@ def call(script,*args,base='study'):
 if a.full and not (a.workbook or (P/'study/data/knit.csv.gz').exists()):
     cli.error('Supply --workbook with the raw Mendeley file for the full experiment')
 if a.controls or a.full:
+    if not a.full:call('robust_family')
     src=P/'original'
     (src/'paper').mkdir(exist_ok=True)
     for js in ['origin/test.js','site/test.js','audit_source.js']:
@@ -36,10 +37,15 @@ if a.workbook or a.full:
     call('ontology_study')
     call('ontology_edges')
     call('plot_ontology')
+    call('counterfactual')
+    call('frontier')
+    call('robust_family','--knit')
+    call('plot_frontier')
     if a.full:
         call('finite_batch')
         call('plot_revision')
         call('plot_team')
+call('check_frontier')
 call('check_ontology')
 call('check_results',base='.')
 call('check_team')
