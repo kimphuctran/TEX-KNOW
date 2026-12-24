@@ -1,0 +1,7 @@
+cohort,candidate,reference,n,disagreements,harm,benefit,extra_requests,extra_switches
+August,message_pair,raw_pair,4300,222,160,42,0,0
+August,coordinated,message_pair,4300,139,18,109,703,191
+August,coordinated,raw_pair,4300,191,105,78,703,191
+August_new,message_pair,raw_pair,1168,71,50,8,0,0
+August_new,coordinated,message_pair,1168,49,6,37,184,12
+August_new,coordinated,raw_pair,1168,48,29,18,184,12

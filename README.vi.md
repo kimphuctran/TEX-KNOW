@@ -4,9 +4,17 @@
 
 [Phòng nghiên cứu dệt kim](https://kimphuctran.github.io/TEX-KNOW/?lang=vi) · [Theo dõi một quyết định](https://kimphuctran.github.io/TEX-KNOW/team.html?lang=vi#policy) · [Đánh giá chính sách tháng 7 trên hồ sơ tháng 8](https://kimphuctran.github.io/TEX-KNOW/?lang=vi#transfer) · [Mã nguồn và kết quả](https://github.com/kimphuctran/TEX-KNOW)
 
-Để dự đoán định lượng vải dệt kim, nhóm kiểm tra nên tra cứu hồ sơ nào? Với TEX-KNOW, nhóm có thể chạy lại nhiều kế hoạch kiểm tra trên cùng bộ hồ sơ sản xuất để kiểm chứng từng phương án. Mô hình tri thức liên kết mỗi trường dữ liệu đầu vào với một khái niệm dệt may, người phụ trách nhóm dữ liệu và quy tắc truy cập.
+Nhóm sản xuất nên tra cứu hồ sơ nào để khôi phục nhóm định lượng vải dệt kim đã lưu? TEX-KNOW che giá trị GSM khi dự đoán. Bản thể học mô tả trường dữ liệu, người phụ trách từng nhóm và điều kiện truy cập.
 
 Khi áp dụng yêu cầu xem cấu trúc vải trước khi xem thông tin về sợi trên dữ liệu tháng 8, nhóm tác nhân đã hiệu chỉnh vẫn mắc đúng **403 lỗi** như trước. Quy tắc tham lam dùng làm đối chứng lại thay đổi dự đoán trên **1.146 hồ sơ**. Số trường hợp đối chứng dự đoán đúng còn nhóm tác nhân dự đoán sai tăng từ **40 lên 209**. Vì thế, cùng một tập dự đoán có thể dẫn tới các kết luận thẩm định khác nhau.
+
+## Điều gì thay đổi khi hạn chế quyền truy cập?
+
+Với cùng chi phí 0,50 tín dụng, [mô hình đọc dữ liệu thô và mô hình nhận hai thông điệp](study/results/access_pair.csv) từ hồ sơ cấu trúc và sợi lần lượt mắc **376 và 494 lỗi** trong tháng 8. Quy tắc thích ứng mắc 403 lỗi. Trong đối chứng chính, tác nhân đơn, nhóm đã hiệu chỉnh và quy hoạch động có cùng chuỗi truy vấn. [Một lần chuyển trách nhiệm](study/results/access_cost.csv) được tính khi hai truy vấn liên tiếp thuộc hai người phụ trách khác nhau. [Phụ phí](study/results/access_switch.csv) là giả định để phân tích độ nhạy.
+
+Khi giữ nguyên dự đoán của ứng viên, việc giữ lại dự đoán cũ hay tính lại đối chứng dẫn đến kết luận trái ngược ở cả bốn tuần với đầy đủ nhãn và ở sáu trong tám [nhóm theo tuần và mã lô](study/results/reference_strata.csv). Trong 169 dự đoán đúng bị mất thêm, 89 thuộc nhóm 1.168 dòng có mã lô mới.
+
+[Chỉ 13 trong 81 dòng ghi nhận lượng hàng bị loại dương](study/results/outcome_check.csv) nằm trong 1.074 bất đồng với đối chứng tính lại. Có 1.797 dòng để trống trường này. Thí nghiệm chưa đo khả năng phát hiện lỗi vật lý. Chạy `python study/check_extensions.py` để kiểm tra các kết quả tổng hợp.
 
 ## Khám phá tri thức khoa học với HCLM
 

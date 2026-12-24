@@ -33,6 +33,39 @@
     return row;
   };
 
+  // Matched pair replay from study/results/access_cost.csv.
+  const matched = [[4300, 376, 494, 403], [1168, 125, 167, 136]];
+  let pool = 'August';
+  function showPair() {
+    const index = Number(pool === 'new_lots');
+    const [n, raw, fixed, adaptive] = matched[index];
+    const rate = new Intl.NumberFormat(lang, {style:'percent', minimumFractionDigits:2, maximumFractionDigits:2});
+    const names = [copy.rawFields, copy.fixedMessages, copy.adaptiveQueries];
+    set('pool', pool);
+    by('pair-axis').textContent = copy.errorCount + ' · ' + copy.samples[index];
+    by('pair-rows').replaceChildren(...[raw, fixed, adaptive].map((count,i) => {
+      const row = document.createElement('div');
+      row.className = 'pair-row';
+      const name = document.createElement('span');
+      name.textContent = names[i];
+      const track = document.createElement('span');
+      track.className = 'track';
+      track.setAttribute('aria-hidden','true');
+      const bar = document.createElement('i');
+      bar.style.width = (100 * count / n / 0.15) + '%';
+      track.append(bar);
+      const errors = document.createElement('strong');
+      errors.textContent = count;
+      const pct = document.createElement('span');
+      pct.textContent = rate.format(count / n);
+      row.append(name, track, errors, pct);
+      return row;
+    }));
+    by('pair-delta').textContent = fixed - adaptive;
+    by('pair-finding').textContent = copy.pairFinding[index];
+  }
+  items('[data-pool]').forEach(b=>b.addEventListener('click',()=>{ pool=b.dataset.pool; showPair(); }));
+
   function showAccess() {
     const ordered = mode === 'ordered';
     const i = Number(ordered);
@@ -101,6 +134,7 @@
     for (const [node,key,original] of textEntries) node.data = copy[key] ?? original;
     for (const [el,key,original] of labels) el.setAttribute('aria-label',copy[key] ?? original);
     showAccess();
+    showPair();
     if (ready) show();
   }
   control.addEventListener('change',()=>{

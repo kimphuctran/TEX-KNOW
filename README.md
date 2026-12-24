@@ -4,9 +4,17 @@
 
 [Knitting lab](https://kimphuctran.github.io/TEX-KNOW/) · [Trace a decision](https://kimphuctran.github.io/TEX-KNOW/team.html#policy) · [Compare July policies on August records](https://kimphuctran.github.io/TEX-KNOW/#transfer) · [Source and results](https://github.com/kimphuctran/TEX-KNOW)
 
-Which record should an inspection team consult to predict a knitted fabric’s weight? Testable experiments let us replay alternative inspection plans on the same production records. Knowledge connects each input field to a textile concept, a panel owner and an access rule.
+Which records should a production team consult to recover an archived fabric weight category? In TEX-KNOW, the GSM label is masked for prediction. The ontology specifies the available fields, the role responsible for each panel and the conditions for disclosure.
 
 In the August replay, requiring a construction lookup before yarn leaves the improved team’s **403 errors** unchanged. The greedy procedure used for comparison changes its predictions on **1,146 records**. The number of previously correct greedy decisions lost by the team rises from **40 to 209**. Identical predictions can therefore lead to different review decisions.
+
+## What changes when access is restricted?
+
+Both rules buy construction and yarn for 0.50 credit. The [matched comparison](study/results/access_pair.csv) gives **376 August errors using raw fields and 494 using two categorical messages**. An adaptive message policy makes 403. The single actor, coordinated update and dynamic programme follow the same paths in the main comparison. A [switch between owners](study/results/access_cost.csv) measures a change of role along a simulated path. Its [price sensitivity](study/results/access_switch.csv) assumes a surcharge, with no measured labour cost.
+
+Holding the candidate fixed, the [weekly and lot-code analysis](study/results/reference_strata.csv) shows opposite full-label verdicts for replay and recomputation in each of four weeks, and in six of eight week-by-code groups. Of 169 additional losses of previously correct predictions, 89 occur among 1,168 new-code records.
+
+GSM disagreements and rejected production have different meanings. [Only 13 of 81 recorded positive rejection quantities](study/results/outcome_check.csv) fall among the 1,074 disagreements with the recomputed reference. Another 1,797 entries have no recorded rejection quantity. The replay cannot measure physical defect detection. Run `python study/check_extensions.py` to verify these aggregate comparisons.
 
 ## Scientific Knowledge Discovery with HCLM
 

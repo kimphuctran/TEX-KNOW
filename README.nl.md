@@ -4,9 +4,17 @@
 
 [Breilab](https://kimphuctran.github.io/TEX-KNOW/?lang=nl) · [Volg een beslissing](https://kimphuctran.github.io/TEX-KNOW/team.html?lang=nl#policy) · [Vergelijk de strategieën van juli op de gegevens van augustus](https://kimphuctran.github.io/TEX-KNOW/?lang=nl#transfer) · [Broncode en resultaten](https://github.com/kimphuctran/TEX-KNOW)
 
-Welke gegevens moet een inspectieteam raadplegen om de oppervlaktemassa van breiwerk te voorspellen? Met TEX-KNOW kunnen we verschillende inspectieplannen op dezelfde productiegegevens beproeven. Het kennismodel koppelt elk invoerveld aan een textielbegrip, de beheerder van het gegevenspaneel en een toegangsregel.
+Welke gegevens heeft een productieteam nodig om de geregistreerde gewichtsklasse van breiwerk te reconstrueren? TEX-KNOW schermt de oppervlaktemassa (GSM) af tijdens de voorspelling. De ontologie legt vast welke velden beschikbaar zijn, wie ze beheert en onder welke voorwaarden ze toegankelijk zijn.
 
 Als het team eerst de breistructuur moet raadplegen voordat het de garengegevens mag bekijken, maakt het verbeterde team op de gegevens van augustus nog steeds precies dezelfde **403 fouten**. De greedy referentieprocedure verandert haar voorspelling voor **1.146 waarnemingen**. Het aantal gevallen waarin de referentieprocedure juist voorspelt en het team een fout maakt, stijgt van **40 naar 209**. Identieke voorspellingen van het team kunnen zo tot verschillende beoordelingsbesluiten leiden.
+
+## Wat verandert er bij beperkte toegang?
+
+Bij gelijke kosten van 0,50 krediet maken [de classificator met ruwe gegevens en die met twee berichten](study/results/access_pair.csv) over breistructuur en garen respectievelijk **376 en 494** fouten in augustus. De adaptieve aanpak maakt er 403. In de hoofdvergelijking volgen de enkele actor, de gecoördineerde update en dynamische programmering dezelfde paden. Een [wisseling van beheerder](study/results/access_cost.csv) vindt plaats tussen opeenvolgende aanvragen. De [toeslag per wissel](study/results/access_switch.csv) is hypothetisch.
+
+Voor dezelfde kandidaat leiden behoud van de oude voorspellingen en herberekening van de referentie tot tegengestelde oordelen bij volledige labels in elk van de vier weken en in zes van de acht [groepen per week en partijcode](study/results/reference_strata.csv). De 1.168 rijen met nieuwe codes verklaren 89 van de 169 extra verloren correcte voorspellingen.
+
+[Slechts 13 van de 81 geregistreerde positieve afkeurhoeveelheden](study/results/outcome_check.csv) vallen binnen de 1.074 afwijkingen van de herberekende referentie. Bij 1.797 rijen ontbreekt de afkeurhoeveelheid. Deze analyse meet geen fysieke defectdetectie. Controleer de geaggregeerde resultaten met `python study/check_extensions.py`.
 
 ## Wetenschappelijke kennis ontdekken met HCLM
 

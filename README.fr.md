@@ -4,9 +4,17 @@
 
 [Laboratoire de tricotage](https://kimphuctran.github.io/TEX-KNOW/?lang=fr) · [Suivre une décision](https://kimphuctran.github.io/TEX-KNOW/team.html?lang=fr#policy) · [Évaluer les stratégies de juillet sur les données d’août](https://kimphuctran.github.io/TEX-KNOW/?lang=fr#transfer) · [Code et résultats](https://github.com/kimphuctran/TEX-KNOW)
 
-Quel dossier une équipe de contrôle doit-elle consulter pour prédire le grammage d’un tricot ? TEX-KNOW permet de mettre à l’épreuve plusieurs plans de contrôle sur les mêmes données de production. Le modèle de connaissances relie chaque champ à un concept textile, à un responsable du dossier et à une règle d’accès.
+Quels dossiers consulter pour retrouver la classe de grammage inscrite dans une archive de tricotage ? TEX-KNOW masque le grammage (GSM) pour la prédiction. L’ontologie précise les champs, les responsabilités et les conditions d’accès.
 
 Sur les données d’août, imposer la consultation du dossier de structure avant celui du fil laisse inchangées les **403 erreurs** de l’équipe après correction. La stratégie gloutonne de référence modifie en revanche ses prédictions sur **1 146 observations**. Le nombre de cas où cette stratégie prédit juste et où l’équipe se trompe passe de **40 à 209**. Des prédictions identiques peuvent donc conduire à des décisions différentes lors de l’examen.
+
+## Que change une restriction d’accès ?
+
+À coût égal de 0,50 crédit, [le classifieur utilisant les champs bruts et celui utilisant deux messages](study/results/access_pair.csv) sur la structure et le fil font respectivement **376 et 494** erreurs en août. La stratégie adaptative en fait 403. L’acteur unique, la mise à jour coordonnée et la programmation dynamique suivent les mêmes chemins dans la comparaison principale. Un [changement de responsable](study/results/access_cost.csv) se compte entre deux consultations consécutives. [Le surcoût étudié](study/results/access_switch.csv) est hypothétique.
+
+Pour le même candidat, [l’analyse par semaine et par code de lot](study/results/reference_strata.csv) montre que conserver les anciennes prédictions ou recalculer la référence conduit à des verdicts opposés sur les données entièrement étiquetées de chacune des quatre semaines et de six des huit sous-groupes. Les 1 168 lignes de nouveaux codes représentent 89 des 169 pertes supplémentaires de prédictions correctes.
+
+[Seules 13 des 81 quantités de rebut positives enregistrées](study/results/outcome_check.csv) figurent parmi les 1 074 désaccords avec la référence recalculée. La quantité est absente dans 1 797 lignes. Cette reprise ne mesure pas la détection de défauts physiques. Vérifiez les comparaisons agrégées avec `python study/check_extensions.py`.
 
 ## La découverte de connaissances scientifiques avec HCLM
 

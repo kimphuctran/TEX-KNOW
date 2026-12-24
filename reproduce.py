@@ -15,14 +15,14 @@ if a.workbook:call('knit_source',str(a.workbook.resolve()))
 if a.refit or a.workbook:
     if not (base/'study/data/knit.csv.gz').exists():cli.error('Use --workbook with the raw workbook first')
     for s in ('experiment','policy_replay','day_check','team','power_team','ontology_study','ontology_edges',
-              'counterfactual','frontier','robust_family','plot_ontology','plot_team','plot_frontier'):
+              'counterfactual','reference_strata','access_cost','outcome_check','frontier','robust_family','plot_ontology','plot_team','plot_frontier'):
         call(s)
     call('sensitivity')
 if a.refit or a.workbook or a.transfer:
     call('transfer_dro')
     call('plot_transfer')
     subprocess.run([sys.executable,'build-transfer.py'],cwd=base,check=True)
-for s in ('check_team','check_ontology','check_frontier','check_transfer','release_audit','audit_joint'):
+for s in ('check_team','check_ontology','check_frontier','check_transfer','release_audit','audit_joint','check_extensions'):
     call(s)
 call('sensitivity','--verify')
 print('TEX-KNOW checks passed.')

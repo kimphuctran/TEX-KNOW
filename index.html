@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#103238">
-  <meta name="description" content="Compare inspection plans on public knitting data. Trace panel requests, access rules and the recovery of previously correct fabric decisions.">
+  <meta name="description" content="Recover the recorded fabric weight class from knitting records under simulated access rules. Compare fixed and adaptive queries.">
   <title>TEX-KNOW · Testable Experiments &amp; Knowledge</title>
   <link rel="stylesheet" href="knitting.css">
   <script defer src="transfer-data.js"></script>
@@ -38,8 +38,8 @@
         <p class="eyebrow" data-label-text="lab"><span class="dash"></span>Knitting research lab</p>
         <h1 id="heading" data-label-text="headline">Testable Experiments <em data-label-text="headlineEm">&amp; Knowledge</em></h1>
         <small hidden id="english-name" lang="en">TEX-KNOW · Testable Experiments &amp; Knowledge</small>
-        <p class="lead" data-label-text="lead">Which record should a team open to predict fabric weight?</p>
-        <p data-label-text="intro">Testable experiments let us replay alternative inspection plans on the same knitting records. Knowledge connects yarn, stitch settings and fabric construction to the people and access rules behind each lookup.</p>
+        <p class="lead" data-label-text="lead">Which records help recover the recorded fabric weight class?</p>
+        <p data-label-text="intro">We hide the recorded weight per square metre (GSM) and ask the team to recover its class. The ontology links each knitting record to its owner. We simulate permissions and lookup costs on the same archived data.</p>
         <div class="links">
           <a class="button" href="team.html#policy" data-label-text="trace">Trace a decision <span>→</span></a>
           <a href="team.html#ontology" data-label-text="explore">Explore the ontology <span>↗︎</span></a>
@@ -72,6 +72,26 @@
         <li><span data-label-text="august">August · Replay</span><strong>4,300</strong><small data-label-text="evaluate">Evaluate frozen choices</small></li>
         <li><span data-label-text="newLots">August · New lots</span><strong>1,168</strong><small data-label-text="subset">Subset of the replay</small></li>
       </ol>
+    </section>
+    <section class="wrap lab" id="matched" aria-labelledby="matched-title">
+      <p class="eyebrow" data-label-text="pairLab"><span class="dash"></span>Construction and yarn</p>
+      <h2 id="matched-title" data-label-text="pairQuestion">What changes when only the predictions are shared?</h2>
+      <p class="deck" data-label-text="pairDeck">The first two rules open the same two records for 0.50 credit. One uses the original fields together. The other combines the two predicted GSM classes. The adaptive rule starts with the same pair and can request more information.</p>
+      <div class="pair-layout">
+        <div>
+          <div class="switches" role="group" aria-label="Evaluation records" data-label="cohort">
+            <button type="button" data-pool="August" aria-pressed="true" data-label-text="all">All August</button>
+            <button type="button" data-pool="new_lots" aria-pressed="false" data-label-text="new">New lots</button>
+          </div>
+          <p class="axis" id="pair-axis"></p>
+          <div class="pair-rows" aria-labelledby="pair-axis" role="group" id="pair-rows"></div>
+        </div>
+        <div class="pair-note" aria-live="polite">
+          <p><strong id="pair-delta"></strong><span id="pair-finding"></span></p>
+          <p data-label-text="pairCaution">The raw fields yield the fewest errors. The classifiers and how their outputs are combined also differ.</p>
+        </div>
+      </div>
+      <p class="small" data-label-text="pairOutcome">Separate check on all August records. Of 81 records with a positive rejection entry, 13 were among the 1,074 disagreements with the recomputed greedy rule (G₁). Rejection status was unknown for 1,797 records. These results do not establish defect detection.</p>
     </section>
     <section class="wrap lab" id="transfer" aria-labelledby="transfer-title">
       <p class="eyebrow" data-label-text="transfer"><span class="dash"></span>Transfer results</p>
