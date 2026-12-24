@@ -65,13 +65,8 @@ def textile(root):
 
 def splits(tag,D):
     block=D['block']
-    if tag=='hyd':
-        for tr,va,te in [(3,20,100),(20,100,3),(100,3,20)]:
-            yield block==tr,block==va,{str(te):block==te}
-    elif tag=='gas':
-        yield block<=6,block==7,{str(i):block==i for i in [8,9,10]}
-    else:
-        yield block==6,block==7,{'August':block==8,'August_new':D['novel']}
+    assert tag=='knit'
+    yield block==6,block==7,{'August':block==8,'August_new':D['novel']}
 
 def gate_stats(y,early,a,b,c,price):
     """Class-conditional Frechet bounds, for fixed discrete gate outputs and fallback errors."""
@@ -136,6 +131,4 @@ def run_data(tag,D):
 
 if __name__=='__main__':
     root=Path(sys.argv[1] if len(sys.argv)>1 else 'input')
-    for tag in (sys.argv[2:] or ['knit','hyd','gas']):
-        D=textile(root) if tag=='knit' else np.load(root/(tag+'.npz'))
-        run_data(tag,D)
+    run_data('knit',textile(root))

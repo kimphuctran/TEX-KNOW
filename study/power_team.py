@@ -24,7 +24,7 @@ def probability(n,m,q,h,b,cost_term,tau=.02):
     assert total==comb(m,q)
     return passed/total
 if __name__=='__main__':
-    suffix='_knit' if '--knit-only' in sys.argv else ''
+    suffix='_knit'
     root=Path(__file__).resolve().parent/'results'
     a=pd.read_csv(root/('release'+suffix+'.csv'))
     a['pass_probability']=[probability(r.n,r.m,r.q,r.harm,r.benefit,r.cost_term) for r in a.itertuples()]

@@ -1,7 +1,6 @@
 """Cooperative tabular reinforcement learning for conditional panel purchase.
 
-The model is estimated from planning records only. Run from study/ with
-python team.py ../input or python team.py ../input --knit-only.
+The model is estimated from planning records only. Run from study/ with python team.py.
 All panel outcomes and held-out labels are retrospective.
 """
 import json, sys
@@ -190,8 +189,8 @@ class Team:
 def main(root,offline):
     from release_audit import audit
     rows=[];audits=[];stress=[]; traces={}
-    for tag in (['knit'] if offline else ['knit','hyd','gas']):
-        data=exp.textile(root) if tag=='knit' else dict(np.load(root/(tag+'.npz')))
+    for tag in ('knit',):
+        data=exp.textile(root)
         y=data['y']
         from ontology import catalog
         graph=catalog() if tag=='knit' else None
@@ -248,6 +247,7 @@ def main(root,offline):
     print(d[(d.cap==1)&(d.price==.1)][['environment','actor','errors','J','ref_J','dp_J','nominal_J','soft_J','nodes']].round(5).to_string(index=False))
     enc=lambda x:x.item() if hasattr(x,'item') else str(x)
     web=Path(__file__).resolve().parents[1]
+    if (web/'web/team.html').exists():web=web/'web'
     js=''
     for name,var in [('team','TEX_TEAM'),('repair','TEX_REPAIRED')]:
         text=json.dumps(traces[name],default=enc,ensure_ascii=True,allow_nan=False,indent=2)
@@ -255,4 +255,4 @@ def main(root,offline):
         js+='window.'+var+'='+text+';\n'
     if web.exists():(web/'team-data.js').write_text(js)
 
-if __name__=='__main__':main(Path(sys.argv[1] if len(sys.argv)>1 else '../input'),'--knit-only' in sys.argv)
+if __name__=='__main__':main(Path('input'),True)

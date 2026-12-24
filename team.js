@@ -348,7 +348,10 @@
       graph.price.toFixed(2)+' times expected additional spend. Each new panel costs '+
       panels[0].cost.toFixed(2)+' budget units, adding '+(panels[0].cost*graph.price).toFixed(3)+
       ' to the score. Previous spending is excluded.';
-    el('ordered').checked = false;
+    const params = new URLSearchParams(location.search);
+    el('ordered').checked = params.get('access') === 'ordered';
+    policies = el('ordered').checked ? ordered : base;
+    selected = params.get('policy') === 'repair' ? 1 : 0;
     el('ordered').onchange = e => { policies = e.target.checked ? ordered : base; showPolicy(); };
     el('back').onclick = () => { if (path.length > 1) path.pop(); showPath(); };
     el('reset').onclick = () => { path = [0]; showPath(); };

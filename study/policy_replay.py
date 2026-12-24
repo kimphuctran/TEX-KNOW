@@ -179,7 +179,8 @@ def replay(tag, D):
                                                        'leaves', 'max_path', 'nominal_J']})
 
 
-def main(root, knit_only=False):
+def main(root):
+    knit_only=True
     # Reuse the identical textile features without overwriting experiment tables.
     out = exp.OUT
     try:
@@ -189,9 +190,6 @@ def main(root, knit_only=False):
     finally:
         exp.OUT = out
     rows = list(replay('knit', knit))
-    for tag in ([] if knit_only else ['hyd', 'gas']):
-        with np.load(root / (tag+'.npz')) as archive:
-            rows.extend(replay(tag, dict(archive)))
     frame = pd.DataFrame(rows)
     keys = ['dataset', 'environment', 'cap', 'price']
     dp = frame.loc[frame.method == 'dp', keys+['nominal_J', 'J']].rename(
@@ -216,4 +214,4 @@ def main(root, knit_only=False):
 
 
 if __name__ == '__main__':
-    main(Path(sys.argv[1] if len(sys.argv)>1 else 'input'), '--knit-only' in sys.argv)
+    main(Path('input'))

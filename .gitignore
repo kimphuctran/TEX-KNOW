@@ -1,12 +1,25 @@
-__pycache__/
-*.pyc
-.venv/
-input/
-study/data/
+# Local records, workbook downloads and row-level traces
+/study/data/
+/input/
 *.xlsx
-*.tex
-*.pdf
-*.zip
+*.xls
 *.csv.gz
-study/results/review_rows.csv
-original/study/results/policies.csv
+*.npz
+/study/results/review_rows.csv
+
+# Local figures, authoring files and archives
+/paper/
+*.pdf
+*.tex
+*.aux
+*.out
+*.log
+*.zip
+*.tar.gz
+
+# Python environments and editor files
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.DS_Store

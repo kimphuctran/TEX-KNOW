@@ -76,7 +76,7 @@ button.primary:enabled:hover {background:#0b4e43;color:white}
 #scores {margin:11px 0}
 .score {font-size:14px;padding:7px 8px;gap:10px;border-radius:6px}
 .score.selected {background:var(--light);color:#005a49;font-weight:680}
-.score .name {width:42%;flex-shrink:0}
+.score .name {width:42%;flex-shrink:0;overflow-wrap:anywhere}
 .score .amount {text-align:right;font-size:13px;min-width:63px}
 .score .track {background:#ecf0ed;display:block;height:8px;flex:1;border-radius:4px;overflow:hidden}
 .score .fill {display:block;height:100%;background:#789398;border-radius:4px}

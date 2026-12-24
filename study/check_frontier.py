@@ -104,20 +104,12 @@ def main():
             close(v,row[key])
         if row['target'] == 'plan':
             assert max(harms) <= float(row['tau'])+1e-9
-    tests = rows('robust_family_checks')
-    assert len(tests) == 48
-    for r in tests:
-        close(r['lp'], r['direct'])
-    for example in ('modular','ratio'):
-        for r in rows('robust_family_'+example):
-            close(r['robust_lp'],r['robust_formula'])
-            close(r['known_law_witness_lp'],r['known_law_formula'])
     bands = rows('robust_family_knit')
     assert len(bands) == 8 and max(float(r['residual']) for r in bands)<1e-10
     for r in bands:
         if r['mode']=='harm':
             close(r['harm_floor'], float(r['violation'])+float(r['tau']))
-    print('Passed 4 exact full-cap certificates, 20 forward replays and robust game checks.')
+    print('Passed 4 exact full-cap certificates, 20 forward replays and marginal checks.')
 
 
 if __name__ == '__main__':

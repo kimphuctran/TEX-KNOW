@@ -1,5 +1,6 @@
 """Reconstruct the analysis extract from the original Mendeley workbook.
-The workbook is optional. A compressed extract without full lot codes is supplied.
+For a full refit, this script creates a local extract without the original lot codes.
+The public checks and transfer experiments run from the aggregate tables.
 """
 import pandas as pd, numpy as np, hashlib, sys
 from pathlib import Path

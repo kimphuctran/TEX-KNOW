@@ -13,7 +13,7 @@ out=root.parent/'paper'
 out.mkdir(exist_ok=True)
 data=root/'results'
 x=json.loads((data/'team_trace.json').read_text())
-d=pd.read_csv(data/'audit_power.csv')
+d=pd.read_csv(data/'audit_power_knit.csv')
 ink='#19384a';teal='#007765';ochre='#b65316'
 plt.rcParams.update({'font.size':9,'axes.spines.right':False,'axes.spines.top':False,
  'axes.labelcolor':ink,'text.color':ink,'axes.edgecolor':ink,'xtick.color':ink,'ytick.color':ink,
