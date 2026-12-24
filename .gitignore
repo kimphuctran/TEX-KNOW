@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+input/
+study/data/
+*.xlsx
+*.tex
+*.pdf
+*.zip
+*.csv.gz
+study/results/review_rows.csv
+original/study/results/policies.csv

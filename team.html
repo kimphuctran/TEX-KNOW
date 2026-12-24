@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102f36">
+  <title>Cooperative testing · TEX-KNOW</title>
+  <link rel="stylesheet" href="team.css">
+  <script defer src="team-data.js"></script>
+  <script defer src="team.js"></script>
+</head>
+<body>
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="index.html"><i class="weave" aria-hidden="true"></i>TEX-KNOW</a>
+      <a class="return" href="index.html">← Sequential design lab</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <div class="tag">Cooperative MARL &nbsp; / &nbsp; Knitting production</div>
+        <h1>Which panel should the team open?</h1>
+        <p>Two agents share a budget to infer the fabric’s weight in grams per square metre (GSM). Choose a panel prediction to trace their trained policy. Then <a href="#review">review the August results</a>.</p>
+      </div>
+      <div class="swatch" aria-hidden="true"></div>
+    </div>
+    <noscript>Enable JavaScript to explore the trained policy.</noscript>
+    <p id="issue" role="alert" hidden></p>
+    <div id="app" hidden>
+      <section id="policy" aria-label="Policy selection">
+        <div class="actions">
+          <button type="button" id="learned" aria-pressed="true">Trained team</button>
+          <button type="button" id="repair" aria-pressed="false">One-step repair</button>
+        </div>
+        <p id="provenance" class="small"></p>
+      </section>
+      <div class="workspace">
+        <section class="pane path" aria-labelledby="path-title">
+          <div class="spread">
+            <h2 id="path-title">Trace the policy</h2>
+            <div class="actions">
+              <button id="back" type="button">← Back</button>
+              <button id="reset" type="button">Reset</button>
+            </div>
+          </div>
+          <div class="budget spread">
+            <div id="meter" aria-hidden="true"></div>
+            <span id="budget"></span>
+          </div>
+          <ol id="trail" aria-label="Panel outcomes"></ol>
+          <div id="actors"></div>
+          <div id="decision" aria-live="polite"></div>
+          <div id="outcomes"></div>
+          <p class="small" id="tip"></p>
+        </section>
+        <section class="pane compare" aria-labelledby="explain-title">
+          <div class="spread">
+            <h2 id="explain-title">What would another choice cost?</h2>
+            <span class="tag">XAI</span>
+          </div>
+          <p class="small">Try each feasible action, then follow the selected policy. Lower expected loss is better.</p>
+          <div id="scores"></div>
+          <p id="margin" class="note"></p>
+          <details>
+            <summary>How the scores work</summary>
+            <p>At the current state, the score includes the expected probability of a classification error plus 0.10 times expected additional spend. Each new panel costs 0.25 budget units, adding 0.025 to the score. Previous spending is excluded.</p>
+            <p>The team resolves proposals in priority order. A negative margin means a feasible alternative has lower expected loss. These are July model comparisons, separate from the observed August results.</p>
+          </details>
+        </section>
+        <section class="pane evidence" aria-labelledby="belief-title">
+          <h2 id="belief-title">Current GSM probabilities</h2>
+          <div id="posterior"></div>
+          <p class="small" id="support"></p>
+        </section>
+      </div>
+      <section id="review" class="pane" aria-labelledby="review-title">
+        <div class="spread">
+          <div>
+            <div class="tag">HCLM &nbsp; / &nbsp; Human review</div>
+            <h2 id="review-title">Would you approve the team policy?</h2>
+          </div>
+          <span class="demo">Retrospective demo</span>
+        </div>
+        <p>A separate audit compares the selected policy with greedy acquisition on <b id="cases"></b> August records. Your choices above explore a single path and leave this audit unchanged.</p>
+        <div class="audit-grid">
+          <div>
+            <h3>Recorded August performance</h3>
+            <table>
+              <thead><tr><th scope="col">Policy</th><th scope="col">Errors</th><th scope="col">Mean spend</th><th scope="col">Loss J</th></tr></thead>
+              <tbody id="results"></tbody>
+            </table>
+            <p class="small" id="delta"></p>
+            <fieldset>
+              <legend>Fixed audit plan · share of disagreements</legend>
+              <div id="plans"></div>
+            </fieldset>
+            <p class="small" id="sample"></p>
+            <details>
+              <summary>Sampling and uncertainty</summary>
+              <p>Each plan samples conflicting predictions without replacement. A harm occurs when only the selected policy is wrong. A benefit occurs when only greedy is wrong. If both are wrong the difference in error is zero.</p>
+              <p>Exact hypergeometric bounds allocate 0.025 to each tail. Joint coverage is at least 95% for each fixed design separately, conditional on this batch. The upper loss gap combines both bounds and the observed spending difference.</p>
+              <p>Choose the audit size before reviewing labels. These examples do not permit extending a sample until it passes or selecting the most favourable result.</p>
+            </details>
+          </div>
+          <div class="human">
+            <div id="checks" aria-live="polite"></div>
+            <div class="actions">
+              <button id="approve" type="button" class="primary">Approve in demo</button>
+              <button id="hold" type="button">Hold</button>
+              <button id="clear" type="button" hidden>Clear decision</button>
+            </div>
+            <p class="small" id="receipt" role="status"></p>
+            <p class="small">Decisions stay on this page. No approval is sent or recorded in a factory system.</p>
+          </div>
+        </div>
+      </section>
+      <details class="pane methods">
+        <summary>About the data and the two agents</summary>
+        <p>Panel classifiers use June records. The planning model uses July records. August records are held out for evaluation. The planning model combines 99% of the July empirical distribution with 1% uniform mass. Each panel reveals one model prediction among three bands, so your path can include combinations absent from July. The chosen symbols are examples, not observations from an individual order.</p>
+        <p>Agent A covers machine brand and geometry plus fabric construction. Agent B covers yarn count and composition plus stitch settings. Both use the shared history of revealed symbols. Each agent may nominate a panel or pass. When both nominate a panel, the agent with priority wins. Priority alternates after each purchase. Once opened, a panel cannot be bought again.</p>
+        <p>The trained team uses cooperative multi-agent reinforcement learning (MARL). The repair makes a single policy-improvement sweep using the trained team’s continuation values. One agent nominates the resulting panel and the other passes, or both pass to stop. After that change we recompute every comparison with the repaired continuation. Further improvements may still be possible.</p>
+        <p>The goal is to recover a recorded fabric specification. Panel costs are experimental budget units. Output bands use thresholds of 140 and 200 g/m². The audit applies only to the recorded August batch.</p>
+        <p>Source · T. Ahmed, <a href="https://doi.org/10.17632/vs2vjzkw5h.1">Knitting-dataset, version 1</a>, Mendeley Data (2025).</p>
+      </details>
+    </div>
+  </main>
+  <footer class="wrap">Kim Phuc Tran · TEX-KNOW &nbsp; / &nbsp; <a href="index.html">Sequential design lab</a></footer>
+</body>
+</html>

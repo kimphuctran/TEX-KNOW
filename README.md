@@ -1,10 +1,30 @@
-# TEX-KNOW · Sequential experimental design with XAI and HCLM
+# TEX-KNOW · Sequential testing under a hard budget
 
 [Open the lab](https://kimphuctran.github.io/TEX-KNOW/) · [Français](https://kimphuctran.github.io/TEX-KNOW/?lang=fr) · [Nederlands](https://kimphuctran.github.io/TEX-KNOW/?lang=nl) · [Tiếng Việt](https://kimphuctran.github.io/TEX-KNOW/?lang=vi) · [21 December settings](https://kimphuctran.github.io/TEX-KNOW/?scenario=readme)
 
-Which observation can change a decision, and what follow-up will the budget still allow? Compare a one-step ranking with a complete contingent plan. **Every likelihood, cost and example is synthetic.** The app teaches decision analysis. Its scores measure performance inside an assumed probability model. They establish no material properties, diagnoses, educational outcomes or qualification claims.
+Which observation can change a decision, and what follow-up will the budget still allow? Compare a one-step ranking with a complete contingent plan. The original five-domain lab uses illustrative probabilities. The cooperative replay draws on a separate study of public production and sensor records.
 
 ![From a problem through evidence and human review to independent replication](discovery.svg)
+
+## Cooperative testing on knitting records
+
+[Open the MARL, XAI and HCLM replay](https://kimphuctran.github.io/TEX-KNOW/team.html) · [Study code](study/) · [Computed results](study/results/) · [Reproduction guide](REPRODUCE.md)
+
+The two agents request information from disjoint groups of panels. Agent A controls the machine and construction panels. Agent B controls the yarn and stitch panels. Both see only the history of purchases and responses. Under a shared hard cap, they learn to request a panel or pass. When both request, priority alternates by depth.
+
+In the replay, select a prediction at each branch to follow the learned team or its one-step improvement. The explanation compares the chosen purchase with each feasible alternative under the same continuation. A negative margin indicates a cheaper alternative in expected loss. In the separate review panel, inspect the upper bound on the loss difference and the fraction of previously correct cases put at risk. A reviewer can hold an eligible change. The demo never issues a production approval.
+
+| Frozen policy | August errors out of 4,300 | Mean information use | Objective |
+|---|---:|---:|---:|
+| Greedy | 532 | 0.34459 | 0.15818 |
+| Two agents | 430 | 0.54419 | 0.15442 |
+| Coordinated improvement | 403 | 0.44959 | 0.13868 |
+| One agent | 403 | 0.44959 | 0.13868 |
+| Dynamic programming | 403 | 0.44959 | 0.13868 |
+
+The objective adds 0.10 times normalised information use to the error rate. The held-out task recovers an existing areal-weight category. Panels and prices are experimental choices. The team improved on the single actor in 6 of 70 settings, tied in 51 and lost in 13. On the last gas batch the improved rule introduced 243 errors on previously correct cases, exceeding the illustrative 2% protection limit even though the total objective improved against greedy.
+
+To check both browser paths, run `node test.js` and `node test-team.js`. For data provenance, training, audit design and Python commands, see [REPRODUCE.md](REPRODUCE.md).
 
 ## Reproduce the counterexample
 

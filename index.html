@@ -5,8 +5,14 @@
 @media(max-width:850px){.controls{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:1fr;gap:0}.cards{gap:7px}.panel,details{padding:14px}header,main{padding:0 13px}.row{gap:6px}}
 @media(max-width:580px){.controls{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr 1fr}.cards .panel{padding:11px;margin-bottom:5px}.cards .panel:last-child{grid-column:span 2;display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:12px}.cards .panel:last-child small{max-width:41%}.hero{padding-top:17px}.cards .panel:last-child b{max-width:29%}h2{font-size:18px}button{font-size:14px}header b{font-size:15px}.cards small{font-size:12px}#path ul{padding-left:8px}td,th{padding:8px 4px;font-size:12px}}
 label,.panel,details,h1{overflow-wrap:anywhere;min-width:0}.controls{grid-template-columns: minmax(0,1.6fr) repeat(5,minmax(0,1fr))}@media(max-width:850px){.controls{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:580px){.controls{grid-template-columns:repeat(2,minmax(0,1fr))}.cards .panel:last-child{gap:5px}}
+
+.team-link{font-size:14px;display:inline-flex;align-items:center;gap:7px;background:#a0f1d8;color:#103c37;font-weight:650;border-radius:7px;padding:9px 14px;text-decoration:none}
+.team-link:hover{background:#d2f9ed;text-decoration:underline}
+.team-link span{display:none}
+html[lang=en] .team-link [lang=en],html[lang=fr] .team-link [lang=fr],html[lang=nl] .team-link [lang=nl],html[lang=vi] .team-link [lang=vi]{display:inline}
+@media(max-width:680px){nav header{padding-block:12px;gap:10px}.team-link{order:3;justify-content:center;flex-basis:100%}}
 </style>
-<nav><header><b><i class="weave"></i>TEX-KNOW</b><select id="lang" aria-label="Language"><option value="en">English</option><option value="fr">Français</option><option value="nl">Nederlands</option><option value="vi">Tiếng Việt</option></select></header></nav>
+<nav><header><b><i class="weave"></i>TEX-KNOW</b><a class="team-link" href="team.html"><span lang="en">Cooperative MARL lab · English</span><span lang="fr">Atelier MARL coopératif · en anglais</span><span lang="nl">Coöperatief MARL-lab · in het Engels</span><span lang="vi">Thử nghiệm MARL hợp tác · tiếng Anh</span><i aria-hidden="true">→</i></a><select id="lang" aria-label="Language"><option value="en">English</option><option value="fr">Français</option><option value="nl">Nederlands</option><option value="vi">Tiếng Việt</option></select></header></nav>
 <main><div class="hero"><div data-t="tag" class="tag"></div><h1 data-t="title"></h1><p class="desc" data-t="intro"></p></div>
 <section class="panel"><div class="controls" id="controls">
 <label><span data-t="domain"></span><select id="scenario"></select></label>
