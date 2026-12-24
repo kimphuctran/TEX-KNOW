@@ -25,4 +25,6 @@ if a.refit or a.workbook or a.transfer:
 for s in ('check_team','check_ontology','check_frontier','check_transfer','release_audit','audit_joint','check_extensions'):
     call(s)
 call('sensitivity','--verify')
+for s in ('curtailment','check_curtailment','operating'):
+    call(s)
 print('TEX-KNOW checks passed.')

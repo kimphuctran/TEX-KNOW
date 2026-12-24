@@ -16,6 +16,12 @@ Voor dezelfde kandidaat leiden behoud van de oude voorspellingen en herberekenin
 
 [Slechts 13 van de 81 geregistreerde positieve afkeurhoeveelheden](study/results/outcome_check.csv) vallen binnen de 1.074 afwijkingen van de herberekende referentie. Bij 1.797 rijen ontbreekt de afkeurhoeveelheid. Deze analyse meet geen fysieke defectdetectie. Controleer de geaggregeerde resultaten met `python study/check_extensions.py`.
 
+## Steekproeven voor de beoordeling van een wijziging
+
+Met `python reproduce.py` controleert u de berekeningen op basis van de geaggregeerde aantallen. Bij een vaste steekproef wordt 10%, 25% of 50% van de afwijkende voorspellingen beoordeeld. Bij stapsgewijze toetsing wordt het risico van 5% over deze drie momenten verdeeld. Zo nodig volgt een volledige controle. Zodra de 87e eerder juiste beslissing verloren gaat, kan de controle bij elke trekvolgorde met hetzelfde oordeel stoppen. Bij de opnieuw berekende referentie daalt het gemiddelde aantal controles van 1.074 naar 445,36. Bij de twee andere referenties blijft het gelijk. Deze uitkomsten gelden voor het onderzochte bestand met breigegevens.
+
+[operating.py](study/operating.py) → [operating.csv](study/results/operating.csv) · [curtailment.py](study/curtailment.py) → [curtailment.csv](study/results/curtailment.csv)
+
 ## Wetenschappelijke kennis ontdekken met HCLM
 
 Ik wil wetenschappers helpen bepalen welke waarneming een werkhypothese kan weerleggen en wanneer er genoeg bewijs is om de werkwijze aan te passen. Met Human-Centered Learning Mechanics (HCLM) leggen mensen vast wat ze als vooruitgang beschouwen, wat ze willen beschermen en wanneer ze stoppen.
@@ -149,4 +155,4 @@ Stel vóór een volledige herberekening `WORKERS=1` in om parallelle training va
 
 ---
 
-Kim Phuc Tran · GEMTEX, ENSAIT, Université de Lille · [TEX-KNOW op GitHub](https://github.com/kimphuctran/TEX-KNOW)
+Kim Duc Tran & Kim Phuc Tran · GEMTEX, ENSAIT, Université de Lille · International Chair in Data Science and Explainable Artificial Intelligence, Dong A University · [TEX-KNOW op GitHub](https://github.com/kimphuctran/TEX-KNOW)

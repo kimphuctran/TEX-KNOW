@@ -16,6 +16,12 @@ Khi giữ nguyên dự đoán của ứng viên, việc giữ lại dự đoán 
 
 [Chỉ 13 trong 81 dòng ghi nhận lượng hàng bị loại dương](study/results/outcome_check.csv) nằm trong 1.074 bất đồng với đối chứng tính lại. Có 1.797 dòng để trống trường này. Thí nghiệm chưa đo khả năng phát hiện lỗi vật lý. Chạy `python study/check_extensions.py` để kiểm tra các kết quả tổng hợp.
 
+## Lấy mẫu để đánh giá thay đổi quy trình
+
+Lệnh `python reproduce.py` kiểm tra phép tính từ số liệu tổng hợp. Mỗi phương án cố định lấy một mẫu gồm 10%, 25% hoặc 50% các trường hợp bất đồng. Phương án theo từng đợt chia mức sai số 5% cho ba lần kiểm tra liên tiếp, rồi kiểm tra toàn bộ nếu cần. Khi phát hiện quyết định đúng thứ 87 bị mất, có thể dừng ngay mà vẫn giữ nguyên kết luận với mọi thứ tự lấy mẫu. Với quy trình đối chứng được tính lại, số nhãn cần kiểm tra trung bình giảm từ 1.074 xuống 445,36. Hai đối chứng còn lại giữ nguyên số nhãn. Kết quả chỉ áp dụng cho tập hồ sơ dệt kim đã xét.
+
+[operating.py](study/operating.py) → [operating.csv](study/results/operating.csv) · [curtailment.py](study/curtailment.py) → [curtailment.csv](study/results/curtailment.csv)
+
 ## Khám phá tri thức khoa học với HCLM
 
 Tôi nghiên cứu cách chọn quan sát có khả năng bác bỏ một giả thuyết và xác định khi nào bằng chứng đủ mạnh để thay đổi quy trình. Với Human-Centered Learning Mechanics (HCLM), con người đặt mục tiêu cải thiện, xác định những gì cần bảo vệ và quyết định khi nào nên dừng.
@@ -149,4 +155,4 @@ Lệnh Python mặc định kiểm tra cây chính sách đã lưu, bản thể 
 
 ---
 
-Kim Phuc Tran · GEMTEX, ENSAIT, Université de Lille · [TEX-KNOW trên GitHub](https://github.com/kimphuctran/TEX-KNOW)
+Kim Duc Tran & Kim Phuc Tran · GEMTEX, ENSAIT, Université de Lille · International Chair in Data Science and Explainable Artificial Intelligence, Dong A University · [TEX-KNOW trên GitHub](https://github.com/kimphuctran/TEX-KNOW)

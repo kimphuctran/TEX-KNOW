@@ -16,6 +16,12 @@ Pour le même candidat, [l’analyse par semaine et par code de lot](study/resul
 
 [Seules 13 des 81 quantités de rebut positives enregistrées](study/results/outcome_check.csv) figurent parmi les 1 074 désaccords avec la référence recalculée. La quantité est absente dans 1 797 lignes. Cette reprise ne mesure pas la détection de défauts physiques. Vérifiez les comparaisons agrégées avec `python study/check_extensions.py`.
 
+## Échantillonnage pour évaluer une mise à jour
+
+La commande `python reproduce.py` vérifie les calculs à partir des effectifs agrégés. Chaque plan fixe examine 10 %, 25 % ou 50 % des désaccords. Le plan à étapes répartit le risque de 5 % entre ces trois examens successifs, puis vérifie la totalité des cas si nécessaire. Dès la 87e décision correcte perdue, un arrêt immédiat conserve le verdict pour tout ordre de tirage. Face à la référence recalculée, l’effectif moyen passe de 1 074 à 445,36. Il reste inchangé pour les deux autres références. Ces résultats portent sur le fichier de tricotage étudié.
+
+[operating.py](study/operating.py) → [operating.csv](study/results/operating.csv) · [curtailment.py](study/curtailment.py) → [curtailment.csv](study/results/curtailment.csv)
+
 ## La découverte de connaissances scientifiques avec HCLM
 
 Je cherche à déterminer quelle observation pourrait réfuter une hypothèse et à quel moment les preuves justifient un changement de pratique. Avec Human-Centered Learning Mechanics (HCLM), les personnes responsables définissent les progrès attendus, les acquis à préserver et les conditions d’arrêt.
@@ -149,4 +155,4 @@ Définissez `WORKERS=1` avant un réentraînement complet pour limiter l’entra
 
 ---
 
-Kim Phuc Tran · GEMTEX, ENSAIT, Université de Lille · [TEX-KNOW sur GitHub](https://github.com/kimphuctran/TEX-KNOW)
+Kim Duc Tran & Kim Phuc Tran · GEMTEX, ENSAIT, Université de Lille · International Chair in Data Science and Explainable Artificial Intelligence, Dong A University · [TEX-KNOW sur GitHub](https://github.com/kimphuctran/TEX-KNOW)

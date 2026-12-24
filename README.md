@@ -16,6 +16,12 @@ Holding the candidate fixed, the [weekly and lot-code analysis](study/results/re
 
 GSM disagreements and rejected production have different meanings. [Only 13 of 81 recorded positive rejection quantities](study/results/outcome_check.csv) fall among the 1,074 disagreements with the recomputed reference. Another 1,797 entries have no recorded rejection quantity. The replay cannot measure physical defect detection. Run `python study/check_extensions.py` to verify these aggregate comparisons.
 
+## Acceptance sampling for updates
+
+Run `python reproduce.py` to check the evidence from the aggregate counts. The fixed plans use one sample of 10%, 25% or 50% of each disagreement set. The scheduled plan checks these prefixes in order, splitting the 5% allowance across the three looks, then checks the census if necessary. At the 87th lost correct decision, an immediate stop preserves the scheduled verdict on every ordering. Against the recomputed reference, the expected number of labels falls from 1,074 to 445.36. The other two comparisons save no labels. These numbers describe sampling from a fixed file of knitting records.
+
+[operating.py](study/operating.py) → [operating.csv](study/results/operating.csv) · [curtailment.py](study/curtailment.py) → [curtailment.csv](study/results/curtailment.csv)
+
 ## Scientific Knowledge Discovery with HCLM
 
 My aim is to help scientists decide which observation could overturn a working hypothesis and when the evidence warrants a change in practice. Human-Centered Learning Mechanics (HCLM) gives people a way to specify what progress means, what must be protected and when to stop.
@@ -149,4 +155,4 @@ Set `WORKERS=1` before a full refit to limit parallel classifier training. Numer
 
 ---
 
-Kim Phuc Tran · GEMTEX, ENSAIT, Université de Lille · [TEX-KNOW on GitHub](https://github.com/kimphuctran/TEX-KNOW)
+Kim Duc Tran & Kim Phuc Tran · GEMTEX, ENSAIT, Université de Lille · International Chair in Data Science and Explainable Artificial Intelligence, Dong A University · [TEX-KNOW on GitHub](https://github.com/kimphuctran/TEX-KNOW)
