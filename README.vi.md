@@ -1,6 +1,6 @@
 # TEX-KNOW — Testable Experiments & Knowledge
 
-[English](README.md) · **Tiếng Việt** · [Français](README.fr.md) · [简体中文](README.zh.md)
+[English](README.md) · [Français](README.fr.md) · [Nederlands](README.nl.md) · **Tiếng Việt**
 
 [Phòng nghiên cứu dệt kim](https://kimphuctran.github.io/TEX-KNOW/?lang=vi) · [Theo dõi một quyết định](https://kimphuctran.github.io/TEX-KNOW/team.html?lang=vi#policy) · [Đánh giá chính sách tháng 7 trên hồ sơ tháng 8](https://kimphuctran.github.io/TEX-KNOW/?lang=vi#transfer) · [Mã nguồn và kết quả](https://github.com/kimphuctran/TEX-KNOW)
 

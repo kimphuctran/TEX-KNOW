@@ -16,21 +16,6 @@
     "In the knitting records, the same 403 prediction errors lead to opposite audit decisions. The difference comes from how the earlier workflow is implemented after access to yarn records changes. The lab tests the review rule on a fixed log. It does not establish a physical cause of defects.",
     "Textile recycling could benefit when fibre identification consumes scarce samples. For mixed yarns, compare a composition assay with a construction check before cutting another specimen. In a dyehouse, test whether bath conditions or fibre composition better explain a shade deviation, then repeat the test on independent lots."
   ],
-  "vi": [
-    "Khám phá tri thức khoa học với HCLM",
-    "Tôi nghiên cứu cách chọn quan sát có khả năng bác bỏ một giả thuyết và xác định khi nào bằng chứng đủ mạnh để thay đổi quy trình. Với Human-Centered Learning Mechanics (HCLM), con người đặt mục tiêu cải thiện, xác định những gì cần bảo vệ và quyết định khi nào nên dừng.",
-    "Những câu hỏi còn lại sau dự báo",
-    "Mô hình hộp đen có thể xếp hạng các kết quả có khả năng xảy ra. Phân tích đóng góp của từng biến có thể giải thích thứ hạng đó. Chỉ dựa vào hai thông tin này, ta chưa biết phép đo tiếp theo có đáng chi phí hay không, những quyết định đúng nào sẽ bị mất và ai có quyền phê duyệt thay đổi.",
-    "Cách tôi kiểm tra một đề xuất",
-    "Trước khi xem kết quả, hãy nêu các giả thuyết cạnh tranh, phép thử khả thi và giới hạn rủi ro. So sánh việc thử tiếp với dừng lại. Ghi rõ bằng chứng nào sẽ đảo ngược quyết định, rồi để người phụ trách chấp thuận, hoãn hoặc từ chối. Ngay cả khi mô hình dự báo khó diễn giải, ta vẫn có thể kiểm tra quy tắc ra quyết định.",
-    "Kết quả của nghiên cứu này",
-    "Hướng kiểm chứng tiếp theo",
-    "Bài nghiên cứu HCLM",
-    "Mô hình diễn giải được và hộp đen",
-    "Chương trình nghiên cứu",
-    "Trên hồ sơ dệt kim, cùng 403 lỗi dự đoán lại dẫn đến hai kết luận kiểm toán trái ngược. Sự khác biệt đến từ cách thực hiện quy trình cũ sau khi quyền truy cập hồ sơ sợi thay đổi. Thử nghiệm kiểm tra quy tắc xét duyệt trên một tập hồ sơ cố định. Dữ liệu này chưa xác định nguyên nhân vật lý của khuyết tật.",
-    "Trong tái chế dệt may, việc nhận diện xơ có thể tiêu hao mẫu quý. Với sợi pha, có thể so sánh giá trị của phép đo thành phần với kiểm tra cấu trúc vải trước khi cắt thêm mẫu. Trong nhuộm, có thể thử xem điều kiện bể nhuộm hay thành phần xơ giải thích sai lệch màu tốt hơn, rồi lặp lại trên các lô độc lập."
-  ],
   "fr": [
     "La découverte de connaissances scientifiques avec HCLM",
     "Je cherche à déterminer quelle observation pourrait réfuter une hypothèse et à quel moment les preuves justifient un changement de pratique. Avec Human-Centered Learning Mechanics (HCLM), les personnes responsables définissent les progrès attendus, les acquis à préserver et les conditions d’arrêt.",
@@ -46,20 +31,35 @@
     "Sur les données de tricotage, les mêmes 403 erreurs de prédiction conduisent à deux conclusions d’audit opposées. Tout dépend de la manière dont la procédure antérieure est appliquée après modification des droits d’accès à la fiche du fil. L’expérience évalue la règle de révision sur un historique fixe. Elle ne permet pas d’établir la cause physique d’un défaut.",
     "Dans le recyclage textile, identifier les fibres peut consommer de précieux échantillons. Pour un fil mélangé, on pourrait comparer l’apport d’une analyse de composition et celui d’un examen de la structure avant de découper une nouvelle éprouvette. En teinture, on pourrait tester si les paramètres du bain ou la composition des fibres expliquent mieux un écart de nuance, puis répéter l’essai sur des lots indépendants."
   ],
-  "zh": [
-    "以 HCLM 推动科学知识发现",
-    "我研究如何选择最有可能推翻当前假设的观测，以及何时有足够的证据改变现有做法。以人为中心的学习力学（Human-Centered Learning Mechanics，HCLM）让人来界定改进目标、必须保留的成果和停止条件。",
-    "预测之后仍需回答的问题",
-    "黑箱模型可以对可能的结果排序，特征归因可以解释哪些变量影响了排序。仅凭这些信息，还无法判断下一次测量是否值得、哪些原本正确的决策会受到影响，以及谁有权批准变更。",
-    "如何检验一项变更",
-    "在查看结果之前，先列明相互竞争的解释、可行的试验和风险上限。比较继续试验与停止的代价，记录哪些证据会改变判断，再由审核人决定接受、暂缓或拒绝变更。即使预测模型内部不透明，决策规则仍然可以接受审查。",
-    "本研究的发现",
-    "下一步值得验证的应用",
-    "HCLM 论文",
-    "可解释模型与黑箱模型",
-    "研究计划",
-    "在针织生产记录上，同样的 403 次预测错误会得出相反的审核结论。差异来自纱线档案访问规则改变后，原有流程如何执行。该实验检验固定记录上的审核规则，尚不能确定疵点的物理成因。",
-    "在纺织品回收中，纤维鉴别可能消耗稀缺的样品。对于混纺纱，可在再次取样前比较成分分析与织物结构检查的信息价值。在染整中，可检验染浴条件和纤维成分哪一项更能解释色差，并在独立批次上复验。"
+  "nl": [
+    "Wetenschappelijke kennis ontdekken met HCLM",
+    "Ik wil wetenschappers helpen bepalen welke waarneming een werkhypothese kan weerleggen en wanneer er genoeg bewijs is om de werkwijze aan te passen. Met Human-Centered Learning Mechanics (HCLM) leggen mensen vast wat ze als vooruitgang beschouwen, wat ze willen beschermen en wanneer ze stoppen.",
+    "Welke vragen blijven open na een voorspelling?",
+    "Een blackboxmodel kan uitkomsten rangschikken naar waarschijnlijkheid. De bijdrage van elk kenmerk kan die rangschikking helpen verklaren. Daarmee weten we nog niet of een extra meting de kosten waard is, welke eerdere beslissingen door de wijziging zouden veranderen of wie de wijziging mag goedkeuren.",
+    "Hoe ik een wijzigingsvoorstel toets",
+    "Leg vóór de analyse vast welke verklaringen met elkaar concurreren, welke tests uitvoerbaar zijn en welk risico aanvaardbaar is. Vergelijk doorgaan met de volgende test met nu stoppen. Noteer welk bewijs de beslissing zou doen kantelen. Laat een beoordelaar vervolgens de wijziging goedkeuren, uitstellen of afwijzen. Ook als het voorspelmodel moeilijk te doorgronden is, kan de beslisregel controleerbaar zijn.",
+    "Wat dit lab laat zien",
+    "Waar ik de aanpak verder wil toetsen",
+    "Artikel over HCLM",
+    "Interpreteerbare modellen en black boxes",
+    "Onderzoeksprogramma",
+    "Bij de analyse van breigegevens leiden dezelfde 403 voorspellingsfouten tot tegengestelde auditbesluiten. Het verschil zit in de manier waarop de bestaande procedure wordt toegepast na een wijziging in de toegang tot de garengegevens. In dit lab toetsen we de beoordelingsregel op een vaste verzameling gegevens. De analyse toont geen fysieke oorzaak van gebreken aan.",
+    "Bij textielrecycling kan vezelidentificatie schaars monstermateriaal verbruiken. Bij gemengde garens kunnen we eerst nagaan of een analyse van de samenstelling meer oplevert dan een structuurcontrole, voordat we een nieuw proefstuk uitsnijden. In een ververij kunnen we toetsen of de verfbadcondities of de vezelsamenstelling een kleurafwijking beter verklaren. Daarna herhalen we de test op onafhankelijke partijen."
+  ],
+  "vi": [
+    "Khám phá tri thức khoa học với HCLM",
+    "Tôi nghiên cứu cách chọn quan sát có khả năng bác bỏ một giả thuyết và xác định khi nào bằng chứng đủ mạnh để thay đổi quy trình. Với Human-Centered Learning Mechanics (HCLM), con người đặt mục tiêu cải thiện, xác định những gì cần bảo vệ và quyết định khi nào nên dừng.",
+    "Những câu hỏi còn lại sau dự báo",
+    "Mô hình hộp đen có thể xếp hạng các kết quả có khả năng xảy ra. Phân tích đóng góp của từng biến có thể giải thích thứ hạng đó. Chỉ dựa vào hai thông tin này, ta chưa biết phép đo tiếp theo có đáng chi phí hay không, những quyết định đúng nào sẽ bị mất và ai có quyền phê duyệt thay đổi.",
+    "Cách tôi kiểm tra một đề xuất",
+    "Trước khi xem kết quả, hãy nêu các giả thuyết cạnh tranh, phép thử khả thi và giới hạn rủi ro. So sánh việc thử tiếp với dừng lại. Ghi rõ bằng chứng nào sẽ đảo ngược quyết định, rồi để người phụ trách chấp thuận, hoãn hoặc từ chối. Ngay cả khi mô hình dự báo khó diễn giải, ta vẫn có thể kiểm tra quy tắc ra quyết định.",
+    "Kết quả của nghiên cứu này",
+    "Hướng kiểm chứng tiếp theo",
+    "Bài nghiên cứu HCLM",
+    "Mô hình diễn giải được và hộp đen",
+    "Chương trình nghiên cứu",
+    "Trên hồ sơ dệt kim, cùng 403 lỗi dự đoán lại dẫn đến hai kết luận kiểm toán trái ngược. Sự khác biệt đến từ cách thực hiện quy trình cũ sau khi quyền truy cập hồ sơ sợi thay đổi. Thử nghiệm kiểm tra quy tắc xét duyệt trên một tập hồ sơ cố định. Dữ liệu này chưa xác định nguyên nhân vật lý của khuyết tật.",
+    "Trong tái chế dệt may, việc nhận diện xơ có thể tiêu hao mẫu quý. Với sợi pha, có thể so sánh giá trị của phép đo thành phần với kiểm tra cấu trúc vải trước khi cắt thêm mẫu. Trong nhuộm, có thể thử xem điều kiện bể nhuộm hay thành phần xơ giải thích sai lệch màu tốt hơn, rồi lặp lại trên các lô độc lập."
   ]
 };
   const urls = ["https://arxiv.org/abs/2605.22940", "https://arxiv.org/abs/1811.10154", "https://sites.google.com/view/kim-phuc-tran"];

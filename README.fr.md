@@ -1,6 +1,6 @@
 # TEX-KNOW — Testable Experiments & Knowledge
 
-[English](README.md) · [Tiếng Việt](README.vi.md) · **Français** · [简体中文](README.zh.md)
+[English](README.md) · **Français** · [Nederlands](README.nl.md) · [Tiếng Việt](README.vi.md)
 
 [Laboratoire de tricotage](https://kimphuctran.github.io/TEX-KNOW/?lang=fr) · [Suivre une décision](https://kimphuctran.github.io/TEX-KNOW/team.html?lang=fr#policy) · [Évaluer les stratégies de juillet sur les données d’août](https://kimphuctran.github.io/TEX-KNOW/?lang=fr#transfer) · [Code et résultats](https://github.com/kimphuctran/TEX-KNOW)
 

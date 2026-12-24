@@ -12,8 +12,13 @@
   const labels = ['≤ '+lo, '('+lo+', '+hi+']', '> '+hi];
   const actors = ['A', 'B'];
   const name = i => i < 0 ? t('Stop') : escape(t(panels[i].label));
-  const pct = (x, places = 1) => (100*x).toFixed(places)+'%';
-  const signed = x => (x < 0 ? '−' : x > 0 ? '+' : '') + Math.abs(x).toFixed(6);
+  // Keep numerical rounding unchanged. Localise only displayed values, never CSS widths.
+  const decimal = (x, places) => {
+    const value = x.toFixed(places);
+    return window.TexI18n.language === 'en' ? value : value.replace('.', ',');
+  };
+  const pct = (x, places = 1) => decimal(100*x, places)+'%';
+  const signed = x => (x < 0 ? '−' : x > 0 ? '+' : '') + decimal(Math.abs(x), 6);
   const count = v => v.toLocaleString(window.TexI18n.language);
   const base = [window.TEX_TEAM, window.TEX_REPAIRED];
   const ordered = [graph?.scenarios?.ordered?.team, graph?.scenarios?.ordered?.repair];
@@ -112,14 +117,14 @@
       return '<div class="score '+(chosen ? 'selected' : '')+'"><span class="name">'+name(action)+
         (chosen ? '<span class="badge">'+t('Chosen')+'</span>' : '')+
         '</span><span class="track" aria-hidden="true"><i class="fill" style="width:'+
-        (100*value/max)+'%"></i></span><span class="amount">'+value.toFixed(6)+'</span></div>';
+        (100*value/max)+'%"></i></span><span class="amount">'+decimal(value, 6)+'</span></div>';
     }).join('');
     const excluded = el('excluded');
     excluded.hidden = policies !== ordered || path.length !== 1;
     if (!excluded.hidden) {
       const unconstrained = base[selected].nodes[0];
       excluded.innerHTML = panels.flatMap((p,j) => p.requires.length ?
-        [t('excluded',name(j),unconstrained.scores[j+1].toFixed(6))] : []).join(' ');
+        [t('excluded',name(j),decimal(unconstrained.scores[j+1], 6))] : []).join(' ');
     }
     const margin = el('margin');
     margin.className = 'note';
@@ -137,7 +142,7 @@
 
   function showPath() {
     const n = current(), used = n.s.filter(z => z >= 0).length;
-    el('budget').textContent = t('{0} of {1} left',(graph.cap-spent(n)).toFixed(2),graph.cap.toFixed(2));
+    el('budget').textContent = t('{0} of {1} left',decimal(graph.cap-spent(n), 2),decimal(graph.cap, 2));
     el('meter').innerHTML = panels.map((_,i) => '<i class="'+(i < used ? 'used' : '')+'"></i>').join('');
     el('back').disabled = el('reset').disabled = path.length === 1;
     el('trail').innerHTML = path.slice(0,-1).map(index => {
@@ -152,7 +157,7 @@
       n.proposals[1-first] < 0 ? t('Agent {0} nominates the panel. The other agent passes.',actors[first]) :
       t('Both agents nominate a panel. Agent {0} has priority.',actors[first]);
     const title = stopped ? t('Predict {0} g/m²',labels[n.label]) : t('Open {0}',name(n.action));
-    el('decision').innerHTML = '<div class="tag">'+(stopped ? t('Stop') : t('Panel {0} · cost {1}',used+1,panels[n.action].cost.toFixed(2)))+
+    el('decision').innerHTML = '<div class="tag">'+(stopped ? t('Stop') : t('Panel {0} · cost {1}',used+1,decimal(panels[n.action].cost, 2)))+
       '</div><h3>'+title+'</h3><p>'+reason+'</p>';
     el('outcomes').innerHTML = stopped ? '' : '<h3>'+t('Choose the panel’s prediction')+'</h3>'+
       labels.map((label,j) => '<button type="button" data-outcome="'+j+'">'+label+'<span>g/m²</span></button>').join('');
@@ -205,12 +210,12 @@
     showPath();
     const summary = active().summary;
     const row = (label,errors,spend,J,chosen) => '<tr class="'+(chosen ? 'current' : '')+
-      '"><th scope="row">'+label+'</th><td>'+count(errors)+'</td><td>'+spend.toFixed(4)+'</td><td>'+
-      J.toFixed(6)+'</td></tr>';
+      '"><th scope="row">'+label+'</th><td>'+count(errors)+'</td><td>'+decimal(spend, 4)+'</td><td>'+
+      decimal(J, 6)+'</td></tr>';
     el('cases').textContent = count(summary.n);
     el('results').innerHTML = row(t('Greedy'),summary.ref_errors,summary.ref_spend,summary.ref_J,false)+
       policies.map((data,i) => row(t(policyNames[i]),data.summary.errors,data.summary.spend,data.summary.J,selected===i)).join('');
-    el('delta').textContent = t('delta', t(policyNames[selected]), signed(summary.J-summary.ref_J), graph.price.toFixed(2));
+    el('delta').textContent = t('delta', t(policyNames[selected]), signed(summary.J-summary.ref_J), decimal(graph.price, 2));
     el('plans').innerHTML = active().audit.map((a,i) => '<label><input type="radio" name="plan" value="'+i+'"'+
       (i===plan ? ' checked' : '')+'><span>'+pct(a.frac,0)+'</span></label>').join('');
     showPlan();
@@ -242,7 +247,7 @@
     el('references-title').textContent = t('Why did the harm bound rise from {0} to {1}?', before.upper_harm, after.upper_harm);
     el('reference-intro').textContent = t('references', count(n), count(summary.greedy_change));
     const high = Math.ceil(Math.max(maximum,before.upper_harm,after.upper_harm)/50)*50;
-    const scale = v => pct(v/high,4);
+    const scale = v => (100*v/high).toFixed(4)+'%';
     el('reference-bars').innerHTML = [[before,t('Original greedy')],[after,t('Recomputed greedy')]].map(([r,title]) =>
       '<div class="reference-bar"><div class="spread"><span>'+title+'</span><b>'+
       t('{0} actual · {1} bound', count(r.harm), count(r.upper_harm))+'</b></div>'+
@@ -255,7 +260,7 @@
       count(fullChange), count(before.upper_harm-before.harm), count(after.upper_harm-after.harm), count(distance), maximum);
     el('reference-cross').textContent = t('cross', count(historical.upper_harm), count(summary.extra_candidate),
       signed(before.upper_gap), signed(historical.upper_gap));
-    el('reference-setup').textContent = t('setup', graph.cap.toFixed(2), maximum);
+    el('reference-setup').textContent = t('setup', decimal(graph.cap, 2), maximum);
     const rows = references.map(([code,label]) => {
       const single = pair('A1',code);
       const shared = simultaneous.find(r => r.reference===code);
@@ -300,7 +305,7 @@
     const capIndex = cap.selectedIndex, bandIndex = band.selectedIndex;
     cap.replaceChildren();
     band.replaceChildren();
-    caps.forEach((v,i)=>cap.add(new Option(v.toFixed(2)+' · '+(i+1)+' '+t(i?'panels':'panel'),i)));
+    caps.forEach((v,i)=>cap.add(new Option(decimal(v, 2)+' · '+(i+1)+' '+t(i?'panels':'panel'),i)));
     widths.forEach((v,i)=>band.add(new Option(v?'±'+Math.round(100*v)+' '+t(v===.01?'percentage point':'percentage points'):t('Exact'),i)));
     cap.selectedIndex = capIndex < 0 ? caps.length-1 : capIndex;
     band.selectedIndex = Math.max(0, bandIndex);
@@ -309,7 +314,7 @@
       laws.forEach(k=>{ el('floor-'+k).textContent = pct(floors[k][i],3); });
       el('frontier-readout').textContent = i===caps.length-1
         ? t('full',pct(pure.plan,3))
-        : t('reduced',panels[0].cost.toFixed(2));
+        : t('reduced',decimal(panels[0].cost, 2));
     };
     el('floor-joint').textContent = pct(floors.plan.at(-1),3);
     band.onchange = () => { el('floor-marginals').textContent = pct(robust[band.selectedIndex],3); };
@@ -328,9 +333,9 @@
     }
     el('version').textContent = graph.version;
     const descriptions = () => {
-      el('limits').textContent = t('limits',(alpha/2).toFixed(3),pct(1-alpha,0));
-      el('cost-rule').textContent = t('cost',graph.price.toFixed(2),panels[0].cost.toFixed(2),
-        (panels[0].cost*graph.price).toFixed(3));
+      el('limits').textContent = t('limits',decimal(alpha/2, 3),pct(1-alpha,0));
+      el('cost-rule').textContent = t('cost',decimal(graph.price, 2),decimal(panels[0].cost, 2),
+        decimal(panels[0].cost*graph.price, 3));
     };
     descriptions();
     const params = new URLSearchParams(location.search);

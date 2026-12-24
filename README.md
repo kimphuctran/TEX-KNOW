@@ -1,6 +1,6 @@
 # TEX-KNOW — Testable Experiments & Knowledge
 
-**English** · [Tiếng Việt](README.vi.md) · [Français](README.fr.md) · [简体中文](README.zh.md)
+**English** · [Français](README.fr.md) · [Nederlands](README.nl.md) · [Tiếng Việt](README.vi.md)
 
 [Knitting lab](https://kimphuctran.github.io/TEX-KNOW/) · [Trace a decision](https://kimphuctran.github.io/TEX-KNOW/team.html#policy) · [Compare July policies on August records](https://kimphuctran.github.io/TEX-KNOW/#transfer) · [Source and results](https://github.com/kimphuctran/TEX-KNOW)
 

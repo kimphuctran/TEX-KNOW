@@ -182,9 +182,8 @@ footer a+a{margin-left:16px}
 .controls select,#metric{max-width:100%}
 #by-ref dd,#ranking strong{white-space:nowrap}
 #by-ref div{align-items:baseline}
-:lang(zh) .hero h1,:lang(zh) .lab h2,:lang(zh) .more h2,:lang(zh) .modules strong{line-height:1.23;letter-spacing:0}
 :lang(vi) .hero h1{font-size:clamp(35px,4vw,51px);line-height:1.12}
-:lang(fr) .hero h1{line-height:1.1}
+:lang(fr) .hero h1,:lang(nl) .hero h1{line-height:1.1}
 @media(min-width:796px) and (max-width:1010px){
   .navlinks{gap:18px}
   .navlinks a:nth-child(2){display:none}
