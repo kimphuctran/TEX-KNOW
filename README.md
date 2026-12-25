@@ -2,6 +2,11 @@
 
 **English** · [Français](README.fr.md) · [Nederlands](README.nl.md) · [Tiếng Việt](README.vi.md)
 
+**Sampling disagreements to audit changes in textile specification recovery**  
+Kim Duc Tran and [Kim Phuc Tran](https://orcid.org/0000-0002-6005-1497) (corresponding author)
+
+Manuscript © 2026 Kim Duc Tran & Kim Phuc Tran · [Citation](CITATION.cff) · [Research materials `e865a63`](https://github.com/kimphuctran/TEX-KNOW/tree/e865a6336c6fdd3ba6022fd51e1f57bad38ad3b0)
+
 [Knitting lab](https://kimphuctran.github.io/TEX-KNOW/) · [Trace a decision](https://kimphuctran.github.io/TEX-KNOW/team.html#policy) · [Compare July policies on August records](https://kimphuctran.github.io/TEX-KNOW/#transfer) · [Source and results](https://github.com/kimphuctran/TEX-KNOW)
 
 Which records should a production team consult to recover an archived fabric weight category? In TEX-KNOW, the GSM label is masked for prediction. The ontology specifies the available fields, the role responsible for each panel and the conditions for disclosure.

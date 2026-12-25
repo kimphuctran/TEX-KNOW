@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying manuscript when you use these research materials."
+type: software
+title: "TEX-KNOW: Testable Experiments & Knowledge"
+authors:
+  - family-names: Tran
+    given-names: Kim Duc
+  - family-names: Tran
+    given-names: Kim Phuc
+    orcid: "https://orcid.org/0000-0002-6005-1497"
+repository-code: "https://github.com/kimphuctran/TEX-KNOW"
+preferred-citation:
+  type: unpublished
+  title: "Sampling disagreements to audit changes in textile specification recovery"
+  authors:
+    - family-names: Tran
+      given-names: Kim Duc
+    - family-names: Tran
+      given-names: Kim Phuc
+      orcid: "https://orcid.org/0000-0002-6005-1497"
+  year: 2026
+  status: submitted
+  copyright: "© 2026 Kim Duc Tran & Kim Phuc Tran"
+  notes: "Submitted manuscript. Replication materials: https://github.com/kimphuctran/TEX-KNOW/tree/e865a6336c6fdd3ba6022fd51e1f57bad38ad3b0"

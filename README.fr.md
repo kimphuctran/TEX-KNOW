@@ -2,6 +2,11 @@
 
 [English](README.md) · **Français** · [Nederlands](README.nl.md) · [Tiếng Việt](README.vi.md)
 
+**Sampling disagreements to audit changes in textile specification recovery**  
+Kim Duc Tran et [Kim Phuc Tran](https://orcid.org/0000-0002-6005-1497) (auteur correspondant)
+
+Manuscrit © 2026 Kim Duc Tran & Kim Phuc Tran · [Référence](CITATION.cff) · [Ressources de recherche `e865a63`](https://github.com/kimphuctran/TEX-KNOW/tree/e865a6336c6fdd3ba6022fd51e1f57bad38ad3b0)
+
 [Laboratoire de tricotage](https://kimphuctran.github.io/TEX-KNOW/?lang=fr) · [Suivre une décision](https://kimphuctran.github.io/TEX-KNOW/team.html?lang=fr#policy) · [Évaluer les stratégies de juillet sur les données d’août](https://kimphuctran.github.io/TEX-KNOW/?lang=fr#transfer) · [Code et résultats](https://github.com/kimphuctran/TEX-KNOW)
 
 Quels dossiers consulter pour retrouver la classe de grammage inscrite dans une archive de tricotage ? TEX-KNOW masque le grammage (GSM) pour la prédiction. L’ontologie précise les champs, les responsabilités et les conditions d’accès.

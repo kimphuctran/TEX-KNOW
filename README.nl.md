@@ -2,6 +2,11 @@
 
 [English](README.md) · [Français](README.fr.md) · **Nederlands** · [Tiếng Việt](README.vi.md)
 
+**Sampling disagreements to audit changes in textile specification recovery**  
+Kim Duc Tran en [Kim Phuc Tran](https://orcid.org/0000-0002-6005-1497) (corresponderend auteur)
+
+Manuscript © 2026 Kim Duc Tran & Kim Phuc Tran · [Bronvermelding](CITATION.cff) · [Onderzoeksmateriaal `e865a63`](https://github.com/kimphuctran/TEX-KNOW/tree/e865a6336c6fdd3ba6022fd51e1f57bad38ad3b0)
+
 [Breilab](https://kimphuctran.github.io/TEX-KNOW/?lang=nl) · [Volg een beslissing](https://kimphuctran.github.io/TEX-KNOW/team.html?lang=nl#policy) · [Vergelijk de strategieën van juli op de gegevens van augustus](https://kimphuctran.github.io/TEX-KNOW/?lang=nl#transfer) · [Broncode en resultaten](https://github.com/kimphuctran/TEX-KNOW)
 
 Welke gegevens heeft een productieteam nodig om de geregistreerde gewichtsklasse van breiwerk te reconstrueren? TEX-KNOW schermt de oppervlaktemassa (GSM) af tijdens de voorspelling. De ontologie legt vast welke velden beschikbaar zijn, wie ze beheert en onder welke voorwaarden ze toegankelijk zijn.

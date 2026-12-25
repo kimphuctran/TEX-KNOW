@@ -2,6 +2,11 @@
 
 [English](README.md) · [Français](README.fr.md) · [Nederlands](README.nl.md) · **Tiếng Việt**
 
+**Sampling disagreements to audit changes in textile specification recovery**  
+Kim Duc Tran và [Kim Phuc Tran](https://orcid.org/0000-0002-6005-1497) (tác giả liên hệ)
+
+Bản thảo © 2026 Kim Duc Tran & Kim Phuc Tran · [Trích dẫn](CITATION.cff) · [Tài liệu nghiên cứu `e865a63`](https://github.com/kimphuctran/TEX-KNOW/tree/e865a6336c6fdd3ba6022fd51e1f57bad38ad3b0)
+
 [Phòng nghiên cứu dệt kim](https://kimphuctran.github.io/TEX-KNOW/?lang=vi) · [Theo dõi một quyết định](https://kimphuctran.github.io/TEX-KNOW/team.html?lang=vi#policy) · [Đánh giá chính sách tháng 7 trên hồ sơ tháng 8](https://kimphuctran.github.io/TEX-KNOW/?lang=vi#transfer) · [Mã nguồn và kết quả](https://github.com/kimphuctran/TEX-KNOW)
 
 Nhóm sản xuất nên tra cứu hồ sơ nào để khôi phục nhóm định lượng vải dệt kim đã lưu? TEX-KNOW che giá trị GSM khi dự đoán. Bản thể học mô tả trường dữ liệu, người phụ trách từng nhóm và điều kiện truy cập.
