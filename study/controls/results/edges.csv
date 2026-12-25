@@ -1,0 +1,9 @@
+panel,level,argmax_ties,coordinates_on_internal_edge,changed_bins_at_float32
+C,16,0,0,0
+C,8,0,0,0
+C,4,0,0,0
+C,2,0,0,0
+Y,16,0,0,0
+Y,8,0,0,0
+Y,4,0,0,0
+Y,2,0,0,0

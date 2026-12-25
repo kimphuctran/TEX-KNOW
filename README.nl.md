@@ -15,7 +15,21 @@ Als het team eerst de breistructuur moet raadplegen voordat het de garengegevens
 
 ## Wat verandert er bij beperkte toegang?
 
-Bij gelijke kosten van 0,50 krediet maken [de classificator met ruwe gegevens en die met twee berichten](study/results/access_pair.csv) over breistructuur en garen respectievelijk **376 en 494** fouten in augustus. De adaptieve aanpak maakt er 403. In de hoofdvergelijking volgen de enkele actor, de gecoördineerde update en dynamische programmering dezelfde paden. Een [wisseling van beheerder](study/results/access_cost.csv) vindt plaats tussen opeenvolgende aanvragen. De [toeslag per wissel](study/results/access_switch.csv) is hypothetisch.
+In de [oorspronkelijke vergelijking](https://github.com/kimphuctran/TEX-KNOW/tree/f7ff012c18c04f6ebce3d1621970e2a08299906a) raadplegen beide methoden eerst de breistructuur en daarna de garengegevens voor 0,50 krediet per dossier. De classificator die in juni op de ruwe velden is getraind, maakt in augustus 376 fouten. De combinatie van de twee voorspelde klassen op basis van de frequenties van juli geeft 494 fouten. Zowel de invoer als de leermethode veranderde. De [simulatiecode](study/access_cost.py) levert de [gepaarde uitkomsten](study/results/access_pair.csv).
+
+In de [gecontroleerde vergelijking](study/controls/results/fitted.csv) gebruiken alle Extra Trees-decoders (ET) dezelfde labels uit juli en dezelfde instellingen. X bevat de gecodeerde bronvelden. P bevat de klassenscores en de voorspelde klasse van elk model uit juni. X+P combineert beide. Van Q16 tot Q2 worden de scores in steeds bredere intervallen ingedeeld, met behoud van de voorspelde klassen. D bevat alleen die klassen.
+
+| Invoer | X | X+P | P | Q16 | Q8 | Q4 | Q2 | D |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Fouten in augustus | 366 | 273 | 269 | 333 | 471 | 419 | 474 | 494 |
+
+P maakt over alle 4.300 dossiers van augustus minder fouten dan de oorspronkelijke classificator, maar meer op de 1.168 dossiers met nieuwe partijcodes (146 tegenover 125). Met D gaan zelfs bij de [achteraf best mogelijke deterministische regel](study/controls/results/floors.csv) minstens 160 eerder juiste antwoorden verloren. De grens ligt op 86.
+
+In de CSV-bestanden staat H voor D. Met dezelfde decoder uit juli levert het toevoegen van de juniscores aan X al 93 van de 97 vermeden fouten op. Bij nieuwe lotcodes geeft P nog steeds minder fouten dan X uit juli (146 tegenover 183). De omkering geldt voor de oorspronkelijke classificator uit juni. Deze verkennende analyse gebruikt opnieuw de gegevens van augustus. Voor onafhankelijke bevestiging is een latere steekproef nodig.
+
+De [vergelijking van adaptieve strategieën](study/controls/results/adaptive_control.csv) gebruikt de voorspelde klassen. Bij twee aanvragen per dossier maakt het vaste paar 494 fouten en de adaptieve keuze 531. Als de volledige beslisboom na maximaal drie aanvragen stopt, zijn er 377 fouten. Bij maximaal vier aanvragen zijn het er 403.
+
+In de hoofdvergelijking volgen de enkele actor, de gecoördineerde update en dynamische programmering dezelfde paden. Een [wisseling van beheerder](study/results/access_cost.csv) vindt plaats tussen opeenvolgende aanvragen. De [toeslag per wissel](study/results/access_switch.csv) is hypothetisch.
 
 Voor dezelfde kandidaat leiden behoud van de oude voorspellingen en herberekening van de referentie tot tegengestelde oordelen bij volledige labels in elk van de vier weken en in zes van de acht [groepen per week en partijcode](study/results/reference_strata.csv). De 1.168 rijen met nieuwe codes verklaren 89 van de 169 extra verloren correcte voorspellingen.
 
@@ -152,6 +166,7 @@ De standaardopdracht voor Python controleert de opgeslagen beslisbomen, de ontol
 | `python reproduce.py --transfer` | Herhaalt de optimalisatie voor de overdraagbaarheidsexperimenten op basis van [geaggregeerde aantallen per combinatie](study/results/frontier_inputs.json), past 130 regels toe op vier tabellen en maakt de grafiek en de gegevens voor de browser opnieuw aan. |
 | `python reproduce.py --workbook /path/to/production.xlsx` | Controleert de oorspronkelijke werkmap, maakt het lokale gegevensbestand aan, traint de classificatiemodellen en strategieën opnieuw, herhaalt de optimalisatie en audits en genereert alle figuren en browsergegevens opnieuw. |
 | `python reproduce.py --refit` | Herhaalt de volledige berekening met het lokale gegevensbestand dat met de voorgaande opdracht is gemaakt. |
+| `python reproduce.py --controls` | De vergelijkingen onder gelijke voorwaarden opnieuw berekenen en controleren met het eerder aangemaakte lokale gegevensbestand. |
 | `python build-transfer.py` | Werkt alleen de zes getoonde strategieën bij op basis van het CSV-bestand met de evaluatieresultaten. |
 
 Download voor een volledige herberekening de **oorspronkelijke Excel-werkmap met 21 kolommen** van [Mendeley Data](https://doi.org/10.17632/vs2vjzkw5h.1). Het verwerkte CSV-bestand heeft een andere structuur. Het [conversiescript](study/knit_source.py) controleert de SHA-256-controlesom, normaliseert de tekst en markeert nieuwe partijen voordat de volledige partijcodes worden verwijderd. Het afgeleide gegevensbestand en de beslispaden per waarneming blijven lokaal. De openbare versie bevat geaggregeerde resultaten, beslisregels en synthetische paden door de geschatte strategieën.

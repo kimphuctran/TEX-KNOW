@@ -88,9 +88,17 @@
         </div>
         <div class="pair-note" aria-live="polite">
           <p><strong id="pair-delta"></strong><span id="pair-finding"></span></p>
-          <p data-label-text="pairCaution">The raw fields yield the fewest errors. The classifiers and how their outputs are combined also differ.</p>
+          <p data-label-text="pairCaution">In this original comparison, both the inputs and the fitting procedure change. The three counts alone cannot isolate the effect of compression.</p>
         </div>
       </div>
+      <section class="matched-control" aria-labelledby="control-title">
+        <h3 id="control-title" data-label-text="controlTitle">Same two lookups, different messages</h3>
+        <p data-label-text="controlDeck">Each Extra Trees classifier uses the same July labels and settings. Both lookups together cost 0.50 credit per record. X uses the source fields, P the June models’ scores and predicted classes, and X+P both. Q16 to Q2 group the scores into progressively wider bins and retain the classes. D keeps just the classes.</p>
+        <p class="axis" id="control-axis"></p>
+        <dl id="control-values" aria-labelledby="control-axis" aria-live="polite"></dl>
+        <p data-label-text="controlNote">This exploratory analysis reuses the August records. With P, the error count falls from 376 to 269 overall but rises from 125 to 146 on new lots, relative to the original raw classifier.</p>
+        <a href="study/controls/results/fitted.csv" data-label-text="controlCSV">All fitted results (CSV)</a>
+      </section>
       <p class="small" data-label-text="pairOutcome">Separate check on all August records. Of 81 records with a positive rejection entry, 13 were among the 1,074 disagreements with the recomputed greedy rule (G₁). Rejection status was unknown for 1,797 records. These results do not establish defect detection.</p>
     </section>
     <section class="wrap lab" id="transfer" aria-labelledby="transfer-title">

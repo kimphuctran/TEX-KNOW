@@ -1,7 +1,7 @@
 """Role switches and a matched construction/yarn control for the knitting study.
 
 Run python access_cost.py from study/. Uses the preprocessed extract. All choices
-are frozen before scoring. A change of panel owner between adjacent physical
+are fixed for this retrospective replay of previously inspected outcomes. A change of panel owner between adjacent physical
 requests counts once. No time, actual communication or measured labour costs
 are inferred. Any switch surcharge is in loss units outside the credit cap.
 """
@@ -21,6 +21,9 @@ from ontology import catalog
 from policy_replay import singleton_outputs
 from release_audit import audit
 from team import Team, SEED
+from threadpoolctl import threadpool_limits
+from controls import adaptive_control, channels
+from controls.summary import summary
 
 OUT = Path('results')
 
@@ -216,6 +219,16 @@ def run():
                                extra_switches=delta, split_price_cutoff_exact=str(-base / delta),
                                split_price_cutoff=float(-base / delta),
                                census_price_cutoff=float(-true / delta)))
+    # Keep the original three comparisons per cohort at the top. Each new
+    # contrast comes from the same paired source as the detailed controls.
+    study = Path(__file__).resolve().parent
+    controls = study/'controls'/'results'
+    with threadpool_limits(limits=1):
+        channels.run(study,controls)
+        adaptive_control.run(study,controls)
+    costs,pairs=summary(controls)
+    totals.extend(costs)
+    contrasts.extend(pairs)
     for name, rows in [('access_cost', totals), ('access_pair', contrasts),
                        ('access_switch', limits)]:
         df = pd.DataFrame(rows)

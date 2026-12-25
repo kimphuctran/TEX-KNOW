@@ -15,7 +15,21 @@ Khi áp dụng yêu cầu xem cấu trúc vải trước khi xem thông tin về
 
 ## Điều gì thay đổi khi hạn chế quyền truy cập?
 
-Với cùng chi phí 0,50 tín dụng, [mô hình đọc dữ liệu thô và mô hình nhận hai thông điệp](study/results/access_pair.csv) từ hồ sơ cấu trúc và sợi lần lượt mắc **376 và 494 lỗi** trong tháng 8. Quy tắc thích ứng mắc 403 lỗi. Trong đối chứng chính, tác nhân đơn, nhóm đã hiệu chỉnh và quy hoạch động có cùng chuỗi truy vấn. [Một lần chuyển trách nhiệm](study/results/access_cost.csv) được tính khi hai truy vấn liên tiếp thuộc hai người phụ trách khác nhau. [Phụ phí](study/results/access_switch.csv) là giả định để phân tích độ nhạy.
+Trong [phép so sánh ban đầu](https://github.com/kimphuctran/TEX-KNOW/tree/f7ff012c18c04f6ebce3d1621970e2a08299906a), cả hai phương pháp đều tra cứu cấu trúc vải rồi đến thông tin sợi, với chi phí 0,50 tín dụng mỗi hồ sơ. Mô hình huấn luyện tháng 6 trên dữ liệu thô mắc 376 lỗi trong tháng 8. Quy tắc kết hợp hai nhãn dự đoán theo tần suất tháng 7 mắc 494 lỗi. Cả đầu vào và cách huấn luyện đều thay đổi. [Mã mô phỏng](study/access_cost.py) cho phép đối chiếu [kết quả so sánh theo cặp](study/results/access_pair.csv).
+
+Trong [thí nghiệm đối chứng](study/controls/results/fitted.csv), các bộ giải mã Extra Trees (ET) dùng cùng nhãn tháng 7 và cùng cấu hình. X gồm các trường dữ liệu gốc đã mã hóa. P giữ điểm số từng lớp và nhãn dự đoán của mỗi mô hình tháng 6. X+P kết hợp cả hai. Từ Q16 đến Q2, số khoảng chia điểm giảm dần, còn nhãn dự đoán được giữ nguyên. D chỉ giữ các nhãn này.
+
+| Đầu vào | X | X+P | P | Q16 | Q8 | Q4 | Q2 | D |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Số lỗi tháng 8 | 366 | 273 | 269 | 333 | 471 | 419 | 474 | 494 |
+
+Trên cả 4.300 hồ sơ tháng 8, P mắc ít lỗi hơn mô hình gốc. Riêng 1.168 hồ sơ có mã lô mới, P mắc 146 lỗi, cao hơn 125 lỗi của mô hình gốc. Với D, ngay cả [quy tắc tất định tốt nhất khi đã biết toàn bộ nhãn](study/controls/results/floors.csv) cũng làm mất ít nhất 160 dự đoán đúng trước đó, vượt ngưỡng 86.
+
+Trong tệp CSV, H tương ứng với D. Khi giữ cùng bộ phân loại tháng 7, việc bổ sung điểm số tháng 6 vào X đã giảm được 93 trong số 97 lỗi chênh lệch. Trên nhóm mã lô mới, P vẫn ít lỗi hơn X của tháng 7 (146 so với 183). Thứ hạng chỉ đảo khi so với mô hình gốc tháng 6. Phân tích khám phá này dùng lại dữ liệu tháng 8. Cần một mẫu thu thập sau đó để xác nhận độc lập.
+
+[Thí nghiệm chọn truy vấn thích ứng](study/controls/results/adaptive_control.csv) sử dụng các nhãn dự đoán. Với hai truy vấn mỗi hồ sơ, cặp cố định mắc 494 lỗi, còn cách chọn thích ứng mắc 531 lỗi. Khi giới hạn cây quyết định ở tối đa ba truy vấn, số lỗi là 377. Khi cho phép tối đa bốn truy vấn, số lỗi là 403.
+
+Trong đối chứng chính, tác nhân đơn, nhóm đã hiệu chỉnh và quy hoạch động có cùng chuỗi truy vấn. [Một lần chuyển trách nhiệm](study/results/access_cost.csv) được tính khi hai truy vấn liên tiếp thuộc hai người phụ trách khác nhau. [Phụ phí](study/results/access_switch.csv) là giả định để phân tích độ nhạy.
 
 Khi giữ nguyên dự đoán của ứng viên, việc giữ lại dự đoán cũ hay tính lại đối chứng dẫn đến kết luận trái ngược ở cả bốn tuần với đầy đủ nhãn và ở sáu trong tám [nhóm theo tuần và mã lô](study/results/reference_strata.csv). Trong 169 dự đoán đúng bị mất thêm, 89 thuộc nhóm 1.168 dòng có mã lô mới.
 
@@ -152,6 +166,7 @@ Lệnh Python mặc định kiểm tra cây chính sách đã lưu, bản thể 
 | `python reproduce.py --transfer` | Giải lại bài toán chuyển giao từ [bảng đếm các bộ dự đoán](study/results/frontier_inputs.json), chạy 130 quy tắc trên bốn bảng, vẽ lại hình và tạo lại dữ liệu giao diện. |
 | `python reproduce.py --workbook /path/to/production.xlsx` | Kiểm tra tệp Excel gốc, tạo bản trích xuất cục bộ, huấn luyện lại bộ phân loại và chính sách, chạy tối ưu hóa và kiểm toán, tạo lại toàn bộ hình và dữ liệu giao diện. |
 | `python reproduce.py --refit` | Tính lại toàn bộ từ bản trích xuất cục bộ đã tạo bằng tùy chọn `--workbook`. |
+| `python reproduce.py --controls` | Tính lại và kiểm tra các đối chứng cùng điều kiện từ bản trích xuất cục bộ đã chuẩn bị. |
 | `python build-transfer.py` | Cập nhật riêng sáu chính sách hiển thị từ tệp CSV chứa kết quả chạy lại. |
 
 Để huấn luyện lại toàn bộ, tải **tệp Excel gốc gồm 21 cột** từ [Mendeley Data](https://doi.org/10.17632/vs2vjzkw5h.1). Tệp CSV đã xử lý có cấu trúc khác. [Công cụ chuyển đổi](study/knit_source.py) kiểm tra mã băm SHA-256, chuẩn hóa văn bản và đánh dấu lô mới trước khi loại bỏ chuỗi mã lô đầy đủ. Bản trích xuất và nhật ký từng hồ sơ được giữ cục bộ. Kho công khai chứa kết quả tổng hợp, quy tắc quyết định và các đường đi mô phỏng qua chính sách đã học.

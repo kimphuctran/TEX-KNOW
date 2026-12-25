@@ -3,6 +3,7 @@ from csv import DictReader
 from fractions import Fraction as F
 from pathlib import Path
 from math import isclose
+from controls.summary import summary
 
 ROOT = Path(__file__).resolve().parent / 'results'
 
@@ -55,7 +56,19 @@ def check():
         for access in ('base','ordered'):
             for k in ('errors','requests','switches'):
                 assert len({cost[cohort,access,m][k] for m in ('coordinated','single','dp')})==1
-    for r in read('access_pair'):
+    extra_cost, extra_pairs = summary()
+    pairs=read('access_pair')
+    assert len(cost)==28+len(extra_cost) and len(pairs)==6+len(extra_pairs)
+    assert len({(r['cohort'],r['candidate'],r['reference']) for r in pairs})==len(pairs)
+    for expected in extra_cost:
+        actual=cost[expected['cohort'],'ordered',expected['method']]
+        for name,value in expected.items():
+            if name in ('spend','loss'):close(actual[name],value)
+            else:assert actual[name]==str(value)
+    for actual,expected in zip(pairs[6:],extra_pairs):
+        assert actual=={k:str(v) for k,v in expected.items()}
+    for r in pairs:
+        assert 0<=int(r['harm'])+int(r['benefit'])<=int(r['disagreements'])<=int(r['n'])
         a,b=[cost[r['cohort'],'ordered',r[k]] for k in ('candidate','reference')]
         assert int(a['errors'])-int(b['errors']) == int(r['harm'])-int(r['benefit'])
         for k in ('requests','switches'):

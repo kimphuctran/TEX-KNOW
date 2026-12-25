@@ -228,6 +228,15 @@ footer a+a{margin-left:16px}
 #matched .pair-note p+p{font-size:14px;color:var(--text);margin-top:9px}
 #matched .axis{margin:18px 0 0}
 #matched .small{max-width:980px}
+.matched-control{margin-top:24px;padding-block:22px;border-block:1px solid var(--line);font-size:15px}
+.matched-control h3{margin-bottom:10px;font-size:clamp(23px,3vw,30px);letter-spacing:-.02em;line-height:1.2}
+.matched-control p{max-width:980px;color:var(--text)}
+.matched-control a{display:inline-block;margin-top:8px;font-size:14px}
+#control-values{margin:10px 0 15px;display:grid;grid-template-columns:repeat(8,1fr);gap:4px;text-align:center}
+#control-values div{padding:9px 3px;background:var(--tint);border-radius:5px}
+#control-values dt{font-size:13px;font-weight:600;color:var(--teal)}
+#control-values dd{font-size:20px;font-weight:560}
+@media(max-width:680px){#control-values{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:795px){
   #matched .pair-layout{grid-template-columns:minmax(0,1fr)}
   #matched .pair-note{padding:16px 18px}

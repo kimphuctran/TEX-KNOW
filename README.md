@@ -15,7 +15,21 @@ In the August replay, requiring a construction lookup before yarn leaves the imp
 
 ## What changes when access is restricted?
 
-Both rules buy construction and yarn for 0.50 credit. The [matched comparison](study/results/access_pair.csv) gives **376 August errors using raw fields and 494 using two categorical messages**. An adaptive message policy makes 403. The single actor, coordinated update and dynamic programme follow the same paths in the main comparison. A [switch between owners](study/results/access_cost.csv) measures a change of role along a simulated path. Its [price sensitivity](study/results/access_switch.csv) assumes a surcharge, with no measured labour cost.
+The [original comparison](https://github.com/kimphuctran/TEX-KNOW/tree/f7ff012c18c04f6ebce3d1621970e2a08299906a) used the same two lookups, construction then yarn, for 0.50 credit per record. The raw classifier trained in June made 376 August errors. Combining the two predicted classes using July frequencies gave 494. Both the inputs and the fitting procedure changed. The [replay code](study/access_cost.py) records the [paired outcomes](study/results/access_pair.csv).
+
+For a [controlled comparison](study/controls/results/fitted.csv), each Extra Trees (ET) decoder uses the same July labels and settings. X contains the encoded source fields. P contains each June model’s class scores and winning class. X+P combines both. Q16 to Q2 retain the winners and bin the scores at progressively coarser levels. D keeps only the winners.
+
+| Input | X | X+P | P | Q16 | Q8 | Q4 | Q2 | D |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| August errors | 366 | 273 | 269 | 333 | 471 | 419 | 474 | 494 |
+
+P made fewer errors than the historical classifier across all 4,300 August records, but more on the 1,168 records with new lot codes (146 versus 125). With D, even the [best deterministic assignment in hindsight](study/controls/results/floors.csv) loses at least 160 previously correct answers, above the limit of 86.
+
+The CSV files use `H` for D. With the same July decoder, adding the June scores to X accounts for 93 of the 97 fewer errors. On new codes, P still improves on July X (146 versus 183). The reversal concerns the original June classifier. These comparisons reuse August for exploration. Independent confirmation requires a later sample.
+
+The [adaptive comparison](study/controls/results/adaptive_control.csv) uses class messages. At two lookups per record, the fixed pair made 494 errors and adaptive selection made 531. Stopping the full tree after at most three lookups gave 377 errors. Allowing up to four gave 403.
+
+The single actor, coordinated update and dynamic programme follow the same paths in the main comparison. A [switch between owners](study/results/access_cost.csv) measures a change of role along a simulated path. Its [price sensitivity](study/results/access_switch.csv) assumes a surcharge, with no measured labour cost.
 
 Holding the candidate fixed, the [weekly and lot-code analysis](study/results/reference_strata.csv) shows opposite full-label verdicts for replay and recomputation in each of four weeks, and in six of eight week-by-code groups. Of 169 additional losses of previously correct predictions, 89 occur among 1,168 new-code records.
 
@@ -152,6 +166,7 @@ The default Python command checks the stored policy trees, the ontology, the bud
 | `python reproduce.py --transfer` | Re-solve the transfer experiments from [aggregate tuple counts](study/results/frontier_inputs.json), replay 130 rules on four tables, redraw the transfer figure and regenerate the browser payload. |
 | `python reproduce.py --workbook /path/to/production.xlsx` | Verify the raw workbook, build the local extract, refit classifiers and policies, rerun the optimisation and audits, and regenerate all figures and browser data. |
 | `python reproduce.py --refit` | Repeat the full computation using the local extract created by the workbook command. |
+| `python reproduce.py --controls` | Rebuild the matched comparisons and their checks from the prepared local extract. |
 | `python build-transfer.py` | Refresh just the six displayed policies from the replay CSV. |
 
 For a full refit, obtain the **original 21-column Excel workbook** from [Mendeley Data](https://doi.org/10.17632/vs2vjzkw5h.1). The processed CSV has a different schema. [The converter](study/knit_source.py) verifies the SHA-256 digest, normalises text and computes a new-lot flag before dropping the full lot codes. Its derived extract and individual row traces stay local. The public release contains aggregate results, decision rules and synthetic paths through the fitted policies.

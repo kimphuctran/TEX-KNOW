@@ -1,0 +1,17 @@
+{
+  "status": "Retrospective exploratory study. The August file and the historical comparisons were already known. This is a specification record, not a preregistration.",
+  "panels": ["Construction", "Yarn"],
+  "order": "construction first",
+  "months": {"panel_fit":6, "decoder_fit":7, "evaluation":8},
+  "primary_seed": 241226,
+  "sensitivity_seeds": [241226,241227,241228,241229,241230,241231,241232,241233,241234,241235],
+  "panel_classifier": "ExtraTrees, 96 trees, min_samples_leaf=2, max_features=sqrt, seed + mask",
+  "decoders": ["cell","ET","logit","ETsqrt"],
+  "primary_learned_decoder": "ET, 96 trees, min_samples_leaf=2, max_features=1.0, seed + 6",
+  "quantization_levels": [16,8,4,2],
+  "price": 0.1,
+  "tolerance": 0.02,
+  "fixed_budget": 0.5,
+  "hypothesis": "Coarsening raises the minimum attainable fixed-file errors and possibly irreducible losses of correct answers. Estimated risks of fixed learning rules need not be monotone.",
+  "scope": "All displayed fitted arms use fixed settings. The observations were reused for design and diagnosis, and the new-code subset belongs to August. Seed ranges and week contrasts are descriptive."
+}

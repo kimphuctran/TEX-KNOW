@@ -15,7 +15,21 @@ Sur les données d’août, imposer la consultation du dossier de structure avan
 
 ## Que change une restriction d’accès ?
 
-À coût égal de 0,50 crédit, [le classifieur utilisant les champs bruts et celui utilisant deux messages](study/results/access_pair.csv) sur la structure et le fil font respectivement **376 et 494** erreurs en août. La stratégie adaptative en fait 403. L’acteur unique, la mise à jour coordonnée et la programmation dynamique suivent les mêmes chemins dans la comparaison principale. Un [changement de responsable](study/results/access_cost.csv) se compte entre deux consultations consécutives. [Le surcoût étudié](study/results/access_switch.csv) est hypothétique.
+Dans la [comparaison initiale](https://github.com/kimphuctran/TEX-KNOW/tree/f7ff012c18c04f6ebce3d1621970e2a08299906a), les deux méthodes consultent la structure puis le fil pour 0,50 crédit par dossier. Le classifieur entraîné en juin sur les champs bruts commet 376 erreurs en août. La combinaison des deux classes prédites selon les fréquences de juillet en donne 494. Les données d’entrée et la méthode d’apprentissage changent toutes deux. Le [code de simulation](study/access_cost.py) produit les [résultats appariés](study/results/access_pair.csv).
+
+Pour la [comparaison à conditions égales](study/controls/results/fitted.csv), tous les décodeurs Extra Trees (ET) utilisent les mêmes étiquettes de juillet et les mêmes réglages. X regroupe les champs sources encodés. P conserve les scores de chaque modèle de juin et la classe prédite. X+P réunit les deux. De Q16 à Q2, les scores sont répartis en intervalles de plus en plus larges et les classes prédites sont conservées. D ne garde que ces classes.
+
+| Entrée | X | X+P | P | Q16 | Q8 | Q4 | Q2 | D |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Erreurs en août | 366 | 273 | 269 | 333 | 471 | 419 | 474 | 494 |
+
+P commet moins d’erreurs que le classifieur historique sur l’ensemble des 4 300 dossiers d’août, mais davantage sur les 1 168 dossiers portant de nouveaux codes de lot (146 contre 125). Avec D, même la [meilleure règle déterministe choisie a posteriori](study/controls/results/floors.csv) perd au moins 160 réponses auparavant correctes, au-delà de la limite de 86.
+
+Dans les fichiers CSV, H désigne D. À décodeur de juillet identique, l’ajout des scores de juin à X explique 93 des 97 erreurs évitées. Sur les nouveaux codes, P garde l’avantage sur X ajusté en juillet (146 contre 183). L’inversion concerne le classifieur initial de juin. Cette analyse exploratoire réutilise les données d’août. Une confirmation indépendante exige un échantillon ultérieur.
+
+La [comparaison des stratégies adaptatives](study/controls/results/adaptive_control.csv) utilise les classes prédites. À deux consultations par dossier, la paire fixe donne 494 erreurs et le choix adaptatif 531. L’arbre complet arrêté après trois consultations au plus donne 377 erreurs. Avec quatre consultations possibles, il en donne 403.
+
+L’acteur unique, la mise à jour coordonnée et la programmation dynamique suivent les mêmes chemins dans la comparaison principale. Un [changement de responsable](study/results/access_cost.csv) se compte entre deux consultations consécutives. [Le surcoût étudié](study/results/access_switch.csv) est hypothétique.
 
 Pour le même candidat, [l’analyse par semaine et par code de lot](study/results/reference_strata.csv) montre que conserver les anciennes prédictions ou recalculer la référence conduit à des verdicts opposés sur les données entièrement étiquetées de chacune des quatre semaines et de six des huit sous-groupes. Les 1 168 lignes de nouveaux codes représentent 89 des 169 pertes supplémentaires de prédictions correctes.
 
@@ -152,6 +166,7 @@ La commande Python par défaut vérifie les arbres de décision enregistrés, l�
 | `python reproduce.py --transfer` | Résoudre à nouveau les problèmes de transfert à partir des [effectifs agrégés des combinaisons](study/results/frontier_inputs.json), rejouer 130 règles sur quatre tableaux, redessiner la figure et régénérer les données de l’interface. |
 | `python reproduce.py --workbook /path/to/production.xlsx` | Vérifier le classeur brut, créer l’extrait local, réentraîner les classifieurs et les stratégies, relancer l’optimisation et les audits, régénérer toutes les figures et les données de l’interface. |
 | `python reproduce.py --refit` | Refaire le calcul complet à partir de l’extrait local créé avec `--workbook`. |
+| `python reproduce.py --controls` | Recalculer les comparaisons à conditions égales et les vérifier à partir de l’extrait local déjà préparé. |
 | `python build-transfer.py` | Actualiser uniquement les six stratégies affichées à partir du fichier CSV des résultats. |
 
 Pour un réentraînement complet, téléchargez le **classeur Excel d’origine à 21 colonnes** sur [Mendeley Data](https://doi.org/10.17632/vs2vjzkw5h.1). Le fichier CSV traité a une structure différente. [Le convertisseur](study/knit_source.py) vérifie l’empreinte SHA-256, normalise le texte et identifie les nouveaux lots avant de supprimer les codes de lot complets. L’extrait produit et les traces individuelles restent sur la machine locale. Le dépôt public fournit les résultats agrégés, les règles de décision et des parcours simulés dans les stratégies ajustées.

@@ -35,6 +35,18 @@
 
   // Matched pair replay from study/results/access_cost.csv.
   const matched = [[4300, 376, 494, 403], [1168, 125, 167, 136]];
+  // ET rows of study/controls/results/fitted.csv, with X_plus_P as X+P and H as D.
+  // Keep both samples here so that the comparison works from a local file.
+  const formats = [
+    ["X", 366, 183],
+    ["X+P", 273, 148],
+    ["P", 269, 146],
+    ["Q16", 333, 157],
+    ["Q8", 471, 156],
+    ["Q4", 419, 145],
+    ["Q2", 474, 162],
+    ["D", 494, 167]
+  ];
   let pool = 'August';
   function showPair() {
     const index = Number(pool === 'new_lots');
@@ -61,6 +73,9 @@
       row.append(name, track, errors, pct);
       return row;
     }));
+    by('control-axis').textContent = copy.errorCount + ' · ' + copy.samples[index];
+    by('control-values').replaceChildren(...formats.map(([label, ...values]) =>
+      pair(label, values[index])));
     by('pair-delta').textContent = fixed - adaptive;
     by('pair-finding').textContent = copy.pairFinding[index];
   }
