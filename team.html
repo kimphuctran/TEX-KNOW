@@ -14,6 +14,14 @@
   <script defer src="frontier-data.js"></script>
   <script defer src="team-i18n.js"></script>
   <script defer src="team.js"></script>
+<style id="learning-guide-style">
+.learning-guide{margin:1rem 0 1.35rem;grid-column:1/-1}
+.learning-guide .lg-copy{display:none;margin:0;padding:14px 18px;gap:14px 24px;grid-template-columns:0.91fr 1.05fr 1.04fr;background:#fff;color:#254255;border:1px solid #d5e2e5;border-inline-start:4px solid var(--a,var(--teal,#08675e));border-radius:8px;line-height:1.5;text-align:start;font-size:0.9rem}
+html:lang(en) .lg-copy[lang="en"],html:lang(fr) .lg-copy[lang="fr"],html:lang(nl) .lg-copy[lang="nl"],html:lang(vi) .lg-copy[lang="vi"]{display:grid}
+.learning-guide .lg-copy dt{color:var(--a,var(--teal,#08675e));font-size:.84rem;font-weight:700;line-height:1.4;margin:0 0 .25rem;padding:0}
+.learning-guide .lg-copy dd{font:inherit;color:inherit;margin:0;padding:0;text-align:start;overflow-wrap:anywhere}
+@media(max-width:780px){.learning-guide .lg-copy{grid-template-columns:1fr;padding:12px 14px;gap:10px;font-size:.875rem}.learning-guide .lg-copy dt{margin-bottom:2px}}
+</style>
 </head>
 <body>
   <header>
@@ -37,7 +45,29 @@
       </div>
       <div class="swatch" aria-hidden="true"></div>
     </div>
-    <noscript>Enable JavaScript to explore the trained policy.</noscript>
+    <div class="learning-guide">
+  <dl class="lg-copy" lang="en">
+    <div><dt>Purpose</dt><dd>See how access rules shape the choice of evidence.</dd></div>
+    <div><dt>Learning objective</dt><dd>Choose the one-step repair. Require construction data before yarn data, then compare the first request and its cost.</dd></div>
+    <div><dt>Why it matters</dt><dd>A change in the first request shows how a permission rule can redirect an investigation on the same records.</dd></div>
+  </dl>
+  <dl class="lg-copy" lang="fr">
+    <div><dt>But de l’expérience</dt><dd>Comprendre comment les droits d’accès orientent le choix des informations.</dd></div>
+    <div><dt>Objectif pratique</dt><dd>Choisissez la correction en une étape. Imposez la consultation de la structure avant celle du fil, puis comparez la première demande et son coût.</dd></div>
+    <div><dt>Enjeu</dt><dd>Une autre première demande montre comment une règle d’accès peut réorienter l’enquête sur les mêmes données.</dd></div>
+  </dl>
+  <dl class="lg-copy" lang="nl">
+    <div><dt>Doel</dt><dd>Ontdek hoe toegangsregels de keuze van informatie sturen.</dd></div>
+    <div><dt>Leerdoel</dt><dd>Kies de correctie in één stap. Verplicht inzage in de constructie vóór de garengegevens en vergelijk de eerste aanvraag en de kosten.</dd></div>
+    <div><dt>Waarom dit telt</dt><dd>Een andere eerste aanvraag laat zien hoe een toegangsregel het onderzoek met dezelfde gegevens kan bijsturen.</dd></div>
+  </dl>
+  <dl class="lg-copy" lang="vi">
+    <div><dt>Mục đích</dt><dd>Tìm hiểu cách quy định truy cập chi phối việc chọn thông tin.</dd></div>
+    <div><dt>Mục tiêu thực hành</dt><dd>Chọn phương án sửa một bước. Bật yêu cầu xem cấu trúc vải trước dữ liệu sợi rồi so sánh yêu cầu đầu tiên và chi phí.</dd></div>
+    <div><dt>Ý nghĩa</dt><dd>Khi yêu cầu đầu tiên thay đổi, ta thấy một quy định truy cập có thể đổi hướng tìm hiểu ngay trên cùng bộ hồ sơ.</dd></div>
+  </dl>
+</div>
+<noscript>Enable JavaScript to explore the trained policy.</noscript>
     <p id="issue" role="alert" hidden></p>
     <div id="app" hidden>
       <section id="policy" aria-label="Policy and access rule">
