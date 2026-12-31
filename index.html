@@ -14,6 +14,14 @@
   <script defer src="knitting.js"></script>
   <link rel="stylesheet" href="discovery.css">
   <script defer src="discovery.js"></script>
+<style id="learning-guide-style">
+.learning-guide{margin:1rem auto 1.35rem;grid-column:1/-1}
+.learning-guide .lg-copy{display:none;margin:0;padding:14px 18px;gap:14px 24px;grid-template-columns:0.91fr 1.05fr 1.04fr;background:#fff;color:#254255;border:1px solid #d5e2e5;border-inline-start:4px solid var(--a,var(--teal,#08675e));border-radius:8px;line-height:1.5;text-align:start;font-size:0.9rem}
+html:lang(en) .lg-copy[lang="en"],html:lang(fr) .lg-copy[lang="fr"],html:lang(nl) .lg-copy[lang="nl"],html:lang(vi) .lg-copy[lang="vi"]{display:grid}
+.learning-guide .lg-copy dt{color:var(--a,var(--teal,#08675e));font-size:.84rem;font-weight:700;line-height:1.4;margin:0 0 .25rem;padding:0}
+.learning-guide .lg-copy dd{font:inherit;color:inherit;margin:0;padding:0;text-align:start;overflow-wrap:anywhere}
+@media(max-width:780px){.learning-guide .lg-copy{grid-template-columns:1fr;padding:12px 14px;gap:10px;font-size:.875rem}.learning-guide .lg-copy dt{margin-bottom:2px}}
+</style>
 </head>
 <body>
   <a class="skip" href="#main" data-label-text="skip">Skip to content</a>
@@ -67,7 +75,29 @@
         </div>
       </div>
     </section>
-    <section class="timeline" aria-label="How the records were split" data-label="timeline">
+    <div class="learning-guide wrap">
+  <dl class="lg-copy" lang="en">
+    <div><dt>Purpose</dt><dd>Find out what two teams can infer about fabric weight when they share only predictions.</dd></div>
+    <div><dt>Learning objective</dt><dd>At the same lookup cost, compare the two rules on all August records and then on new lots.</dd></div>
+    <div><dt>Why it matters</dt><dd>A change in the gap on new lots tells you where to investigate. The rules also differ in how they were fitted.</dd></div>
+  </dl>
+  <dl class="lg-copy" lang="fr">
+    <div><dt>But de l’expérience</dt><dd>Évaluer ce que deux équipes peuvent déduire du grammage en partageant uniquement leurs prédictions.</dd></div>
+    <div><dt>Objectif pratique</dt><dd>À coût de consultation égal, comparez les deux règles sur les données d’août, puis sur les nouveaux lots.</dd></div>
+    <div><dt>Enjeu</dt><dd>Si l’écart change sur les nouveaux lots, il faut en chercher la cause. Les méthodes d’ajustement diffèrent aussi.</dd></div>
+  </dl>
+  <dl class="lg-copy" lang="nl">
+    <div><dt>Doel</dt><dd>Onderzoek wat twee teams over het doekgewicht kunnen afleiden als ze alleen voorspellingen delen.</dd></div>
+    <div><dt>Leerdoel</dt><dd>Vergelijk beide regels bij gelijke opvraagkosten voor heel augustus en daarna voor nieuwe partijen.</dd></div>
+    <div><dt>Waarom dit telt</dt><dd>Een ander verschil bij nieuwe partijen vraagt om verder onderzoek. Ook de manier waarop de regels zijn getraind verschilt.</dd></div>
+  </dl>
+  <dl class="lg-copy" lang="vi">
+    <div><dt>Mục đích</dt><dd>Tìm hiểu hai nhóm có thể suy ra định lượng vải đến đâu nếu chỉ chia sẻ dự đoán.</dd></div>
+    <div><dt>Mục tiêu thực hành</dt><dd>Giữ nguyên chi phí tra cứu. So sánh hai quy tắc trên toàn bộ dữ liệu tháng Tám, rồi trên các lô mới.</dd></div>
+    <div><dt>Ý nghĩa</dt><dd>Nếu chênh lệch thay đổi trên lô mới, cần tìm nguyên nhân. Hai quy tắc còn khác nhau ở cách huấn luyện.</dd></div>
+  </dl>
+</div>
+<section class="timeline" aria-label="How the records were split" data-label="timeline">
       <ol class="wrap">
         <li><span data-label-text="june">June · Training</span><strong>4,401</strong><small data-label-text="fit">Fit panel classifiers</small></li>
         <li><span data-label-text="july">July · Planning</span><strong>3,868</strong><small data-label-text="choose">Choose the policies</small></li>
