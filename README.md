@@ -146,6 +146,10 @@ The browser uses fixed-sample hypergeometric bounds on disagreements. The illust
 
 A [second audit](study/audit_joint.py) uses exact finite-population tails for both the harm count and the signed difference between harms and benefits. [Fixed plans](study/results/audit_joint_fixed.csv) use level 0.05. The [scheduled analysis](study/results/audit_joint_schedule.csv) samples one random ordering of disagreements and permits early passes at 10%, 25% and 50%, each at level 1/60. Unresolved cases go to a census. The schedule must be fixed in advance. The results describe a fixed log and cannot justify repeatedly drawing new samples until a check passes.
 
+## Project history
+
+My contribution to this joint work draws on my research in 2016–2023 on how to spend a limited inspection budget. In 2026–2027, Kim Duc Tran and I applied that question to disagreements between textile classifiers and shared the experiments here. — Kim Phuc Tran
+
 ## Reproduce the study
 
 Run the following commands at the repository root in an extracted, writable copy. Tested with Python 3.12 and Node.js 24. Use normal Python with assertions enabled.
