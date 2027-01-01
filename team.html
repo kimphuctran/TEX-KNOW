@@ -15,10 +15,12 @@
   <script defer src="team-i18n.js"></script>
   <script defer src="team.js"></script>
 <style id="learning-guide-style">
+:root{--subheading-color:#226e93}
+main :is(h2,h3,summary,.tag):not(#decision *){color:var(--subheading-color)}
 .learning-guide{margin:1rem 0 1.35rem;grid-column:1/-1}
 .learning-guide .lg-copy{display:none;margin:0;padding:14px 18px;gap:14px 24px;grid-template-columns:0.91fr 1.05fr 1.04fr;background:#fff;color:#254255;border:1px solid #d5e2e5;border-inline-start:4px solid var(--a,var(--teal,#08675e));border-radius:8px;line-height:1.5;text-align:start;font-size:0.9rem}
 html:lang(en) .lg-copy[lang="en"],html:lang(fr) .lg-copy[lang="fr"],html:lang(nl) .lg-copy[lang="nl"],html:lang(vi) .lg-copy[lang="vi"]{display:grid}
-.learning-guide .lg-copy dt{color:var(--a,var(--teal,#08675e));font-size:.84rem;font-weight:700;line-height:1.4;margin:0 0 .25rem;padding:0}
+.learning-guide .lg-copy dt{color:var(--subheading-color);font-size:.84rem;font-weight:700;line-height:1.4;margin:0 0 .25rem;padding:0}
 .learning-guide .lg-copy dd{font:inherit;color:inherit;margin:0;padding:0;text-align:start;overflow-wrap:anywhere}
 @media(max-width:780px){.learning-guide .lg-copy{grid-template-columns:1fr;padding:12px 14px;gap:10px;font-size:.875rem}.learning-guide .lg-copy dt{margin-bottom:2px}}
 </style>
