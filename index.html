@@ -75,7 +75,19 @@ html:lang(en) .lg-copy[lang="en"],html:lang(fr) .lg-copy[lang="fr"],html:lang(nl
         </div>
       </div>
     </section>
-    <div class="learning-guide wrap">
+    <section class="timeline" aria-label="How the records were split" data-label="timeline">
+      <ol class="wrap">
+        <li><span data-label-text="june">June · Training</span><strong>4,401</strong><small data-label-text="fit">Fit panel classifiers</small></li>
+        <li><span data-label-text="july">July · Planning</span><strong>3,868</strong><small data-label-text="choose">Choose the policies</small></li>
+        <li><span data-label-text="august">August · Replay</span><strong>4,300</strong><small data-label-text="evaluate">Evaluate frozen choices</small></li>
+        <li><span data-label-text="newLots">August · New lots</span><strong>1,168</strong><small data-label-text="subset">Subset of the replay</small></li>
+      </ol>
+    </section>
+    <section class="wrap lab" id="matched" aria-labelledby="matched-title">
+      <p class="eyebrow" data-label-text="pairLab"><span class="dash"></span>Construction and yarn</p>
+      <h2 id="matched-title" data-label-text="pairQuestion">What changes when only the predictions are shared?</h2>
+      <p class="deck" data-label-text="pairDeck">The first two rules open the same two records for 0.50 credit. One uses the original fields together. The other combines the two predicted GSM classes. The adaptive rule starts with the same pair and can request more information.</p>
+      <div class="learning-guide">
   <dl class="lg-copy" lang="en">
     <div><dt>Purpose</dt><dd>Find out what two teams can infer about fabric weight when they share only predictions.</dd></div>
     <div><dt>Learning objective</dt><dd>At the same lookup cost, compare the two rules on all August records and then on new lots.</dd></div>
@@ -97,19 +109,7 @@ html:lang(en) .lg-copy[lang="en"],html:lang(fr) .lg-copy[lang="fr"],html:lang(nl
     <div><dt>Ý nghĩa</dt><dd>Nếu chênh lệch thay đổi trên lô mới, cần tìm nguyên nhân. Hai quy tắc còn khác nhau ở cách huấn luyện.</dd></div>
   </dl>
 </div>
-<section class="timeline" aria-label="How the records were split" data-label="timeline">
-      <ol class="wrap">
-        <li><span data-label-text="june">June · Training</span><strong>4,401</strong><small data-label-text="fit">Fit panel classifiers</small></li>
-        <li><span data-label-text="july">July · Planning</span><strong>3,868</strong><small data-label-text="choose">Choose the policies</small></li>
-        <li><span data-label-text="august">August · Replay</span><strong>4,300</strong><small data-label-text="evaluate">Evaluate frozen choices</small></li>
-        <li><span data-label-text="newLots">August · New lots</span><strong>1,168</strong><small data-label-text="subset">Subset of the replay</small></li>
-      </ol>
-    </section>
-    <section class="wrap lab" id="matched" aria-labelledby="matched-title">
-      <p class="eyebrow" data-label-text="pairLab"><span class="dash"></span>Construction and yarn</p>
-      <h2 id="matched-title" data-label-text="pairQuestion">What changes when only the predictions are shared?</h2>
-      <p class="deck" data-label-text="pairDeck">The first two rules open the same two records for 0.50 credit. One uses the original fields together. The other combines the two predicted GSM classes. The adaptive rule starts with the same pair and can request more information.</p>
-      <div class="pair-layout">
+<div class="pair-layout">
         <div>
           <div class="switches" role="group" aria-label="Evaluation records" data-label="cohort">
             <button type="button" data-pool="August" aria-pressed="true" data-label-text="all">All August</button>
@@ -137,7 +137,29 @@ html:lang(en) .lg-copy[lang="en"],html:lang(fr) .lg-copy[lang="fr"],html:lang(nl
       <p class="eyebrow" data-label-text="transfer"><span class="dash"></span>Transfer results</p>
       <h2 id="transfer-title" data-label-text="question">How did July’s policies perform in August?</h2>
       <p class="deck" data-label-text="deck">Compare six rules on August records. Each predicts a fabric weight band after opening up to four panels. Construction must come before yarn. Every rule was fixed using July’s planning model.</p>
-      <noscript>Enable JavaScript for the interactive replay comparison.</noscript>
+      <div class="learning-guide">
+  <dl class="lg-copy" lang="en">
+    <div><dt>Purpose</dt><dd>Check whether the rule you would choose in July still works on new August lots.</dd></div>
+    <div><dt>Learning objective</dt><dd>Rank the six rules by total errors, then by new errors. Repeat on new lots. Does the same rule lead each time?</dd></div>
+    <div><dt>Why it matters</dt><dd>A rule can reduce total mistakes while losing some correct decisions. The two rankings tell you whose results to review.</dd></div>
+  </dl>
+  <dl class="lg-copy" lang="fr">
+    <div><dt>But de l’expérience</dt><dd>Évaluer si la règle choisie en juillet convient aux nouveaux lots d’août.</dd></div>
+    <div><dt>Objectif pratique</dt><dd>Classez les six règles selon le total des erreurs, puis selon les nouvelles erreurs. Recommencez sur les nouveaux lots. La même règle reste-t-elle en tête ?</dd></div>
+    <div><dt>Enjeu</dt><dd>Une règle peut réduire le total des erreurs tout en perdant des décisions correctes. Comparez les classements pour cibler les cas à revoir.</dd></div>
+  </dl>
+  <dl class="lg-copy" lang="nl">
+    <div><dt>Doel</dt><dd>Ga na of de in juli gekozen regel ook werkt op nieuwe partijen in augustus.</dd></div>
+    <div><dt>Leerdoel</dt><dd>Rangschik de zes regels op alle fouten en daarna op nieuwe fouten. Herhaal dit voor nieuwe partijen. Blijft dezelfde regel bovenaan?</dd></div>
+    <div><dt>Waarom dit telt</dt><dd>Een regel kan het totale aantal fouten verlagen en toch juiste beslissingen verliezen. De rangschikkingen helpen bij het kiezen van de te controleren gevallen.</dd></div>
+  </dl>
+  <dl class="lg-copy" lang="vi">
+    <div><dt>Mục đích</dt><dd>Kiểm tra quy tắc chọn trong tháng Bảy trên các lô mới của tháng Tám.</dd></div>
+    <div><dt>Mục tiêu thực hành</dt><dd>Xếp sáu quy tắc theo tổng số lỗi rồi theo số lỗi mới. Lặp lại với các lô mới. Quy tắc đứng đầu có đổi không?</dd></div>
+    <div><dt>Ý nghĩa</dt><dd>Một quy tắc có thể giảm tổng số lỗi nhưng lại làm sai một số ca trước đây đúng. Hai bảng xếp hạng giúp chọn trường hợp cần xem lại.</dd></div>
+  </dl>
+</div>
+<noscript>Enable JavaScript for the interactive replay comparison.</noscript>
       <p hidden id="transfer-error" role="alert" data-label-text="loadFailed">Transfer data could not load. Check the matching transfer-data.js file.</p>
       <div class="explorer" hidden id="explorer">
         <div class="rank">
